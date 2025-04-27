@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 services:
   frontend:
     build:
@@ -11,7 +11,7 @@ services:
 
   activity-tracking:
     build:
-      context: ./activity-tracking
+      context: ./backend/activity-tracking
       dockerfile: Dockerfile
     environment:
       - NODE_ENV=development
@@ -26,12 +26,12 @@ services:
 
   analytics:
     build:
-      context: ./analytics
+      context: ./backend/analytics
       dockerfile: Dockerfile
     environment:
       - NODE_ENV=development
       - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
-      - MONGO_DB=activity 
+      - MONGO_DB=activity
     ports:
       - "5050:5050"
     depends_on:
@@ -41,7 +41,7 @@ services:
 
   authservice:
     build:
-      context: ./authservice
+      context: ./backend/authservice
       dockerfile: Dockerfile
     environment:
       - SPRING_DATA_MONGODB_DATABASE=authservice
