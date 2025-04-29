@@ -1,4 +1,4 @@
-package com.authservice.auth.controller;
+package com.authservice.auth.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
