@@ -1,8 +1,14 @@
 version: "3.8"
 services:
+  frontend:
+    build:
+      context: ./frontend
+    networks:
+      - app-network
+
   nginx:
     image: nginx:latest
-    ports: 
+    ports:
       - "80:80"
     volumes:
       - ./nginx:/etc/nginx/conf.d
@@ -14,19 +20,12 @@ services:
     networks:
       - app-network
 
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    environment:
-      - REACT_APP_API_GATEWAY_URL=http://nginx
-    networks:
-      - app-network
-
   activity-tracking:
     build:
       context: ./backend/activity-tracking
-      dockerfile: Dockerfile
+    volumes:
+      - ./backend/activity-tracking:/app
+      - /app/node_modules
     environment:
       - NODE_ENV=development
       - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
@@ -39,7 +38,9 @@ services:
   analytics:
     build:
       context: ./backend/analytics
-      dockerfile: Dockerfile
+    volumes:
+      - ./backend/analytics:/app
+      - /app/node_modules
     environment:
       - NODE_ENV=development
       - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
@@ -52,7 +53,6 @@ services:
   authservice:
     build:
       context: ./backend/authservice
-      dockerfile: Dockerfile
     environment:
       - SPRING_DATA_MONGODB_DATABASE=authservice
       - SPRING_DATA_MONGODB_URI=mongodb://root:cfgmla23@mongodb:27017
