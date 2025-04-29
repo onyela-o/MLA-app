@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.authservice.auth.model.User;
+import com.authservice.auth.service.UserAuthService;
 
 /**
  * REST controller for handling authentication-related endpoints.
@@ -42,7 +43,7 @@ public class AuthController {
         boolean isAuthenticated = accountService.authenticateUser(user);
         if (isAuthenticated) {
             return ResponseEntity.ok("User authenticated");
-        } else{
+        } else {
             return ResponseEntity.status(401).body("Invalid credentials");
         }
     }
