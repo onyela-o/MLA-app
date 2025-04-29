@@ -20,7 +20,6 @@ import com.authservice.auth.service.UserAuthService;
  * - Delegate business logic to service classes
  * - Respond with appropriate HTTP status codes and messages
  */
-
 @RestController
 @CrossOrigin(origins = "*", allowedHeaders = "*")
 @RequestMapping("/api/auth")
