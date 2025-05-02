@@ -1,5 +1,5 @@
 fastapi
 pymongo
-gunicorn
+uvicorn[standard]
 python-dotenv
 strawberry-graphql[fastapi]
