@@ -3,7 +3,7 @@ from datetime import datetime
 from typing import List
 
 import strawberry
-from db import DATE_FORMAT, ExerciseDB
+from analytics.db import DATE_FORMAT, ExerciseDB
 from pydantic import BaseModel, Field
 
 logger = logging.getLogger(__name__)
