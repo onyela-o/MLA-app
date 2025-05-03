@@ -62,7 +62,7 @@ class Query:
         """Query to get all exercises from the database"""
         return [
             Exercise.from_pydantic(ExerciseModel.from_dict(exercise))
-            for exercise in ExerciseDB.get_all_exercises()
+            for exercise in ExerciseDB.get_exercises_list()
         ]
 
     @strawberry.field

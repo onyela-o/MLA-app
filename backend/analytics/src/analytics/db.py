@@ -17,7 +17,7 @@ DATE_FORMAT = "%Y-%m-%d"
 class ExerciseDB:
 
     @staticmethod
-    def get_all_exercises() -> List[dict]:
+    def get_exercises_list() -> List[dict]:
         """Returns a list of all exercises from the database"""
         exercises = db.exercises.find()
         return list(exercises)
