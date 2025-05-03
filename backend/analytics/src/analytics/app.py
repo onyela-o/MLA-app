@@ -1,5 +1,4 @@
 import strawberry
-import uvicorn
 from fastapi import FastAPI
 from analytics.schema import Query
 from strawberry.fastapi import GraphQLRouter
