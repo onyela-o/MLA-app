@@ -1,18 +1,18 @@
 from unittest.mock import MagicMock, patch
 
 import pytest
-from analytics.db import ExerciseDB
+from analytics import db_connection
+from analytics.db_connection import ExerciseDB
+from pymongo.errors import ServerSelectionTimeoutError
 
 mock_exercises = [{"username": "charlotte", "duration": 30}]
-db_path = "analytics.db.db"
-
-
+db_path = "analytics.db_connection.db"
+        
 @pytest.fixture
 def mock_db():
     mock_exercises_db = MagicMock()
     mock_exercises_db.find.return_value = mock_exercises
     return mock_exercises_db
-
 
 def test_get_all_exercises(mock_db):
     with patch(db_path) as mock_db_instance:
