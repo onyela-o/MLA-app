@@ -15,24 +15,35 @@ router.get('/', async (req, res) => {
   
 // POST: Add a new exercise
 router.post('/add', async (req, res) => {
-  console.log(req.body)
-  try {
-    const { username, exerciseType, description, duration, date } = req.body;
+  const { username, exerciseType, description, duration, date } = req.body;
 
+  console.log('Received payload:', req.body);
+
+  if (
+    typeof username !== 'string' || username.trim() === '' ||
+    typeof exerciseType !== 'string' || exerciseType.trim() === '' ||
+    duration === undefined || duration === null || isNaN(duration) || Number(duration) <= 0 ||
+    !date || isNaN(new Date(date).getTime())
+  ) {
+    return res.status(400).json({ error: 'Missing or invalid required fields' });
+  }
+
+  try {
     const newExercise = new Exercise({
       username,
       exerciseType,
       description,
       duration: Number(duration),
-      date: Date.parse(date),
+      date: new Date(date),
     });
 
     await newExercise.save();
-    res.json({ message: 'Exercise added!' });
+    return res.json({ message: 'Exercise added!' });
   } catch (error) {
-    res.status(400).json({ error: 'Error: ' + error.message });
+    return res.status(400).json({ error: 'Error: ' + error.message });
   }
 });
+
 
 // GET: Retrieve an exercise by ID
 router.get('/:id', async (req, res) => {
