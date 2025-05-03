@@ -3,8 +3,10 @@ from datetime import datetime
 from typing import List
 
 import strawberry
-from analytics.db import DATE_FORMAT, ExerciseDB
 from pydantic import BaseModel, Field
+
+from analytics.db import DATE_FORMAT, ExerciseDB
+from analytics.stats_service import StatsService
 
 logger = logging.getLogger(__name__)
 
@@ -33,6 +35,26 @@ class Exercise:
     pass
 
 
+class ExerciseSummaryModel(BaseModel):
+    exerciseType: str
+    totalDuration: float
+
+
+@strawberry.experimental.pydantic.type(model=ExerciseSummaryModel, all_fields=True)
+class ExerciseSummary:
+    pass
+
+
+class UserSummaryModel(BaseModel):
+    username: str
+    exercises: List[ExerciseSummaryModel]
+
+
+@strawberry.experimental.pydantic.type(model=UserSummaryModel, all_fields=True)
+class UserSummary:
+    pass
+
+
 @strawberry.type
 class Query:
     @strawberry.field
@@ -43,10 +65,14 @@ class Query:
             for exercise in ExerciseDB.get_all_exercises()
         ]
 
-    # @strawberry.field
-    # def stats(self) -> List[ExerciseStats]:
-    #    pass
-    #    """Query to get aggregated stats grouped by exerciseType"""
+    @strawberry.field
+    def stats(self) -> List[ExerciseSummary]:
+        """Query to get aggregated stats grouped by exerciseType"""
+        stats_service = StatsService(ExerciseDB.get_exercises_collection())
+        stats = stats_service.get_all_users_stats()
+        return [
+            ExerciseSummary.from_pydantic(ExerciseSummaryModel(**stat)) for stat in stats
+        ]
 
     # @strawberry.field
     # def user_stats(self, username: str) -> List[ExerciseStats]:
