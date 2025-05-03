@@ -5,7 +5,7 @@ from typing import List
 import strawberry
 from pydantic import BaseModel, Field
 
-from analytics.db import DATE_FORMAT, ExerciseDB
+from analytics.db_connection import DATE_FORMAT, ExerciseDB
 from analytics.stats_service import StatsService
 
 logger = logging.getLogger(__name__)

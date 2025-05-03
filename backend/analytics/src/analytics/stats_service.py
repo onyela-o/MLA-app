@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 
 from pymongo.collection import Collection
 
-from analytics.db import DATE_FORMAT
+from analytics.db_connection import DATE_FORMAT
 
 # Document Keys
 USERNAME = "username"
