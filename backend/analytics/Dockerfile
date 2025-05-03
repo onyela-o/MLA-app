@@ -1,4 +1,6 @@
-FROM python:3.9.7-slim
+# Dockerfile
+
+FROM python:3.12.10-slim
 
 ENV PYTHONPATH=/app/src
 
