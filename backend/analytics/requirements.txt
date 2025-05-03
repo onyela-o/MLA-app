@@ -1,3 +1,4 @@
+pytest
 fastapi
 pymongo
 uvicorn[standard]
