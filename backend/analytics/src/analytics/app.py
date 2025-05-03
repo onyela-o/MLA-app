@@ -13,7 +13,3 @@ schema = strawberry.Schema(query=Query)
 graphql_app = GraphQLRouter(schema)
 
 app.include_router(graphql_app, prefix="/graphql")
-
-# Only used when running directly (not in Docker)
-if __name__ == "__main__":
-    uvicorn.run("src.app:app", host="0.0.0.0", port=5050, reload=True)
