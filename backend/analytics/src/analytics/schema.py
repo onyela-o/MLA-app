@@ -70,9 +70,7 @@ class Query:
         """Query to get aggregated stats grouped by username"""
         stats_service = StatsService(ExerciseDB.get_exercises_collection())
         stats = stats_service.get_all_users_stats()
-        return [
-            UserSummary.from_pydantic(UserSummaryModel(**stat)) for stat in stats
-        ]
+        return [UserSummary.from_pydantic(UserSummaryModel(**stat)) for stat in stats]
 
     @strawberry.field
     def user_stats(self, username: str) -> List[ExerciseSummary]:
@@ -85,7 +83,14 @@ class Query:
             for exercise in user.get("exercises", [])
         ]
 
-    # @strawberry.field
-    #    """Query to get weekly aggregated stats for a specific user"""
-    # def weekly_user_stats(self, username: str, start_date: str, end_date: str) -> List[ExerciseStats]:
-    #    pass
+    @strawberry.field
+    def weekly_user_stats(
+        self, username: str, start_date: str, end_date: str
+    ) -> List[ExerciseSummary]:
+        """Query to get weekly aggregated stats for a specific user"""
+        stats_service = StatsService(ExerciseDB.get_exercises_collection())
+        stats = stats_service.get_user_weekly_stats(username, start_date, end_date)
+        return [
+            ExerciseSummary.from_pydantic(ExerciseSummaryModel(**stat))
+            for stat in stats
+        ]
