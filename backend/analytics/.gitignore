@@ -1,4 +1,18 @@
-# .env
+# .env file for environment variables
+.env
+
+# Python cache files and compiled bytecode
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Virtual environment directories
+venv/
+env/
+
+# MacOS-specific files
+.DS_Store
+
+# IDE/editor-specific files
+.vscode/
+.idea/

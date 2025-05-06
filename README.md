@@ -2,7 +2,7 @@
 
 A simple and interactive fitness tracking application built with multiple microservices and programming languages. This application allows users to track their exercises and monitor their progress over time.
 
-The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, React, Node.js), the Analytics service uses Python/Flask and the Authentication Microservice using Java.
+The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, React, Node.js), the Analytics service uses Python/FastAPI and the Authentication Microservice using Java.
 
 ![Screenshot](screenshots/frontpage.png)  
 
@@ -25,7 +25,7 @@ The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, Re
 - Node.js
 - MongoDB
 - npm or yarn
-- Python Flask
+- Python FastAPI
 - Java 8
 (all already installed in the devcontainer)
 
@@ -108,11 +108,10 @@ npm install
 nodemon server
 ```
 
-#### Running Flask application
+#### Running FastAPI application
 ```sh
 cd analytics
-flask run -h localhost -p 5050
-```
+uvicorn app:app --reload
 
 #### Running Java application
 ```sh
@@ -148,6 +147,27 @@ db.exercises.find()
 show registered users:
 ```
 db.users.find()
+```
+
+### Check Test Coverage - Backend
+Currently the required threshold for test coverage is 70%.
+To check for authservice
+
+```bash
+./gradlew checkInstructionCoverage
+```
+
+**Example Output:**
+
+```
+🔍 Instruction Coverage: 65.43%
+⚠️ Coverage below threshold! Current coverage: 65.43%. Minimum required: 70%.
+```
+
+If the coverage is sufficient, you will see something like:
+
+```
+🔍 Instruction Coverage: 75.00%
 ```
 
 
