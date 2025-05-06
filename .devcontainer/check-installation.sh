@@ -24,14 +24,6 @@ else
     echo "java is not installed."
 fi
 
-# Check Flask
-pip3 show flask &> /dev/null
-if [ $? -eq 0 ]; then
-    echo "Flask is installed."
-else
-    echo "Flask is not installed."
-fi
-
 # Check JavaScript libraries
 for lib in cors axios express create-react-app; do
     npm list -g | grep -q $lib
