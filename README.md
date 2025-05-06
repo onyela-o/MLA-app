@@ -149,6 +149,27 @@ show registered users:
 db.users.find()
 ```
 
+### Check Test Coverage - Backend
+Currently the required threshold for test coverage is 70%.
+To check for authservice
+
+```bash
+./gradlew checkInstructionCoverage
+```
+
+**Example Output:**
+
+```
+🔍 Instruction Coverage: 65.43%
+⚠️ Coverage below threshold! Current coverage: 65.43%. Minimum required: 70%.
+```
+
+If the coverage is sufficient, you will see something like:
+
+```
+🔍 Instruction Coverage: 75.00%
+```
+
 
 ## Deployment
 The application is containerized using Docker and can be deployed on any platform that supports Docker containers. For AWS deployment, a GitHub Actions pipeline is configured for CI/CD.
