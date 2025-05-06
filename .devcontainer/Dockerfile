@@ -19,7 +19,7 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
 RUN npm install -g cors axios express create-react-app
 
 # Install Python requirements
-RUN pip3 install Flask pymongo gunicorn python-dotenv Flask-PyMongo Flask-CORS
+RUN pip3 install pymongo gunicorn python-dotenv fastapi "strawberry-graphql[fastapi]"
 
 # Install mongosh
 RUN wget -qO - https://www.mongodb.org/static/pgp/server-7.0.asc | sudo apt-key add - \

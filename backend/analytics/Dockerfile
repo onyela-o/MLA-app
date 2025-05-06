@@ -1,4 +1,8 @@
-FROM python:3.9.7-slim
+# Dockerfile
+
+FROM python:3.12.10-slim
+
+ENV PYTHONPATH=/app/src
 
 WORKDIR /app
 
@@ -8,4 +12,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 EXPOSE 6000
 
-CMD ["gunicorn", "-b", "0.0.0.0:5050", "app:app"]
+CMD ["uvicorn", "analytics.app:app", "--host", "0.0.0.0", "--port", "5050"]
