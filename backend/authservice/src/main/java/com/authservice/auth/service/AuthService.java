@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.authservice.auth.model.User;
 import com.authservice.auth.repository.UserRepository;
+import com.authservice.auth.util.JwtUtil;
 
 /**
  * Service class for handling authentication-related business logic.
@@ -15,13 +16,16 @@ import com.authservice.auth.repository.UserRepository;
  * - Authenticate users (verify password, generate JWT)
  */
 @Service
-public class UserAuthService {
+public class AuthService {
 
     @Autowired
     private UserRepository userRepository;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private JwtUtil jwtUtil;
 
     public String registerUser(User user) {
         if (userRepository.existsByUsername(user.getUsername())) {
@@ -32,9 +36,12 @@ public class UserAuthService {
         return "User registered successfully!";
     }
 
-    public boolean authenticateUser(User user) {
+    public String authenticateUser(User user) {
         User existingUser = userRepository.findByUsername(user.getUsername());
-        return existingUser != null && passwordEncoder.matches(user.getPassword(), existingUser.getPassword());
+        if (existingUser != null && passwordEncoder.matches(user.getPassword(), existingUser.getPassword())) {
+            return jwtUtil.generateToken(user.getUsername());
+        }
+        return null;
     }
     
 }
