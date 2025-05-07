@@ -17,8 +17,6 @@ router.get('/', async (req, res) => {
 router.post('/add', async (req, res) => {
   const { username, exerciseType, description, duration, date } = req.body;
 
-  console.log('Received payload:', req.body);
-
   if (
     typeof username !== 'string' || username.trim() === '' ||
     typeof exerciseType !== 'string' || exerciseType.trim() === '' ||
