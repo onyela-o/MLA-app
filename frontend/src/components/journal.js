@@ -1,28 +1,39 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { request, gql } from 'graphql-request';
 import { Button } from 'react-bootstrap';
 import moment from 'moment';
 import './journal.css';
-import config from '../config'
+import config from '../config';
 
 const Journal = ({ currentUser }) => {
+
   const [startDate, setStartDate] = useState(moment().startOf('week').toDate());
   const [endDate, setEndDate] = useState(moment().endOf('week').toDate());
   const [exercises, setExercises] = useState([]);
 
   const fetchExercises = async () => {
-    try {
-      const url = `${config.apiUrl}/stats/weekly/?user=${currentUser}&start=${moment(startDate).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
-      const response = await axios.get(url);
-      console.log('API Response:', response.data);
-      if (response.data.stats && Array.isArray(response.data.stats)) {
-        setExercises(response.data.stats);
-      } else {
-        console.error('Unexpected response structure:', response.data);
-        setExercises([]);
+    const query = gql`
+      query WeeklyStats($username: String!, $startDate: String!, $endDate: String!) {
+        weeklyUserStats(username: $username, startDate: $startDate, endDate: $endDate) {
+          exerciseType
+          totalDuration
+        }
       }
+    `;
+
+    const variables = {
+      username: currentUser,
+      startDate: moment(startDate).format('YYYY-MM-DD'),
+      endDate: moment(endDate).format('YYYY-MM-DD'),
+    };
+
+    try {
+      const data = await request(`${config.apiUrl}/stats/`, query, variables);
+      console.log('GraphQL response:', data);
+      setExercises(data.weeklyUserStats || []);
     } catch (error) {
-      console.error('Failed to fetch exercises', error);
+      console.error('Failed to fetch weekly stats:', error);
+      setExercises([]);
     }
   };
 
@@ -40,17 +51,17 @@ const Journal = ({ currentUser }) => {
     setEndDate(moment(endDate).add(1, 'weeks').endOf('week').toDate());
   };
 
+
   return (
     <div className="journal-container">
       <h4>Weekly Exercise Journal</h4>
-      <br></br>
       <div className="date-range">
         <Button className="button-small" onClick={goToPreviousWeek}>&larr; Previous</Button>
         <span>{moment(startDate).format('YYYY-MM-DD')} to {moment(endDate).format('YYYY-MM-DD')}</span>
         <Button className="button-small" onClick={goToNextWeek}>Next &rarr;</Button>
-        </div>
+      </div>
       <ul>
-        {exercises && exercises.length > 0 ? (
+        {exercises.length > 0 ? (
           exercises.map((exercise, index) => (
             <li key={index} className="exercise-journal-data">
               {exercise.exerciseType} - {exercise.totalDuration} minutes
