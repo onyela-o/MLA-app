@@ -58,6 +58,9 @@ const Login = ({ onLogin }) => {
           Login
         </Button>
       </Form>
+      <p className="mt-3">
+         <Link to="/reset-password">Forgot your password?</Link>
+      </p>
 
       <p className="mt-3">
     Don't have an account? <Link to="/signup">Sign up</Link>

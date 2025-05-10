@@ -18,6 +18,7 @@ import Journal from "./components/journal";
 import Profile from "./components/profile";
 import { useTheme } from "@mui/material/styles";
 import { useMediaQuery } from "@mui/material";
+import ResetPassword from "./components/resetPassword"
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -69,6 +70,7 @@ function App() {
                 )
               }
             />
+                        <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/"/> : <ResetPassword />} />
             <Route
               path="/trackExercise"
               element={
