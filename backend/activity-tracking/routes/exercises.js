@@ -15,7 +15,7 @@ router.get('/', async (req, res) => {
   
 // POST: Add a new exercise
 router.post('/add', async (req, res) => {
-  const { username, exerciseType, description, duration, date } = req.body;
+  const { username, exerciseType, duration, date } = req.body;
 
   if (
     typeof username !== 'string' || username.trim() === '' ||
@@ -30,7 +30,7 @@ router.post('/add', async (req, res) => {
     const newExercise = new Exercise({
       username,
       exerciseType,
-      description,
+      description: req.body.description,
       duration: Number(duration),
       date: new Date(date),
     });
