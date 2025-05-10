@@ -1,13 +1,12 @@
-FROM gradle:7.2-jdk8 AS build
+FROM gradle:8.4-jdk21 AS build
 
 WORKDIR /home/gradle/src
 
-COPY build.gradle.kts settings.gradle.kts ./
-COPY src ./src
+COPY . . 
 
-RUN gradle bootJar --no-daemon
+RUN gradle clean bootJar --no-daemon --refresh-dependencies
 
-FROM openjdk:8-jre-slim
+FROM eclipse-temurin:21-jre
 
 EXPOSE 8080
 
