@@ -1,7 +1,5 @@
 package com.authservice.auth.controller;
 
-import java.util.Map;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -11,7 +9,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.authservice.auth.model.User;
-import com.authservice.auth.model.UserResponseDTO;
 import com.authservice.auth.service.AuthService;
 
 /**
@@ -37,19 +34,20 @@ public class AuthController {
         if (message.contains("already exists")) {
             return ResponseEntity.badRequest().body(message);
         }
-        UserResponseDTO userResponseDTO = new UserResponseDTO(user.getId(), user.getUsername());
-        return ResponseEntity.ok(userResponseDTO);
+        return ResponseEntity.ok(message); // TODO should return UserResponseDTO or similar
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> authenticateUser(@RequestBody User user) {
         String jwt = accountService.authenticateUser(user);
         if (jwt != null) {
-            UserResponseDTO userResponseDTO = new UserResponseDTO(user.getId(), user.getUsername());
-            return ResponseEntity.ok(Map.of(
-                    "token", jwt,
-                    "user", userResponseDTO
-            )); // TODO add LoginResponse and decide about tokens response
+            // TODO should return ResponseEntity
+            // UserResponseDTO userResponseDTO = new UserResponseDTO(user.getId(), user.getUsername());
+            // return ResponseEntity.ok(Map.of(
+            //         "token", jwt,
+            //         "user", userResponseDTO
+            // ));
+            return ResponseEntity.ok("User authenticated");
         } else {
             return ResponseEntity.status(401).body("Invalid credentials");
         }
