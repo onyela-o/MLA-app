@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
+import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.auth0.jwt.interfaces.JWTVerifier;
 
@@ -32,8 +33,12 @@ public class JwtUtil {
     }
 
     public String validateTokenAndRetrieveSubject(String token) {
-        JWTVerifier verifier = JWT.require(algorithm).build();
-        DecodedJWT jwt = verifier.verify(token);
-        return jwt.getSubject(); // username
+        try {
+            JWTVerifier verifier = JWT.require(algorithm).build();
+            DecodedJWT jwt = verifier.verify(token);
+            return jwt.getSubject(); // username
+        } catch (JWTVerificationException e) {
+            return "Invalid token";
+        }
     }    
 }
