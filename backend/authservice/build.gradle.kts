@@ -37,6 +37,12 @@ springBoot {
     mainClass.set("com.authservice.auth.AuthApplication")
 }
 
+tasks.test {
+    testLogging {
+        events("passed", "failed", "skipped") 
+    }
+}
+
 tasks.withType<Test> {
     useJUnitPlatform()
 }
