@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { request, gql } from 'graphql-request';
 import './statistics.css';
 import config from '../config';
