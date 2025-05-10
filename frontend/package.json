@@ -14,7 +14,7 @@
     "axios": "^0.27.2",
     "bootstrap": "^5.3.2",
     "graphql": "^16.11.0",
-    "graphql-request": "^7.1.2",
+    "graphql-request": "^4.3.0",
     "install": "^0.13.0",
     "moment": "^2.29.4",
     "npm": "^11.3.0",
@@ -48,6 +48,9 @@
     "transform": {
       "^.+\\.[jt]sx?$": "babel-jest"
     },
+    "transformIgnorePatterns": [
+    "/node_modules/(?!graphql-request|graphql)/"
+  ],
     "moduleNameMapper": {
       "\\.(css|less|scss|sass)$": "<rootDir>/__mocks__/styleMock.js",
       "\\.(jpg|jpeg|png|gif|svg)$": "<rootDir>/__mocks__/fileMock.js"
