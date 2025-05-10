@@ -15,7 +15,6 @@
     "graphql": "^16.11.0",
     "graphql-request": "^7.1.2",
     "moment": "^2.29.4",
-    "msw": "^2.8.2",
     "react": "^18.2.0",
     "react-bootstrap": "^2.9.0",
     "react-datepicker": "^4.20.0",
@@ -40,12 +39,16 @@
   },
   "jest": {
     "testEnvironment": "jsdom",
+    "testEnvironmentOptions": {},
     "setupFilesAfterEnv": [
       "<rootDir>/src/setupTests.js"
     ],
     "transform": {
       "^.+\\.[jt]sx?$": "babel-jest"
     },
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(graphql-request|@bundled-es-modules|statuses)/)"
+    ],
     "moduleNameMapper": {
       "\\.(css|less|scss|sass)$": "<rootDir>/__mocks__/styleMock.js",
       "\\.(jpg|jpeg|png|gif|svg)$": "<rootDir>/__mocks__/fileMock.js"
@@ -72,6 +75,10 @@
     "@babel/preset-env": "^7.27.1",
     "@babel/preset-react": "^7.27.1",
     "babel-jest": "^29.7.0",
-    "jest": "^27.5.1"
+    "jest": "^27.5.1",
+    "msw": "^1.2.1",
+    "node-fetch": "^3.3.2",
+    "undici": "^7.8.0",
+    "whatwg-fetch": "^3.6.20"
   }
 }
