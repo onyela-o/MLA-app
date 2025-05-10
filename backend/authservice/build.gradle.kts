@@ -1,28 +1,92 @@
+import org.gradle.api.tasks.testing.Test
+import java.io.ByteArrayOutputStream
+import java.io.File
+import org.gradle.api.tasks.Exec
+
 plugins {
-	java
-	id("org.springframework.boot") version "2.7.16"
-	id("io.spring.dependency-management") version "1.0.15.RELEASE"
+    java
+    id("org.springframework.boot") version "2.7.16"
+    id("io.spring.dependency-management") version "1.0.15.RELEASE"
+    id("jacoco")
 }
 
 group = "com.example"
 version = "0.0.1-SNAPSHOT"
 
 java {
-	sourceCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_1_8
 }
 
 repositories {
-	mavenCentral()
+    mavenCentral()
 }
 
 dependencies {
-	implementation("org.springframework.boot:spring-boot-starter-data-mongodb")
-	implementation("org.springframework.boot:spring-boot-starter-security")
-	implementation("org.springframework.boot:spring-boot-starter-web")
-	testImplementation("org.springframework.boot:spring-boot-starter-test")
-	testImplementation("org.springframework.security:spring-security-test")
+    implementation("org.springframework.boot:spring-boot-starter-data-mongodb")
+    implementation("org.springframework.boot:spring-boot-starter-security")
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.security:spring-security-test")
 }
 
 tasks.withType<Test> {
-	useJUnitPlatform()
+    useJUnitPlatform()
+}
+
+//
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+}
+
+// Generate the Jacoco report after tests and include it in the build
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.jacocoTestReport)
+    violationRules {
+        rule {
+            limit {
+                counter = "INSTRUCTION" // Make sure we are verifying instruction coverage
+                minimum = 0.70.toBigDecimal() // 70% instruction coverage threshold
+            }
+        }
+    }
+}
+
+// Custom task to parse the coverage report
+tasks.register("checkTestCoverage") {
+    group = "verification"
+    description = "Checks instruction coverage percentage from the Jacoco XML report"
+
+    doLast {
+        val coverageXml = file("build/reports/jacoco/test/jacocoTestReport.xml")
+        if (coverageXml.exists()) {
+            // Create a ByteArrayOutputStream to capture output
+            val outputStream = ByteArrayOutputStream()
+
+            // Execute the external shell script to parse the Jacoco XML file and calculate coverage
+            val result = exec {
+                commandLine("bash", "scripts/parse-coverage.sh", coverageXml.absolutePath)
+                standardOutput = outputStream // Capture the output into ByteArrayOutputStream
+                errorOutput = System.err // Direct error messages to stderr
+                isIgnoreExitValue = true // Ensure the task doesn't fail on non-zero exit code
+            }
+
+            // Convert the captured output to a string and trim it
+            val coverageOutput = outputStream.toString().trim()
+
+            // Print the calculated instruction coverage
+            println("🔍 Instruction Coverage: $coverageOutput%")
+
+            // Enforce minimum coverage threshold (e.g., 70%)
+            val coverageThreshold = 70
+            if (coverageOutput.toDouble() < coverageThreshold) {
+                throw GradleException("⚠️ Coverage below threshold! Current coverage: $coverageOutput%. Minimum required: $coverageThreshold%.")
+            }
+        } else {
+            throw GradleException("⚠️ Coverage report not found.")
+        }
+    }
 }

@@ -2,7 +2,7 @@ FROM gradle:7.2-jdk8 AS build
 
 WORKDIR /home/gradle/src
 
-COPY build.gradle.kts .
+COPY build.gradle.kts settings.gradle.kts ./
 COPY src ./src
 
 RUN gradle bootJar --no-daemon
