@@ -50,7 +50,7 @@ describe('POST /exercises/add', () => {
   it('saves a custom exercise type', async () => {
     const response = await request(app).post('/exercises/add').send({
       username: 'Mary',
-      exerciseType: 'Dance',
+      exerciseType: 'Other',
       description: 'Musical Theatre Class at At Your Beat Studio',
       duration: 45,
       date: new Date().toISOString(),
