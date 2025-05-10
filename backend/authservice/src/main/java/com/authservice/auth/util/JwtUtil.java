@@ -12,9 +12,16 @@ import com.auth0.jwt.interfaces.JWTVerifier;
 @Component
 public class JwtUtil {
 
-    private final String SECRET = "my_jwt_secret_key"; // TEMPORARY should be kept safe
-    private final long EXPIRATION_TIME = 86400000; // 24 hours
-    private final Algorithm algorithm = Algorithm.HMAC256(SECRET);
+    private final String SECRET;
+    private final long EXPIRATION_TIME;
+    private final Algorithm algorithm;
+
+    // Default constructor for dev (using hardcoded values)
+    public JwtUtil() {
+        this.SECRET = "my_jwt_secret_key"; // Temporary for dev
+        this.EXPIRATION_TIME = 86400000; // 24 hours for dev
+        this.algorithm = Algorithm.HMAC256(SECRET);
+    }
 
     public String generateToken(String username) {
         return JWT.create()
