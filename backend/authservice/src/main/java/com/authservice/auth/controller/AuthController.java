@@ -34,20 +34,20 @@ public class AuthController {
         if (message.contains("already exists")) {
             return ResponseEntity.badRequest().body(message);
         }
-        return ResponseEntity.ok(message); // TODO should return UserResponseDTO or similar
+        return ResponseEntity.ok(message); // TODO should authenticate after to allow access to app
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> authenticateUser(@RequestBody User user) {
         String jwt = accountService.authenticateUser(user);
         if (jwt != null) {
+            return ResponseEntity.ok("User authenticated");
             // TODO should return ResponseEntity
             // UserResponseDTO userResponseDTO = new UserResponseDTO(user.getId(), user.getUsername());
             // return ResponseEntity.ok(Map.of(
             //         "token", jwt,
             //         "user", userResponseDTO
             // ));
-            return ResponseEntity.ok("User authenticated");
         } else {
             return ResponseEntity.status(401).body("Invalid credentials");
         }
