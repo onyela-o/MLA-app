@@ -1,4 +1,5 @@
 const { Before, After, Given, When, Then } = require('@cucumber/cucumber');
+require('dotenv').config({ path: '.env.bdd' });
 const request = require('supertest');
 const express = require('express');
 const mongoose = require('mongoose');
@@ -14,8 +15,10 @@ app.use('/exercises', exerciseRouter);
 let response;
 let testPayload = {};
 
+const fullUri = `${process.env.MONGODB_URI}/${process.env.MONGODB_DB}?authSource=admin`;
+
 Before(async () => {
-  await mongoose.connect('mongodb://localhost:27017/exercise-bdd-test', {
+  await mongoose.connect(fullUri, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   });
@@ -55,6 +58,9 @@ When('I submit an exercise with custom type {string}', async function (customTyp
 });
 
 When('I submit an exercise without a duration', async function () {
+
+  testPayload = {};
+  
   testPayload = {
     ...testPayload,
     exerciseType: 'Yoga',
@@ -71,8 +77,6 @@ Then('it should be saved successfully', function () {
 });
 
 Then('I should receive a validation error', function () {
-    console.log('Validation error response:', response.statusCode, response.body);
-  
-    //assert.strictEqual(response.statusCode, 400);
-  
+  console.log('Validation error response:', response.statusCode, response.body);
+  assert.strictEqual(response.statusCode, 400); 
 });

@@ -63,8 +63,6 @@ describe('TrackExercise Component', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Save activity/i }));
 
-    await waitFor(() =>
-      expect(screen.getByText(/Please enter a custom activity name./i)).toBeInTheDocument()
-    );
+    await screen.findByText(/Please enter a custom activity name./i);
   });
 });
