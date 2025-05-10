@@ -17,7 +17,7 @@
         "supertest": "^6.3.4"
     },
     "scripts": {
-        "test": "jest",
+        "test": "NODE_ENV=test jest",
         "bdd": "cucumber-js",
         "cy:open": "cypress open",
         "cy:run": "cypress run --config-file ./cypress/cypress.config.js"

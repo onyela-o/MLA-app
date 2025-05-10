@@ -1,4 +1,6 @@
 const request = require('supertest');
+require('dotenv').config({ path: '.env.test' });
+
 const express = require('express');
 const mongoose = require('mongoose');
 const Exercise = require('../models/exercise.model');
@@ -8,13 +10,24 @@ const app = express();
 app.use(express.json());
 app.use('/exercises', exerciseRouter);
 
+const mongoUri = process.env.MONGODB_URI;
+const mongoDb = process.env.MONGODB_DB;
+const fullUri = `${mongoUri}/${mongoDb}?authSource=admin`;
+
 beforeAll(async () => {
-  await mongoose.connect('mongodb://localhost:27017/exercise-test', {
+  await mongoose.connect(fullUri, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   });
   await Exercise.deleteMany({});
 });
+
+afterEach(async () => {
+  if (mongoose.connection.readyState === 1) {
+    await mongoose.connection.db.dropDatabase();
+  }
+});
+
 
 afterAll(async () => {
   await mongoose.connection.close();
