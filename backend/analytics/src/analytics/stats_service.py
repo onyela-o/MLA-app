@@ -162,5 +162,3 @@ class StatsService:
         "exerciseType": exercise_type,
         "totalDuration": summary[0]["totalDuration"] if summary else 0
     }
-
-
