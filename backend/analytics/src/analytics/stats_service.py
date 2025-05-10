@@ -117,7 +117,10 @@ class StatsService:
         print(f"Searching for: username={username}, exercise_type={exercise_type}")
 
         latest_entry = collection.find_one(
-            {"username": username, "exercise_type": exercise_type},
+            {
+                "username": {"$regex": f"^{username}$", "$options": "i"},
+                "exerciseType": {"$regex": f"^{exercise_type}$", "$options": "i"}
+            },
             sort=[("date", -1)]
         )
 
@@ -127,28 +130,37 @@ class StatsService:
 
         print("Found latest entry:", latest_entry)
 
+      
         collection.update_one(
             {"_id": latest_entry["_id"]},
             {"$set": {"duration": int(new_duration)}}
         )
 
-        updated_doc = collection.find_one({"_id": latest_entry["_id"]})
-        print("After update:", updated_doc)
+        updated_document = collection.find_one({"_id": latest_entry["_id"]})
+        print("After update:", updated_document)
 
+        # Aggregation pipeline again
         pipeline = [
-            {"$match": {"username": username, "exercise_type": exercise_type}},
             {
-                "$group": {
-                    "_id": "$exercise_type",
-                    "totalDuration": {"$sum": "$duration"},
-                }
+                "$match": {
+                "username": {"$regex": f"^{username}$", "$options": "i"},
+                "exerciseType": {"$regex": f"^{exercise_type}$", "$options": "i"}
             }
+        },
+        {
+            "$group": {
+                "_id": "$exercise_type",
+                "totalDuration": {"$sum": "$duration"},
+            }
+          }
         ]
-        summary = list(collection.aggregate(pipeline))
 
-        print("Aggregation result:", summary)
+        summary = list(collection.aggregate(pipeline))
+        print("Aggregation:", summary)
 
         return {
-            "exerciseType": exercise_type,
-            "totalDuration": summary[0]["totalDuration"] if summary else 0
-        }
+        "exerciseType": exercise_type,
+        "totalDuration": summary[0]["totalDuration"] if summary else 0
+    }
+
+

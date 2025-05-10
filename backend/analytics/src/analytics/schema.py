@@ -104,6 +104,9 @@ class Mutation:
         """Update the total duration for a specific exercise type for a user  ."""
         username = username.lower()
         exercise_type = exercise_type.lower()
+        
+        print("Updating:", username, exercise_type, new_duration)
+
         stats_service = StatsService(ExerciseDB.get_exercises_collection())
 
      
