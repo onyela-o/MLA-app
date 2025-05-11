@@ -16,7 +16,7 @@ import {
   OutlinedInput,
 } from "@mui/material";
 import { exerciseOptions } from "../consts/exerciseOptions";
-const Profile = () => {
+const Profile = ({ currentUser }) => {
   const [profile, setProfile] = useState({
     firstName: "",
     lastName: "",
