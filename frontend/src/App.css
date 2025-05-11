@@ -1,6 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&display=swap');
 
-body, html, div, h1, h2, h3, p, button {
+body,
+html,
+div,
+h1,
+h2,
+h3,
+p,
+button {
   margin: 0;
   padding: 0;
   border: 0;
@@ -11,7 +18,7 @@ body, html, div, h1, h2, h3, p, button {
 
 body {
   line-height: 1;
-  color: #333; 
+  color: #333;
 }
 
 #appLogo {
@@ -27,7 +34,7 @@ body {
 }
 
 .appTitle h1 {
-  color: #F54996ff;
+  color: #f54996ff;
   font-size: 36px;
   margin: 40px 0 40px 0;
 }
@@ -41,10 +48,9 @@ form {
   margin-bottom: 20px;
 }
 
-
 button.navigationButton {
-  background-color: #F54996ff; 
-  color: white; 
+  background-color: #f54996ff;
+  color: white;
   border: none;
   padding: 10px 20px;
   font-size: 16px;
@@ -65,33 +71,33 @@ p.successMessage {
 
 .componentContainer {
   padding: 30px;
-  background-color: #f0f0f0; 
-  border-radius: 5px; 
+  background-color: #f0f0f0;
+  border-radius: 5px;
 }
 
 .btn-primary {
-  background-color: #F54996 !important;
-  border-color: #F54996ff !important;
+  background-color: #f54996 !important;
+  border-color: #f54996ff !important;
 }
 
 .btn-primary:hover {
-  background-color: #f03087 !important; 
-  border-color: #F54996ff !important; 
+  background-color: #f03087 !important;
+  border-color: #f54996ff !important;
 }
 
 .btn-success {
-  background-color: #F54996 !important;
-  border-color: #F54996ff !important;
+  background-color: #f54996 !important;
+  border-color: #f54996ff !important;
 }
 
 .btn-success:hover {
-  background-color: #f03087 !important;  
-  border-color: #F54996ff !important; 
+  background-color: #f03087 !important;
+  border-color: #f54996ff !important;
 }
 
 input#duration {
-  width: 20%; 
-  margin: auto; 
+  width: 20%;
+  margin: auto;
 }
 
 .form-margin {
@@ -110,7 +116,7 @@ input#duration {
 }
 
 .navbar {
-  background-color: #F54996;
+  background-color: #f54996;
 }
 
 .navbar-nav {

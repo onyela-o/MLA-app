@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
-import config from '../config'
+import config from '../config';
 
 const Signup = ({ onSignup }) => {
   const [formData, setFormData] = useState({ username: '', password: '' });
@@ -13,25 +13,23 @@ const Signup = ({ onSignup }) => {
     setFormData((prevData) => ({ ...prevData, [name]: value }));
   };
 
-
   const handleSignup = async (e) => {
     e.preventDefault();
     setError('');
 
     try {
-        const response = await axios.post(`${config.apiUrl}/auth/signup`, formData);
-        if (response.data === 'User registered successfully!') {
-            console.log('User registered successfully');
-            onSignup(formData.username); 
-        } else {
-            setError(response.data);
-        }
+      const response = await axios.post(`${config.apiUrl}/auth/signup`, formData);
+      if (response.data === 'User registered successfully!') {
+        console.log('User registered successfully');
+        onSignup(formData.username);
+      } else {
+        setError(response.data);
+      }
     } catch (error) {
-        console.error('Error during registration', error);
-        setError(error.response?.data || 'An error occurred during registration. Please try again.');
+      console.error('Error during registration', error);
+      setError(error.response?.data || 'An error occurred during registration. Please try again.');
     }
   };
-
 
   return (
     <div>
@@ -67,8 +65,8 @@ const Signup = ({ onSignup }) => {
         </Button>
       </Form>
       <p className="mt-3">
-    Already have an account? <Link to="/login">Login</Link>
-</p>
+        Already have an account? <Link to="/login">Login</Link>
+      </p>
     </div>
   );
 };

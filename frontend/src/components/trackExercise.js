@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button, Form } from 'react-bootstrap';
 import { trackExercise } from '../api';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import IconButton from '@mui/material/IconButton'; 
+import IconButton from '@mui/material/IconButton';
 import DirectionsRunIcon from '@mui/icons-material/DirectionsRun';
 import BikeIcon from '@mui/icons-material/DirectionsBike';
 import PoolIcon from '@mui/icons-material/Pool';
@@ -18,7 +18,7 @@ const TrackExercise = ({ currentUser }) => {
     duration: 0,
     date: new Date(),
   });
-  const [message, setMessage] = useState(''); 
+  const [message, setMessage] = useState('');
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -41,7 +41,6 @@ const TrackExercise = ({ currentUser }) => {
 
       setMessage('Activity logged successfully! Well done!');
       setTimeout(() => setMessage(''), 2000);
-      
     } catch (error) {
       console.error('There was an error logging your activity!', error);
     }
@@ -51,48 +50,62 @@ const TrackExercise = ({ currentUser }) => {
     <div>
       <h3>Track exercise</h3>
       <Form onSubmit={onSubmit} style={{ maxWidth: '400px', margin: 'auto' }}>
-        
         <Form.Group controlId="formDate" className="form-margin">
           <Form.Label>Date:</Form.Label>
-          <DatePicker 
+          <DatePicker
             selected={state.date}
             onChange={(date) => setState({ ...state, date })}
             dateFormat="yyyy/MM/dd"
           />
         </Form.Group>
         <div style={{ marginBottom: '20px' }}>
-          <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
+          <IconButton
+            color={state.exerciseType === 'Running' ? 'primary' : 'default'}
+            onClick={() => setState({ ...state, exerciseType: 'Running' })}
+          >
             <DirectionsRunIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Cycling' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Cycling' })}>
+          <IconButton
+            color={state.exerciseType === 'Cycling' ? 'primary' : 'default'}
+            onClick={() => setState({ ...state, exerciseType: 'Cycling' })}
+          >
             <BikeIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Swimming' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Swimming' })}>
+          <IconButton
+            color={state.exerciseType === 'Swimming' ? 'primary' : 'default'}
+            onClick={() => setState({ ...state, exerciseType: 'Swimming' })}
+          >
             <PoolIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Gym' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Gym' })}>
+          <IconButton
+            color={state.exerciseType === 'Gym' ? 'primary' : 'default'}
+            onClick={() => setState({ ...state, exerciseType: 'Gym' })}
+          >
             <FitnessCenterIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Other' })}>
-            <OtherIcon fontSize="large" /> 
+          <IconButton
+            color={state.exerciseType === 'Other' ? 'primary' : 'default'}
+            onClick={() => setState({ ...state, exerciseType: 'Other' })}
+          >
+            <OtherIcon fontSize="large" />
           </IconButton>
         </div>
         <Form.Group controlId="description" style={{ marginBottom: '20px' }}>
           <Form.Label>Description:</Form.Label>
-          <Form.Control 
+          <Form.Control
             as="textarea"
             rows={3}
-            required 
-            value={state.description} 
+            required
+            value={state.description}
             onChange={(e) => setState({ ...state, description: e.target.value })}
           />
         </Form.Group>
         <Form.Group controlId="duration" style={{ marginBottom: '40px' }}>
           <Form.Label>Duration (in minutes):</Form.Label>
-          <Form.Control 
-            type="number" 
-            required 
-            value={state.duration} 
+          <Form.Control
+            type="number"
+            required
+            value={state.duration}
             onChange={(e) => setState({ ...state, duration: e.target.value })}
           />
         </Form.Group>
@@ -100,7 +113,7 @@ const TrackExercise = ({ currentUser }) => {
           Save activity
         </Button>
       </Form>
-      {message && <p style={{color: 'green'}}>{message}</p>}
+      {message && <p style={{ color: 'green' }}>{message}</p>}
     </div>
   );
 };

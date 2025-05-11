@@ -26,31 +26,30 @@ const Login = ({ onLogin }) => {
     } catch (err) {
       setError('Failed to login');
     }
-};
+  };
 
   return (
     <div className="login-container">
-
       {error && <Alert variant="danger">{error}</Alert>}
 
       <Form onSubmit={handleLogin}>
         <Form.Group controlId="formUsername">
           <Form.Label>Username</Form.Label>
-          <Form.Control 
-            type="text" 
-            placeholder="Enter username" 
-            value={username} 
-            onChange={(e) => setUsername(e.target.value)} 
+          <Form.Control
+            type="text"
+            placeholder="Enter username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
           />
         </Form.Group>
 
         <Form.Group controlId="formPassword">
           <Form.Label>Password</Form.Label>
-          <Form.Control 
-            type="password" 
-            placeholder="Password" 
-            value={password} 
-            onChange={(e) => setPassword(e.target.value)} 
+          <Form.Control
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
         </Form.Group>
 
@@ -60,8 +59,8 @@ const Login = ({ onLogin }) => {
       </Form>
 
       <p className="mt-3">
-    Don't have an account? <Link to="/signup">Sign up</Link>
-</p>
+        Don't have an account? <Link to="/signup">Sign up</Link>
+      </p>
     </div>
   );
 };

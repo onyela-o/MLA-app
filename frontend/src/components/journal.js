@@ -3,7 +3,7 @@ import axios from 'axios';
 import { Button } from 'react-bootstrap';
 import moment from 'moment';
 import './journal.css';
-import config from '../config'
+import config from '../config';
 
 const Journal = ({ currentUser }) => {
   const [startDate, setStartDate] = useState(moment().startOf('week').toDate());
@@ -45,10 +45,16 @@ const Journal = ({ currentUser }) => {
       <h4>Weekly Exercise Journal</h4>
       <br></br>
       <div className="date-range">
-        <Button className="button-small" onClick={goToPreviousWeek}>&larr; Previous</Button>
-        <span>{moment(startDate).format('YYYY-MM-DD')} to {moment(endDate).format('YYYY-MM-DD')}</span>
-        <Button className="button-small" onClick={goToNextWeek}>Next &rarr;</Button>
-        </div>
+        <Button className="button-small" onClick={goToPreviousWeek}>
+          &larr; Previous
+        </Button>
+        <span>
+          {moment(startDate).format('YYYY-MM-DD')} to {moment(endDate).format('YYYY-MM-DD')}
+        </span>
+        <Button className="button-small" onClick={goToNextWeek}>
+          Next &rarr;
+        </Button>
+      </div>
       <ul>
         {exercises && exercises.length > 0 ? (
           exercises.map((exercise, index) => (
