@@ -13,14 +13,14 @@ const mongoDb = process.env.MONGODB_DB || config.mongoDb;
 app.use(cors());
 app.use(express.json());
 
-const fullUri = `${mongoUri}/${mongoDb}?authSource=admin`
+const fullUri = `${mongoUri}/${mongoDb}?authSource=admin`;
 
 // MongoDB connection
-console.log(`Connecting to Mongo URI: ${mongoUri}/${mongoDb}`)
+console.log(`Connecting to Mongo URI: ${mongoUri}/${mongoDb}`);
 mongoose
   .connect(fullUri, { useNewUrlParser: true, useUnifiedTopology: true })
-  .then(() => console.log("MongoDB database connection established successfully"))
-  .catch((error) => console.error("MongoDB connection error:", error));
+  .then(() => console.log('MongoDB database connection established successfully'))
+  .catch((error) => console.error('MongoDB connection error:', error));
 
 const connection = mongoose.connection;
 mongoose.connection.once('open', () => {
@@ -29,7 +29,7 @@ mongoose.connection.once('open', () => {
 
 // Event listener for MongoDB connection errors
 connection.on('error', (error) => {
-  console.error("MongoDB connection error:", error);
+  console.error('MongoDB connection error:', error);
 });
 
 // Routes
@@ -47,4 +47,4 @@ app.listen(port, () => {
   console.log(`Server is running on port: ${port}`);
 });
 
-module.exports = app;  
+module.exports = app;
