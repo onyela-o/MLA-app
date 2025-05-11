@@ -1,7 +1,8 @@
 {
   "scripts": {
-    "prepare": "husky",
-    "lint:fix": "npm run lint:prettier:fix --workspace frontend && npm run lint:prettier:fix --workspace backend/activity-tracking"
+    "prepare": "husky install",
+    "lint:prettier:fix": "npx prettier --write 'frontend/**/*.{js,jsx,json}'",
+    "lint:fix": "npm run lint:prettier:fix --prefix frontend && npm run lint:prettier:fix --prefix backend/activity-tracking"
   },
   "workspaces": [
     "frontend",
@@ -9,10 +10,10 @@
   ],
   "lint-staged": {
     "frontend/**/*.{js,jsx,json}": [
-      "npm run lint:prettier:fix --workspace frontend"
+      "npm run lint:prettier:fix --prefix frontend"
     ],
     "backend/activity-tracking/**/*.{js,json}": [
-      "npm run lint:prettier:fix --workspace backend/activity-tracking"
+      "npm run lint:prettier:fix --prefix backend/activity-tracking"
     ]
   },
   "devDependencies": {
