@@ -1,23 +1,26 @@
 package com.profileservice.profile.repository;
 
 import com.profileservice.profile.model.Profile;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.data.mongo.DataMongoTest;
-import com.profileservice.ProfileApplication; 
-import org.springframework.boot.test.context.SpringBootTest; 
 
 import java.time.LocalDate;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(classes = ProfileApplication.class)
 @DataMongoTest
 class ProfileRepositoryTest {
 
     @Autowired
     private ProfileRepository profileRepository;
+
+    @AfterEach
+    void tearDown() {
+        profileRepository.deleteAll();
+    }
 
     @Test
     void shouldSaveAndFindProfileByUserId() {

@@ -29,8 +29,7 @@ dependencies {
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.security:spring-security-test")
-
-    testImplementation("de.flapdoodle.embed:de.flapdoodle.embed.mongo:3.5.4")
+    testImplementation("de.flapdoodle.embed:de.flapdoodle.embed.mongo:4.20.0")
 }
 
 tasks.withType<Test> {
