@@ -50,5 +50,5 @@ public class JwtUtil {
             logger.error("Token validation failed: {}", e.getMessage());
             return "Invalid token";
         }
-    }    
+    }
 }

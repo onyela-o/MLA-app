@@ -4,9 +4,9 @@ import java.io.File
 import org.gradle.api.tasks.Exec
 
 plugins {
-	java
-	id("org.springframework.boot") version "2.7.16"
-	id("io.spring.dependency-management") version "1.0.15.RELEASE"
+    java
+    id("org.springframework.boot") version "3.2.0"
+    id("io.spring.dependency-management") version "1.1.4"
     id("jacoco")
 }
 
@@ -28,9 +28,23 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-mongodb")
 	implementation("org.springframework.boot:spring-boot-starter-security")
 	implementation("org.springframework.boot:spring-boot-starter-web")
+	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("com.auth0:java-jwt:4.5.0")
+
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testImplementation("org.springframework.security:spring-security-test")
+	testImplementation("org.mockito:mockito-core:5.4.0")
+	testImplementation("com.github.javafaker:javafaker:1.0.2") {
+		exclude(group = "org.yaml", module = "snakeyaml")
+	}
+
+	compileOnly("org.projectlombok:lombok:1.18.38")
+	annotationProcessor("org.projectlombok:lombok:1.18.38")
+
+}
+
+springBoot {
+    mainClass.set("com.authservice.auth.AuthApplication")
 }
 
 springBoot {
@@ -47,7 +61,6 @@ tasks.withType<Test> {
     useJUnitPlatform()
 }
 
-//
 tasks.jacocoTestReport {
     dependsOn(tasks.test)
     reports {
