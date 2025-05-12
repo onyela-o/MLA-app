@@ -6,7 +6,6 @@ import {
   Stack,
   BottomNavigation,
   BottomNavigationAction,
-  useMediaQuery,
   Box,
 } from "@mui/material";
 import {
@@ -16,13 +15,11 @@ import {
   Person,
   Logout,
 } from "@mui/icons-material";
-import { useTheme } from "@mui/material/styles";
+
 import { useNavigate } from "react-router-dom";
 
-const NavbarComponent = ({ onLogout }) => {
+const NavbarComponent = ({ onLogout, isMobile }) => {
   const navigate = useNavigate();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const onNavigate = (route) => {
     console.log("Navigating to:", route);

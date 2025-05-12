@@ -16,10 +16,15 @@ import Login from "./components/login";
 import Signup from "./components/signup";
 import Journal from "./components/journal";
 import Profile from "./components/profile";
+import { useTheme } from "@mui/material/styles";
+import { useMediaQuery } from "@mui/material";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentUser, setCurrentUser] = useState("");
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const handleLogout = () => {
     setIsLoggedIn(false);
@@ -32,9 +37,11 @@ function App() {
   };
 
   return (
-    <div className="App">
+    <div className="App" style={{ padding: isMobile ? "20px" : "100px" }}>
       <Router>
-        {isLoggedIn && <NavbarComponent onLogout={handleLogout} />}
+        {isLoggedIn && (
+          <NavbarComponent onLogout={handleLogout} isMobile={isMobile} />
+        )}
         <div className="componentContainer">
           <Routes>
             <Route
