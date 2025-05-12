@@ -1,30 +1,42 @@
+
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { request, gql } from 'graphql-request';
 import './statistics.css';
-import config from '../config'
+import config from '../config';
 
 const Statistics = ({ currentUser }) => {
-  const [data, setData] = useState([]);
+  const [exercises, setExercises] = useState([]);
 
   useEffect(() => {
-    const url = `${config.apiUrl}/stats/${currentUser}`;
+    const fetchStatistics = async () => {
+      const query = gql`
+        query GetUserStats($username: String!) {
+          userStats(username: $username) {
+            exerciseType
+            totalDuration
+          }
+        }
+      `;
 
-    axios.get(url)
-      .then(response => {
-        setData(response.data.stats);
-      })
-      .catch(error => {
-        console.error('There was an error fetching the data!', error);
-      });
+      try {
+        const data = await request(`${config.apiUrl}/stats/`, query, {
+          username: currentUser,
+        });
+
+        setExercises(data.userStats);
+      } catch (error) {
+        console.error('GraphQL fetch error........:', error);
+      }
+    };
+
+    fetchStatistics();
   }, [currentUser]);
-
-  const currentUserData = data.find(item => item.username === currentUser);
 
   return (
     <div className="stats-container">
       <h4>Well done, {currentUser}! This is your overall effort:</h4>
-      {currentUserData ? (
-        currentUserData.exercises.map((item, index) => (
+      {exercises.length > 0 ? (
+        exercises.map((item, index) => (
           <div key={index} className="exercise-data">
             <div><strong>{item.exerciseType}</strong></div>
             <div>Total Duration: {item.totalDuration} min</div>
