@@ -8,6 +8,10 @@ import BikeIcon from '@mui/icons-material/DirectionsBike';
 import PoolIcon from '@mui/icons-material/Pool';
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import OtherIcon from '@mui/icons-material/HelpOutline';
+import RowingIcon from '@mui/icons-material/Rowing';
+import SportsRugbyIcon from '@mui/icons-material/SportsRugby';
+import SportsTennisIcon from '@mui/icons-material/SportsTennis';
+import SportsCricketIcon from '@mui/icons-material/SportsCricket';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
@@ -19,14 +23,36 @@ const TrackExercise = ({ currentUser }) => {
     date: new Date(),
   });
   const [message, setMessage] = useState(''); 
+  const [customExerciseType, setCustomExerciseType] = useState('');
 
   const onSubmit = async (e) => {
     e.preventDefault();
 
+    if (state.exerciseType === 'Other' && customExerciseType.trim() === '') {
+      setMessage('Please enter a custom activity name.');
+      setTimeout(() => setMessage(''), 3000);
+      return;
+    }
+
+    if (!state.duration || isNaN(state.duration) || Number(state.duration) <= 0) {
+      setMessage('A valid duration is required');
+      setTimeout(() => setMessage(''), 3000);
+      return;
+    }
+  
     const dataToSubmit = {
       username: currentUser,
-      ...state,
+      exerciseType: state.exerciseType === 'Other' ? customExerciseType.trim() : state.exerciseType,
+      description: state.description.trim(),
+      duration: Number(state.duration),
+      date: state.date.toISOString(),
     };
+  
+  
+    if (!dataToSubmit.exerciseType) {
+      alert('Missing exercise type!');
+      return;
+    }
 
     try {
       const response = await trackExercise(dataToSubmit);
@@ -38,6 +64,7 @@ const TrackExercise = ({ currentUser }) => {
         duration: 0,
         date: new Date(),
       });
+      setCustomExerciseType('');
 
       setMessage('Activity logged successfully! Well done!');
       setTimeout(() => setMessage(''), 2000);
@@ -54,28 +81,56 @@ const TrackExercise = ({ currentUser }) => {
         
         <Form.Group controlId="formDate" className="form-margin">
           <Form.Label>Date:</Form.Label>
-          <DatePicker 
+          <DatePicker
+            id="formDate" 
             selected={state.date}
             onChange={(date) => setState({ ...state, date })}
             dateFormat="yyyy/MM/dd"
           />
         </Form.Group>
         <div style={{ marginBottom: '20px' }}>
-          <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
+          <IconButton aria-label="Running" color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
             <DirectionsRunIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Cycling' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Cycling' })}>
+          <IconButton aria-label="Cycling" color={state.exerciseType === 'Cycling' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Cycling' })}>
             <BikeIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Swimming' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Swimming' })}>
+          <IconButton aria-label="Swimming" color={state.exerciseType === 'Swimming' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Swimming' })}>
             <PoolIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Gym' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Gym' })}>
+          <IconButton aria-label="Gym" color={state.exerciseType === 'Gym' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Gym' })}>
             <FitnessCenterIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Other' })}>
-            <OtherIcon fontSize="large" /> 
+          <IconButton aria-label="Rugby" color={state.exerciseType === 'Rugby' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Rugby' })}>
+            <SportsRugbyIcon fontSize="large" />
           </IconButton>
+          <IconButton aria-label="Tennis" color={state.exerciseType === 'Tennis' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Tennis' })}>
+            <SportsTennisIcon fontSize="large" />
+          </IconButton>
+          <IconButton aria-label="Cricket" color={state.exerciseType === 'Cricket' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Cricket' })}>
+            <SportsCricketIcon fontSize="large" />
+          </IconButton>
+          <IconButton aria-label="Other" color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => { 
+             setState({ ...state, exerciseType: 'Other' });
+             setCustomExerciseType('');
+           }}>
+          <OtherIcon fontSize="large" />
+        </IconButton>
+        {state.exerciseType === 'Other' && (
+        <Form.Group controlId="customType" style={{ marginBottom: '20px' }}>
+        <Form.Label>Enter a custom activity type:</Form.Label>
+        <Form.Control 
+          type="text" 
+          value={customExerciseType} 
+          onChange={(e) => {
+          const input = e.target.value;
+          const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
+          setCustomExerciseType(capitalized);
+        }}
+        required
+      />
+     </Form.Group>
+      )}
         </div>
         <Form.Group controlId="description" style={{ marginBottom: '20px' }}>
           <Form.Label>Description:</Form.Label>
