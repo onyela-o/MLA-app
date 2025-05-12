@@ -4,6 +4,6 @@ import App from "./App";
 
 test("renders app title", () => {
   render(<App />);
-  const title = screen.getByText(/mla fitness app/i);
+  const title = screen.getByText(/MLA Fitness App/i);
   expect(title).toBeInTheDocument();
 });
