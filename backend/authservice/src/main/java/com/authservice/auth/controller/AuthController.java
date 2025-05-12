@@ -1,5 +1,11 @@
 package com.authservice.auth.controller;
 
+import com.authservice.auth.model.dto.PasswordResetTokenRequest;
+import com.authservice.auth.model.dto.PasswordResetTokenResponse;
+import com.authservice.auth.model.dto.ResetPasswordRequest;
+import com.authservice.auth.model.entity.User;
+import com.authservice.auth.service.AuthService;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,15 +16,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.authservice.auth.model.User;
-import com.authservice.auth.service.AuthService;
+import java.util.Map;
 
 /**
  * REST controller for handling authentication-related endpoints.
  * Exposes user registration and login APIs.
- *
+ * <p>
  * Responsibilities:
- * - Handle HTTP requests (e.g. POST /signup, POST /login)
+ * - Handle HTTP requests (e.g. POST /signup, POST /login, POST/request-password-reset, POST/reset-password)
  * - Delegate business logic to service classes
  * - Respond with appropriate HTTP status codes and messages
  */
@@ -61,4 +66,21 @@ public class AuthController {
             return ResponseEntity.status(401).body("Invalid credentials");
         }
     }
+
+    @PostMapping("/request-password-reset")
+    public ResponseEntity<PasswordResetTokenResponse> requestPasswordResetToken(@Valid @RequestBody PasswordResetTokenRequest request) {
+        logger.info("Received request to reset password for user: {}", request.username());
+        PasswordResetTokenResponse response = accountService.requestResetPasswordToken(request.username());
+        logger.info("Password reset token generated for user: {}", request.username());
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<?> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        logger.info("Received request to reset password with token");
+        accountService.resetPassword(request.resetToken(), request.newPassword());
+        logger.info("Password reset successfully with token");
+        return ResponseEntity.ok(Map.of("message", "Password reset successfully"));
+    }
+
 }

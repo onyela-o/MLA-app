@@ -6,8 +6,15 @@ require('dotenv').config();
 
 const app = express();
 const port = process.env.PORT || 5300;
-const mongoUri = process.env.MONGODB_URI || config.mongoUri;
-const mongoDb = process.env.MONGODB_DB || config.mongoDb;
+const isTest = process.env.NODE_ENV === 'test';
+
+const mongoUri = process.env.MONGODB_URI ||
+                 (isTest ? config.test.mongoUri : config.mongoUri);
+
+const mongoDb = process.env.MONGODB_DB ||
+                (isTest ? config.test.mongoDb : config.mongoDb);
+
+
 
 // Middleware setup
 app.use(cors());

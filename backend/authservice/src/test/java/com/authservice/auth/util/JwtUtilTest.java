@@ -1,10 +1,8 @@
-package com.authservice.auth;
+package com.authservice.auth.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import com.authservice.auth.util.JwtUtil;
 
 public class JwtUtilTest {
 
