@@ -8,7 +8,6 @@ import BikeIcon from '@mui/icons-material/DirectionsBike';
 import PoolIcon from '@mui/icons-material/Pool';
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import OtherIcon from '@mui/icons-material/HelpOutline';
-import RowingIcon from '@mui/icons-material/Rowing';
 import SportsRugbyIcon from '@mui/icons-material/SportsRugby';
 import SportsTennisIcon from '@mui/icons-material/SportsTennis';
 import SportsCricketIcon from '@mui/icons-material/SportsCricket';
