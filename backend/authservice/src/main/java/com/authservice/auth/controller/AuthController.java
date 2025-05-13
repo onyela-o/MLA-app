@@ -44,35 +44,6 @@ public class AuthController {
     @Autowired
     private RestTemplate restTemplate;
 
-   private void createProfileForNewUser(String userId) {
-    logger.info("Creating profile for userId: {}", userId);
-
-String profileServiceUrl = "http://localhost/profile/";
-    HttpHeaders headers = new HttpHeaders();
-    headers.setContentType(MediaType.APPLICATION_JSON);
-
-    String json = String.format("""
-        {
-          "userId": "%s",
-          "firstName": "",
-          "lastName": "",
-          "dateOfBirth": null,
-          "exercisePreferences": "",
-          "profilePictureUrl": ""
-        }
-        """, userId);
-
-    HttpEntity<String> entity = new HttpEntity<>(json, headers);
-
-    try {
-        logger.info("Sending request to profile service: {}", json);  // Log the request body
-        ResponseEntity<String> response = restTemplate.postForEntity(profileServiceUrl, entity, String.class);
-        logger.info("Profile creation response: {}", response.getBody());
-    } catch (Exception e) {
-        logger.error("Error while creating profile for userId: {}", userId, e);
-    }
-}
-
     @PostMapping("/signup")
     public ResponseEntity<?> registerUser(@RequestBody User user) {
         logger.info("Received request to register user: {}", user.getUsername());
@@ -82,12 +53,6 @@ String profileServiceUrl = "http://localhost/profile/";
             return ResponseEntity.badRequest().body(message);
         }
         logger.info("User successfully registered: {}", user.getUsername());
-        try {
-            createProfileForNewUser(user.getId());
-        } catch (Exception e) {
-            logger.error("Failed to create profile for userId: {}", user.getId(), e);
-            // Don't block signup if profile creation fails
-        }
         return ResponseEntity.ok(message);
     }
 

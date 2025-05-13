@@ -1,12 +1,3 @@
-package com.profileservice.profile.service;
-
-import com.profileservice.profile.model.Profile;
-import com.profileservice.profile.repository.ProfileRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import java.util.Optional;
-
 @Service
 public class ProfileService {
 
@@ -23,6 +14,19 @@ public class ProfileService {
     }
 
     public Profile saveOrUpdateProfile(Profile profile) {
-        return profileRepository.save(profile);
+        Query query = new Query(Criteria.where("userId").is(profile.getUserId()));
+        Update update = new Update()
+            .set("firstName", profile.getFirstName())
+            .set("lastName", profile.getLastName())
+            .set("dateOfBirth", profile.getDateOfBirth())
+            .set("exercisePreferences", profile.getExercisePreferences())
+            .set("profilePictureUrl", profile.getProfilePictureUrl());
+            
+        Profile updatedProfile = mongoTemplate.findAndModify(query, update, Profile.class);
+        if (updatedProfile == null) {
+            return profileRepository.save(profile);
+        } else {
+            return updatedProfile;
+        }
     }
 }

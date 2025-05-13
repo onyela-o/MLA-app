@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
@@ -14,8 +14,13 @@ import {
   FormControl,
   Chip,
   OutlinedInput,
+  Snackbar,
+  Alert,
 } from "@mui/material";
+import axios from "axios";
+import config from "../config";
 import { exerciseOptions } from "../consts/exerciseOptions";
+
 const Profile = ({ currentUser }) => {
   const [profile, setProfile] = useState({
     firstName: "",
@@ -24,8 +29,40 @@ const Profile = ({ currentUser }) => {
     exercisePreferences: [],
     profilePictureUrl: "",
   });
-
   const [editing, setEditing] = useState(false);
+  const [error, setError] = useState("");
+  const [successSnackbarOpen, setSuccessSnackbarOpen] = useState(false);
+
+  const fetchProfile = async () => {
+    if (!currentUser) return;
+
+    try {
+      const response = await axios.get(
+        `${config.apiUrl}/api/profile/${currentUser}`
+      );
+      const data = response.data;
+      console.log("Fetched profile:", data);
+
+      setProfile({
+        firstName: data.firstName || "",
+        lastName: data.lastName || "",
+        ...(data.dateOfBirth
+          ? { dateOfBirth: data.dateOfBirth.split("T")[0] }
+          : {}),
+        exercisePreferences: data.exercisePreferences
+          ? data.exercisePreferences
+          : [],
+        profilePictureUrl: data.profilePictureUrl || "",
+      });
+    } catch (err) {
+      console.error("Error fetching profile:", err);
+      setError("Failed to load profile.");
+    }
+  };
+
+  useEffect(() => {
+    fetchProfile();
+  }, [currentUser]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -43,34 +80,64 @@ const Profile = ({ currentUser }) => {
     }));
   };
 
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setProfile((prev) => ({
-          ...prev,
-          profilePictureUrl: reader.result,
-        }));
-      };
-      reader.readAsDataURL(file);
-    }
+  const handleFileChange = (event) => {
+    const file = event.target.files[0];
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64Image = reader.result;
+      setProfile((prevProfile) => ({
+        ...prevProfile,
+        profilePictureUrl: base64Image,
+      }));
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleEditToggle = () => {
     setEditing(!editing);
   };
 
-  const handleSave = () => {
-    console.log("Saved profile:", profile);
+  const handleSave = async () => {
+    console.log("Saving profile:", profile);
     setEditing(false);
-    // Send to backend if needed
+
+    try {
+      const updatedProfile = {
+        userId: currentUser,
+        ...profile,
+        exercisePreferences: profile.exercisePreferences,
+      };
+
+      await axios.put(`${config.apiUrl}/api/profile/`, updatedProfile);
+      console.log("Profile updated successfully");
+
+      // Refresh the profile after save
+      fetchProfile();
+
+      // Show success message
+      setSuccessSnackbarOpen(true);
+    } catch (err) {
+      console.error("Error updating profile:", err);
+      setError("Failed to save profile.");
+    }
+  };
+
+  const handleSnackbarClose = (event, reason) => {
+    if (reason === "clickaway") {
+      return;
+    }
+    setSuccessSnackbarOpen(false);
   };
 
   return (
     <Card sx={{ maxWidth: 600, margin: "auto", mt: 5, p: 2 }}>
       <CardHeader title="Profile" sx={{ textAlign: "center" }} />
       <CardContent>
+        {error && (
+          <Typography color="error" align="center" marginBottom={2}>
+            {error}
+          </Typography>
+        )}
         <div style={{ textAlign: "center", marginBottom: "16px" }}>
           {profile.profilePictureUrl ? (
             <Avatar
@@ -84,7 +151,7 @@ const Profile = ({ currentUser }) => {
             </Avatar>
           )}
           {editing && (
-            <Button variant="contained" component="label">
+            <Button variant="contained" component="label" sx={{ mt: 2 }}>
               Upload New Picture
               <input
                 type="file"
@@ -95,6 +162,7 @@ const Profile = ({ currentUser }) => {
             </Button>
           )}
         </div>
+
         {editing ? (
           <>
             <TextField
@@ -171,6 +239,7 @@ const Profile = ({ currentUser }) => {
           </>
         )}
       </CardContent>
+
       <CardActions sx={{ justifyContent: "center" }}>
         {editing ? (
           <Button variant="contained" color="primary" onClick={handleSave}>
@@ -182,6 +251,22 @@ const Profile = ({ currentUser }) => {
           </Button>
         )}
       </CardActions>
+
+      {/* Snackbar for successful save */}
+      <Snackbar
+        open={successSnackbarOpen}
+        autoHideDuration={3000}
+        onClose={handleSnackbarClose}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          onClose={handleSnackbarClose}
+          severity="success"
+          sx={{ width: "100%" }}
+        >
+          Profile saved successfully!
+        </Alert>
+      </Snackbar>
     </Card>
   );
 };

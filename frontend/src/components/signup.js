@@ -1,37 +1,54 @@
-import React, { useState } from 'react';
-import { Button, Form, Alert } from 'react-bootstrap';
-import axios from 'axios';
-import { Link } from 'react-router-dom';
-import config from '../config'
+import React, { useState } from "react";
+import { Button, Form, Alert } from "react-bootstrap";
+import axios from "axios";
+import { Link } from "react-router-dom";
+import config from "../config";
 
 const Signup = ({ onSignup }) => {
-  const [formData, setFormData] = useState({ username: '', password: '' });
-  const [error, setError] = useState('');
+  const [formData, setFormData] = useState({ username: "", password: "" });
+  const [error, setError] = useState("");
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({ ...prevData, [name]: value }));
   };
 
-
   const handleSignup = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
     try {
-        const response = await axios.post(`${config.apiUrl}/auth/signup`, formData);
-        if (response.data === 'User registered successfully!') {
-            console.log('User registered successfully');
-            onSignup(formData.username); 
-        } else {
-            setError(response.data);
-        }
+      const response = await axios.post(
+        `${config.apiUrl}/auth/signup`,
+        formData
+      );
+
+      if (response.data === "User registered successfully!") {
+        console.log("User registered successfully");
+
+        await axios.put(`${config.apiUrl}/profile/`, {
+          userId: formData.username,
+          firstName: "",
+          lastName: "",
+          exercisePreferences: [],
+          profilePictureUrl: "",
+        });
+
+        console.log("Profile created successfully");
+
+        onSignup(formData.username);
+      } else {
+        setError(response.data);
+      }
     } catch (error) {
-        console.error('Error during registration', error);
-        setError(error.response?.data || 'An error occurred during registration. Please try again.');
+      console.error("Error during registration", error);
+      const errorMessage =
+        error.response?.data?.message || // if your backend sends `message`
+        error.response?.data?.error || // if your backend sends `error`
+        "An error occurred during registration. Please try again.";
+      setError(errorMessage);
     }
   };
-
 
   return (
     <div>
@@ -62,13 +79,13 @@ const Signup = ({ onSignup }) => {
           />
         </Form.Group>
 
-        <Button variant="primary" type="submit" style={{ marginTop: '20px' }}>
+        <Button variant="primary" type="submit" style={{ marginTop: "20px" }}>
           Signup
         </Button>
       </Form>
       <p className="mt-3">
-    Already have an account? <Link to="/login">Login</Link>
-</p>
+        Already have an account? <Link to="/login">Login</Link>
+      </p>
     </div>
   );
 };

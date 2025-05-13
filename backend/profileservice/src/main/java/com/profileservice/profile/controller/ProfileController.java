@@ -26,7 +26,7 @@ public class ProfileController {
         return ResponseEntity.ok(profile);
     }
 
-    @PostMapping
+    @PutMapping
     public ResponseEntity<Profile> saveOrUpdateProfile(@RequestBody Profile profile) {
         Profile savedProfile = profileService.saveOrUpdateProfile(profile);
         return ResponseEntity.ok(savedProfile);
