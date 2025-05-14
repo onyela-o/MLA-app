@@ -2,6 +2,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import Statistics from '../components/statistics';
 import { request } from 'graphql-request';
+import { act } from 'react-dom/test-utils';
 
 jest.mock('graphql-request', () => ({
   request: jest.fn(),
@@ -15,15 +16,19 @@ describe('Statistics component', () => {
     jest.clearAllMocks();
   });
 
-  test('renders greeting with username', async () => {
-    request.mockResolvedValueOnce({ userStats: [] });
+test('renders greeting with username', async () => {
 
+  request.mockResolvedValueOnce({ userStats: [] });
+
+  await act(async () => {
     render(<Statistics currentUser={mockUser} />);
-
-    expect(
-      screen.getByText(`Well done, ${mockUser}! This is your overall effort:`)
-    ).toBeInTheDocument();
   });
+
+
+  expect(
+    screen.getByText(`Well done, ${mockUser}! This is your overall effort:`)
+  ).toBeInTheDocument();
+});
 
   test('renders exercise data after fetching from GraphQL', async () => {
     const mockData = {
