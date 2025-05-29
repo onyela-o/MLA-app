@@ -30,7 +30,7 @@ class ProfileRepositoryTest {
                 .firstName("Angela")
                 .lastName("Smith")
                 .dateOfBirth(LocalDate.of(1995, 5, 20))
-                .exercisePreferences("running,yoga")
+                .exercisePreferences(java.util.List.of("running,yoga"))
                 .build();
 
         profileRepository.save(profile);
