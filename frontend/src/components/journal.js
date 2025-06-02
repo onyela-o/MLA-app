@@ -4,21 +4,24 @@ import moment from 'moment';
 import { request, gql } from 'graphql-request';
 import './journal.css';
 import config from '../config';
+import Statistics from './statistics'; 
 
 const Journal = ({ currentUser }) => {
+
   const [startDate, setStartDate] = useState(moment().startOf('week').toDate());
   const [endDate, setEndDate] = useState(moment().endOf('week').toDate());
   const [exercises, setExercises] = useState([]);
 
+
   const fetchExercises = async () => {
-  const query = gql`
-    query GetWeeklyStats($username: String!, $startDate: String!, $endDate: String!) {
-    weeklyUserStats(username: $username, startDate: $startDate, endDate: $endDate) {
-      exerciseType
-      totalDuration
-    }
-    }
-  `;
+    const query = gql`
+      query GetWeeklyStats($username: String!, $startDate: String!, $endDate: String!) {
+        weeklyUserStats(username: $username, startDate: $startDate, endDate: $endDate) {
+          exerciseType
+          totalDuration
+        }
+      }
+    `;
 
     try {
       const variables = {
@@ -28,25 +31,32 @@ const Journal = ({ currentUser }) => {
       };
 
       const data = await request(`${config.apiUrl}/stats/`, query, variables);
-      setExercises(data.weeklyUserStats);
+      setExercises(data.weeklyUserStats); 
     } catch (error) {
-      console.error('Failed to fetch exercises via GraphQL', error);
-      setExercises([]);
+      console.error('Failed to fetch the exercises via GraphQL', error);
+      setExercises([]); 
     }
   };
+
+ 
+  const handleDataUpdate = () => {
+    console.log('Data updated, refetching exercises...');
+    fetchExercises(); 
+  };
+
 
   useEffect(() => {
     fetchExercises();
   }, [currentUser, startDate, endDate]);
 
   const goToPreviousWeek = () => {
-    setStartDate(moment(startDate).subtract(1, 'weeks').startOf('week').format('YYYY-MM-DD'));
-    setEndDate(moment(endDate).subtract(1, 'weeks').endOf('week').format('YYYY-MM-DD'));
+    setStartDate(moment(startDate).subtract(1, 'weeks').startOf('week').toDate());
+    setEndDate(moment(endDate).subtract(1, 'weeks').endOf('week').toDate());
   };
 
   const goToNextWeek = () => {
-    setStartDate(moment(startDate).add(1, 'weeks').startOf('week').format('YYYY-MM-DD'));
-    setEndDate(moment(endDate).add(1, 'weeks').endOf('week').format('YYYY-MM-DD'));
+    setStartDate(moment(startDate).add(1, 'weeks').startOf('week').toDate());
+    setEndDate(moment(endDate).add(1, 'weeks').endOf('week').toDate());
   };
 
   return (
@@ -58,8 +68,11 @@ const Journal = ({ currentUser }) => {
         <span>{moment(startDate).format('YYYY-MM-DD')} to {moment(endDate).format('YYYY-MM-DD')}</span>
         <Button className="button-small" onClick={goToNextWeek}>Next &rarr;</Button>
       </div>
+
+      <Statistics currentUser={currentUser} onDataUpdate={handleDataUpdate} /> {}
+
       <ul>
-        {exercises && exercises.length > 0 ? (
+        {exercises.length > 0 ? (
           exercises.map((exercise, index) => (
             <li key={index} className="exercise-journal-data">
               {exercise.exerciseType} - {exercise.totalDuration} minutes
@@ -74,3 +87,4 @@ const Journal = ({ currentUser }) => {
 };
 
 export default Journal;
+
