@@ -6,7 +6,6 @@ import {
   CardActions,
   Typography,
   TextField,
-  Button,
   Avatar,
   Select,
   MenuItem,
@@ -15,6 +14,7 @@ import {
   Chip,
   OutlinedInput,
 } from "@mui/material";
+import Button from "../components/Button";
 import { exerciseOptions } from "../consts/exerciseOptions";
 const Profile = ({ currentUser }) => {
   const [profile, setProfile] = useState({

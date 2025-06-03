@@ -15,14 +15,17 @@ import {
   Person,
   Logout,
 } from "@mui/icons-material";
-
 import { useNavigate } from "react-router-dom";
+import { useTheme } from "styled-components";
 
 const NavbarComponent = ({ onLogout, isMobile }) => {
   const navigate = useNavigate();
+  const theme = useTheme();
+
+  const iconColor = theme.colors.text;
+  const fontFamily = theme.fonts.base;
 
   const onNavigate = (route) => {
-    console.log("Navigating to:", route);
     switch (route) {
       case "TrackExercise":
         navigate("/trackExercise");
@@ -53,31 +56,21 @@ const NavbarComponent = ({ onLogout, isMobile }) => {
         }}
       >
         <BottomNavigation showLabels>
-          <BottomNavigationAction
-            label="Track"
-            icon={<FitnessCenter />}
-            onClick={() => onNavigate("TrackExercise")}
-          />
-          <BottomNavigationAction
-            label="Stats"
-            icon={<BarChart />}
-            onClick={() => onNavigate("Statistics")}
-          />
-          <BottomNavigationAction
-            label="Journal"
-            icon={<Book />}
-            onClick={() => onNavigate("Journal")}
-          />
-          <BottomNavigationAction
-            label="Profile"
-            icon={<Person />}
-            onClick={() => onNavigate("Profile")}
-          />
-          <BottomNavigationAction
-            label="Logout"
-            icon={<Logout />}
-            onClick={onLogout}
-          />
+          {[
+            { label: "Track", icon: <FitnessCenter />, route: "TrackExercise" },
+            { label: "Stats", icon: <BarChart />, route: "Statistics" },
+            { label: "Journal", icon: <Book />, route: "Journal" },
+            { label: "Profile", icon: <Person />, route: "Profile" },
+            { label: "Logout", icon: <Logout />, route: "Logout" },
+          ].map(({ label, icon, route }) => (
+            <BottomNavigationAction
+              key={label}
+              label={label}
+              icon={React.cloneElement(icon, { htmlColor: iconColor })}
+              onClick={route === "Logout" ? onLogout : () => onNavigate(route)}
+              sx={{ fontFamily }}
+            />
+          ))}
         </BottomNavigation>
       </Box>
     );
@@ -95,61 +88,26 @@ const NavbarComponent = ({ onLogout, isMobile }) => {
       }}
     >
       <Toolbar sx={{ justifyContent: "space-around" }}>
-        <Stack
-          alignItems="center"
-          spacing={0.5}
-          onClick={() => onNavigate("TrackExercise")}
-          sx={{ cursor: "pointer" }}
-        >
-          <FitnessCenter color="action" />
-          <Typography variant="caption" color="textSecondary">
-            Track
-          </Typography>
-        </Stack>
-        <Stack
-          alignItems="center"
-          spacing={0.5}
-          onClick={() => onNavigate("Statistics")}
-          sx={{ cursor: "pointer" }}
-        >
-          <BarChart color="action" />
-          <Typography variant="caption" color="textSecondary">
-            Stats
-          </Typography>
-        </Stack>
-        <Stack
-          alignItems="center"
-          spacing={0.5}
-          onClick={() => onNavigate("Journal")}
-          sx={{ cursor: "pointer" }}
-        >
-          <Book color="action" />
-          <Typography variant="caption" color="textSecondary">
-            Journal
-          </Typography>
-        </Stack>
-        <Stack
-          alignItems="center"
-          spacing={0.5}
-          onClick={() => onNavigate("Profile")}
-          sx={{ cursor: "pointer" }}
-        >
-          <Person color="action" />
-          <Typography variant="caption" color="textSecondary">
-            Profile
-          </Typography>
-        </Stack>
-        <Stack
-          alignItems="center"
-          spacing={0.5}
-          onClick={onLogout}
-          sx={{ cursor: "pointer" }}
-        >
-          <Logout color="action" />
-          <Typography variant="caption" color="textSecondary">
-            Logout
-          </Typography>
-        </Stack>
+        {[
+          { label: "Track", icon: <FitnessCenter />, route: "TrackExercise" },
+          { label: "Stats", icon: <BarChart />, route: "Statistics" },
+          { label: "Journal", icon: <Book />, route: "Journal" },
+          { label: "Profile", icon: <Person />, route: "Profile" },
+          { label: "Logout", icon: <Logout />, route: "Logout" },
+        ].map(({ label, icon, route }) => (
+          <Stack
+            key={label}
+            alignItems="center"
+            spacing={0.5}
+            onClick={route === "Logout" ? onLogout : () => onNavigate(route)}
+            sx={{ cursor: "pointer" }}
+          >
+            {React.cloneElement(icon, { htmlColor: iconColor })}
+            <Typography variant="caption" sx={{ color: iconColor, fontFamily }}>
+              {label}
+            </Typography>
+          </Stack>
+        ))}
       </Toolbar>
     </AppBar>
   );
