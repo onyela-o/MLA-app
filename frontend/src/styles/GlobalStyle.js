@@ -11,7 +11,7 @@ export const GlobalStyle = createGlobalStyle`
     height: 100%;
     font-family: "Merriweather", serif;
     line-height: 1.6;
-    background-color: ${({ theme }) => theme.colors.peach};
+    background-color: ${({ theme }) => theme.colors.lavender};
     color: ${({ theme }) => theme.colors.text};
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

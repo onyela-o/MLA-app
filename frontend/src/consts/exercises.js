@@ -4,6 +4,7 @@ import PoolIcon from "@mui/icons-material/Pool";
 import FitnessCenterIcon from "@mui/icons-material/FitnessCenter";
 import RowingIcon from "@mui/icons-material/Rowing";
 import HikingIcon from "@mui/icons-material/Terrain";
+import RugbyIcon from "@mui/icons-material/SportsRugby"; // for Rugby
 import SelfImprovementIcon from "@mui/icons-material/SelfImprovement"; // for Yoga
 import AccessibilityNewIcon from "@mui/icons-material/AccessibilityNew"; // for Pilates
 import HelpOutlineIcon from "@mui/icons-material/HelpOutline"; // fallback
@@ -19,6 +20,12 @@ export const exercises = [
     id: "cycling",
     name: "Cycling",
     icon: <DirectionsBikeIcon fontSize="large" />,
+  },
+  { id: "rugby", name: "Rugby", icon: <RugbyIcon fontSize="large" /> },
+  {
+    id: "gym",
+    name: "Gym",
+    icon: <FitnessCenterIcon fontSize="large" />,
   },
   {
     id: "weightlifting",

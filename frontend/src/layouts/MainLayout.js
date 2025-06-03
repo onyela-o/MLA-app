@@ -1,4 +1,4 @@
-import NavbarComponent from "../components/Navbar";
+import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { useMediaQuery, useTheme } from "@mui/material";
 import { Outlet } from "react-router-dom";
@@ -9,7 +9,7 @@ const MainLayout = ({ onLogout }) => {
 
   return (
     <>
-      <NavbarComponent onLogout={onLogout} isMobile={isMobile} />
+      <Navbar onLogout={onLogout} isMobile={isMobile} />
       <main
         style={{
           padding: isMobile ? "20px 20px 80px" : "40px",

@@ -6,7 +6,7 @@ import Login from "../pages/Login";
 import Signup from "../pages/Signup";
 import TrackExercise from "../pages/TrackExercise";
 import Statistics from "../pages/Statistics";
-import Journal from "../pages/Journal";
+import Journal from "../pages/journal/Journal";
 import Profile from "../pages/Profile";
 
 export default function AppRoutes({
