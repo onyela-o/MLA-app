@@ -3,18 +3,10 @@ import { Form } from "react-bootstrap";
 import Button from "../components/Button";
 import "bootstrap/dist/css/bootstrap.min.css";
 import IconButton from "@mui/material/IconButton";
-import DirectionsRunIcon from "@mui/icons-material/DirectionsRun";
-import BikeIcon from "@mui/icons-material/DirectionsBike";
-import PoolIcon from "@mui/icons-material/Pool";
-import FitnessCenterIcon from "@mui/icons-material/FitnessCenter";
-import OtherIcon from "@mui/icons-material/HelpOutline";
-import RowingIcon from "@mui/icons-material/Rowing";
-import SportsRugbyIcon from "@mui/icons-material/SportsRugby";
-import SportsTennisIcon from "@mui/icons-material/SportsTennis";
-import SportsCricketIcon from "@mui/icons-material/SportsCricket";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useTrackExercise } from "../hooks/useTrackExercise";
+import { exercises } from "../consts/exercises";
 
 const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
@@ -25,7 +17,7 @@ const TrackExercise = ({ currentUser }) => {
   });
   const [message, setMessage] = useState("");
   const [customExerciseType, setCustomExerciseType] = useState("");
-  const { trackExercise, loading, error } = useTrackExercise();
+  const { trackExercise } = useTrackExercise();
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -77,6 +69,16 @@ const TrackExercise = ({ currentUser }) => {
     }
   };
 
+  const handleSelect = (exerciseId) => {
+    setState((prev) => ({
+      ...prev,
+      exerciseType: exerciseId,
+    }));
+    if (exerciseId !== "other") {
+      setCustomExerciseType("");
+    }
+  };
+
   return (
     <div>
       <h3>Track exercise</h3>
@@ -91,65 +93,11 @@ const TrackExercise = ({ currentUser }) => {
           />
         </Form.Group>
         <div style={{ marginBottom: "20px" }}>
-          <IconButton
-            aria-label="Running"
-            color={state.exerciseType === "Running" ? "primary" : "default"}
-            onClick={() => setState({ ...state, exerciseType: "Running" })}
-          >
-            <DirectionsRunIcon fontSize="large" />
-          </IconButton>
-          <IconButton
-            aria-label="Cycling"
-            color={state.exerciseType === "Cycling" ? "primary" : "default"}
-            onClick={() => setState({ ...state, exerciseType: "Cycling" })}
-          >
-            <BikeIcon fontSize="large" />
-          </IconButton>
-          <IconButton
-            aria-label="Swimming"
-            color={state.exerciseType === "Swimming" ? "primary" : "default"}
-            onClick={() => setState({ ...state, exerciseType: "Swimming" })}
-          >
-            <PoolIcon fontSize="large" />
-          </IconButton>
-          <IconButton
-            aria-label="Gym"
-            color={state.exerciseType === "Gym" ? "primary" : "default"}
-            onClick={() => setState({ ...state, exerciseType: "Gym" })}
-          >
-            <FitnessCenterIcon fontSize="large" />
-          </IconButton>
-          <IconButton
-            aria-label="Rugby"
-            color={state.exerciseType === "Rugby" ? "primary" : "default"}
-            onClick={() => setState({ ...state, exerciseType: "Rugby" })}
-          >
-            <SportsRugbyIcon fontSize="large" />
-          </IconButton>
-          <IconButton
-            aria-label="Tennis"
-            color={state.exerciseType === "Tennis" ? "primary" : "default"}
-            onClick={() => setState({ ...state, exerciseType: "Tennis" })}
-          >
-            <SportsTennisIcon fontSize="large" />
-          </IconButton>
-          <IconButton
-            aria-label="Cricket"
-            color={state.exerciseType === "Cricket" ? "primary" : "default"}
-            onClick={() => setState({ ...state, exerciseType: "Cricket" })}
-          >
-            <SportsCricketIcon fontSize="large" />
-          </IconButton>
-          <IconButton
-            aria-label="Other"
-            color={state.exerciseType === "Other" ? "primary" : "default"}
-            onClick={() => {
-              setState({ ...state, exerciseType: "Other" });
-              setCustomExerciseType("");
-            }}
-          >
-            <OtherIcon fontSize="large" />
-          </IconButton>
+          {exercises.map(({ id, name, icon }) => (
+            <IconButton key={id} onClick={() => handleSelect(id)}>
+              {icon}
+            </IconButton>
+          ))}
           {state.exerciseType === "Other" && (
             <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
               <Form.Label>Enter a custom activity type:</Form.Label>
