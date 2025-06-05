@@ -49,6 +49,20 @@ services:
     networks:
       - app-network
 
+  activityfinder:
+    build:
+      context: ./backend/activityfinder
+    volumes:
+      - ./backend/activityfinder:/app
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@activityfinder_db:5432/activities_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      - activityfinder_db
+    networks:
+      - app-network
+
   authservice:
     build:
       context: ./backend/authservice
@@ -72,9 +86,22 @@ services:
     networks:
       - app-network
 
+  activityfinder_db:
+      image: postgres:14
+      restart: always
+      environment:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: postgres
+        POSTGRES_DB: activities_db
+      volumes:
+        - activityfinder_pgdata:/var/lib/postgresql/data
+      networks:
+        - app-network
+
 networks:
   app-network:
     driver: bridge
 
 volumes:
   mongodbdata:
+  activityfinder_pgdata:
