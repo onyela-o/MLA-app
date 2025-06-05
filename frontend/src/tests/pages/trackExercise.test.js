@@ -1,10 +1,18 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import TrackExercise from "../components/trackExercise";
-import { trackExercise } from "../../api";
+import { screen, fireEvent, waitFor } from "@testing-library/react";
+import TrackExercise from "../../pages/TrackExercise";
+import { useTrackExercise } from "../../hooks/useTrackExercise";
+import { renderWithTheme } from "../utils/renderWithTheme";
 
-jest.mock("../api", () => ({
-  trackExercise: jest.fn(),
+const mockTrackExercise = jest.fn();
+
+jest.mock("../../hooks/useTrackExercise", () => ({
+  __esModule: true,
+  default: () => ({
+    trackExercise: mockTrackExercise,
+    loading: false,
+    error: null,
+  }),
 }));
 
 describe("TrackExercise Component", () => {
@@ -15,7 +23,7 @@ describe("TrackExercise Component", () => {
   });
 
   test("renders form fields correctly", () => {
-    render(<TrackExercise currentUser={currentUser} />);
+    renderWithTheme(<TrackExercise currentUser={currentUser} />);
     expect(screen.getByLabelText(/Date/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Description/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Duration/i)).toBeInTheDocument();
@@ -25,7 +33,7 @@ describe("TrackExercise Component", () => {
   });
 
   test('shows custom input when "Other" option is selected', () => {
-    render(<TrackExercise currentUser={currentUser} />);
+    renderWithTheme(<TrackExercise currentUser={currentUser} />);
     fireEvent.click(screen.getByRole("button", { name: /Other/i }));
     expect(
       screen.getByLabelText(/Enter a custom activity type/i)
@@ -33,11 +41,11 @@ describe("TrackExercise Component", () => {
   });
 
   test("submits a default exercise type", async () => {
-    trackExercise.mockResolvedValueOnce({
+    mockTrackExercise.mockResolvedValueOnce({
       data: { message: "Exercise added!" },
     });
 
-    render(<TrackExercise currentUser={currentUser} />);
+    renderWithTheme(<TrackExercise currentUser={currentUser} />);
 
     fireEvent.click(screen.getByRole("button", { name: /Running/i }));
     fireEvent.change(screen.getByLabelText(/Description/i), {
@@ -50,7 +58,7 @@ describe("TrackExercise Component", () => {
     fireEvent.click(screen.getByRole("button", { name: /Save activity/i }));
 
     await waitFor(() =>
-      expect(trackExercise).toHaveBeenCalledWith(
+      expect(mockTrackExercise).toHaveBeenCalledWith(
         expect.objectContaining({
           username: currentUser,
           exerciseType: "Running",
@@ -66,7 +74,7 @@ describe("TrackExercise Component", () => {
   });
 
   test('shows an error if "Other" is selected but no custom input has been entered', async () => {
-    render(<TrackExercise currentUser={currentUser} />);
+    renderWithTheme(<TrackExercise currentUser={currentUser} />);
     fireEvent.click(screen.getByRole("button", { name: /Other/i }));
     fireEvent.change(screen.getByLabelText(/Description/i), {
       target: { value: "Something fun" },

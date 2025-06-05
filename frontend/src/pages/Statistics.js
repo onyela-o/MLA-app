@@ -30,7 +30,7 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
 
         setExercises(initialized);
       } catch (error) {
-        console.error("GraphQL fetch error:", error);
+        // console.error("GraphQL fetch error:", error?.message);
       }
     };
 
@@ -68,13 +68,13 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
       });
 
       if (response.updateUserStat.success) {
-        console.log("Exercise was updated successfully");
+        // console.log("Exercise was updated successfully");
         if (onDataUpdate) {
           onDataUpdate();
         }
       }
     } catch (error) {
-      console.error("mutation error:", error);
+      // console.error("mutation error:", error);
     }
   };
 

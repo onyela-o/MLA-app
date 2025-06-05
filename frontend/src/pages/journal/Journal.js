@@ -1,8 +1,7 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import moment from "moment";
 import { request, gql } from "graphql-request";
 import SentimentDissatisfiedIcon from "@mui/icons-material/SentimentDissatisfied";
-import styled from "styled-components";
 import config from "../../config/config";
 import Button from "../../components/Button";
 import { exercises as exercisesConst } from "../../consts/exercises";
@@ -20,6 +19,7 @@ import {
   Duration,
   NoData,
 } from "./Journal.styles";
+import { formatDateRange } from "../../consts/dateFormats";
 
 const Journal = ({ currentUser }) => {
   const [startDate, setStartDate] = useState(moment().startOf("week").toDate());
@@ -57,13 +57,8 @@ const Journal = ({ currentUser }) => {
       const data = await request(`${config.apiUrl}/stats/`, query, variables);
       setExercises(data.weeklyUserStats);
     } catch (error) {
-      console.error("Failed to fetch the exercises via GraphQL", error);
       setExercises([]);
     }
-  };
-
-  const handleDataUpdate = () => {
-    fetchExercises();
   };
 
   useEffect(() => {
@@ -98,8 +93,7 @@ const Journal = ({ currentUser }) => {
 
         <DateText>
           <CalendarMonthIcon fontSize="small" />
-          {moment(startDate).format("MMM D")} –{" "}
-          {moment(endDate).format("MMM D, YYYY")}
+          {formatDateRange(startDate, endDate)}
         </DateText>
 
         <Button size="small" onClick={goToNextWeek} aria-label="Next week">
@@ -112,9 +106,13 @@ const Journal = ({ currentUser }) => {
             (ex) =>
               ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
           );
+          const IconComponent = matchedExercise?.icon;
+
           return (
             <Card key={index} index={index}>
-              <IconWrapper>{matchedExercise?.icon}</IconWrapper>
+              <IconWrapper>
+                {IconComponent && <IconComponent fontSize="large" />}
+              </IconWrapper>
               <Info>
                 <ExerciseTitle>
                   {matchedExercise?.name ?? exercise.exerciseType}

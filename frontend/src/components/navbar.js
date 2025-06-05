@@ -40,7 +40,8 @@ const NavbarComponent = ({ onLogout, isMobile }) => {
         navigate("/profile");
         break;
       default:
-        console.error("Invalid route:", route);
+        navigate("/");
+        break;
     }
   };
 
