@@ -1,6 +1,6 @@
 fastapi
 uvicorn
-pydantic
-python-dotenv
-alembic
 sqlalchemy
+psycopg2-binary
+alembic
+python-dotenv
