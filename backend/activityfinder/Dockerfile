@@ -2,7 +2,7 @@
 
 FROM python:3.12.10-slim
 
-ENV PYTHONPATH=/app/src
+ENV PYTHONPATH=/app
 
 WORKDIR /app
 
