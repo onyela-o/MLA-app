@@ -1,7 +1,6 @@
-from backend.activityfinder.app.enums import ActivityCategory
-from pydantic import BaseModel, EmailStr
-from pydantic import BaseModel, Field, validator
 from typing import Optional, List
+from pydantic import BaseModel, EmailStr, ConfigDict
+from app.enums import ActivityCategory
 
 class ActivityBase(BaseModel):
     title: str
@@ -23,5 +22,4 @@ class ActivityCreate(ActivityBase):
 class ActivityOut(ActivityBase):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
