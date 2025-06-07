@@ -33,7 +33,6 @@ const Journal = ({ currentUser }) => {
     const query = gql`
       query GetWeeklyEntries($username: String!, $startDate: String!, $endDate: String!) {
       userExerciseEntries(username: $username, startDate: $startDate, endDate: $endDate) {
-        id
         exerciseType
         duration
         date
@@ -41,16 +40,23 @@ const Journal = ({ currentUser }) => {
       }
   }`;
 
-    try {
       const variables = {
         
-        username: currentUser,
-        startDate: moment(startDate).format("YYYY-MM-DD"),
-        endDate: moment(endDate).format("YYYY-MM-DD"),
-      };
+       username: "mugg",
+       startDate: "2025-06-02",
+       endDate: "2025-06-08",
+       };
+
+        //username: currentUser,
+        //startDate: moment(startDate).format("YYYY-MM-DD"),
+        //endDate: moment(endDate).format("YYYY-MM-DD"),
+      
       console.log("Sending variables:", variables);
 
-      const data = await request(`${config.apiUrl}/stats/`, query, variables);
+  
+     try {
+
+      const data = await request(`${config.apiUrl}/stats/`, query, variables); //  failing
       console.log("GraphQL raw response:", data); // not printing this
       console.log(data);
       console.log("graphql") // not printing this
@@ -58,6 +64,7 @@ const Journal = ({ currentUser }) => {
       console.log(exercises)
       console.log(data.userExerciseEntries);
     } catch (error) {
+      console.error("GraphQL fetch failed:", error);
       setExercises([]);
       console.log(currentUser)
     }
@@ -117,8 +124,9 @@ const Journal = ({ currentUser }) => {
           const IconComponent = matchedExercise?.icon;
 
           return (
-            <Card key={exercise.id || index} index={index}>
-              <IconWrapper>
+            <Card key={`${exercise.exerciseType}-${exercise.date}-${index}`}
+           index={index}>
+               <IconWrapper>
                 {IconComponent && <IconComponent fontSize="large" />}
               </IconWrapper>
               <Info>
@@ -127,7 +135,6 @@ const Journal = ({ currentUser }) => {
                 </ExerciseTitle>
                 <Duration>{exercise.duration} mins</Duration>
                 <div>{moment(exercise.date).format("dddd, MMM D")}</div>
-                {exercise.notes && <div>Note: {exercise.notes}</div>}
               </Info>
             </Card>
           );

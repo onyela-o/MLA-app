@@ -103,7 +103,7 @@ class Query:
     ) -> List[Exercise]:
         all_exercises = ExerciseDB.get_exercises_list()
 
-        # Convert input strings to datetime
+
         start_dt = datetime.strptime(start_date, DATE_FORMAT)
         end_dt = datetime.strptime(end_date, DATE_FORMAT)
 
@@ -114,13 +114,13 @@ class Query:
                 try:
                     ex_dt = datetime.strptime(ex_dt, DATE_FORMAT)
                 except ValueError:
-                    continue  # skip malformed
+                    continue  
 
             if (
                 ex["username"].lower() == username.lower()
                 and start_dt <= ex_dt <= end_dt
             ):
-                ex["date"] = ex_dt.strftime(DATE_FORMAT)  # for serialization
+                ex["date"] = ex_dt.strftime(DATE_FORMAT)  
                 filtered.append(ex)
 
         return [Exercise.from_pydantic(ExerciseModel.from_dict(ex)) for ex in filtered]
