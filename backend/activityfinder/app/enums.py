@@ -8,3 +8,12 @@ class ActivityCategory(str, Enum):
     strength = "strength"
     cycling = "cycling"
     running = "running"
+
+class Weekday(str, Enum):
+    monday = "Monday"
+    tuesday = "Tuesday"
+    wednesday = "Wednesday"
+    thursday = "Thursday"
+    friday = "Friday"
+    saturday = "Saturday"
+    sunday = "Sunday"

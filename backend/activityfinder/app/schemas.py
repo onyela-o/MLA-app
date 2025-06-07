@@ -1,12 +1,12 @@
 from typing import Optional, List
 from pydantic import BaseModel, EmailStr, ConfigDict
-from app.enums import ActivityCategory
+from app.enums import ActivityCategory, Weekday
 
 class ActivityBase(BaseModel):
     title: str
     description: Optional[str]
     category: ActivityCategory
-    day: Optional[List[str]] = []
+    day: Optional[List[Weekday]] = []
     time: Optional[str]
     location: Optional[str]
     latitude: Optional[str]

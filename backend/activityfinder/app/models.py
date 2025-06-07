@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String, Text
+from sqlalchemy.dialects.postgresql import ARRAY
 from app.db import Base
 
 class Activity(Base):
@@ -8,7 +9,7 @@ class Activity(Base):
     title = Column(String, nullable=False)
     description = Column(Text, nullable=True)
     category = Column(String, nullable=False, index=True)  # stores the Enum value as string
-    day = Column(String, nullable=True)                    # comma-separated: "Mon,Tue"
+    day = Column(ARRAY(String), nullable=True)                # comma-separated: "Mon,Tue"
     time = Column(String, nullable=True)
     location = Column(String, nullable=True)
     latitude = Column(String, nullable=True)
