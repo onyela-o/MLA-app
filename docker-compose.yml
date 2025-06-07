@@ -56,10 +56,12 @@ services:
       - ./backend/activityfinder:/app
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@activityfinder_db:5432/activities_db
+      - REDIS_URL=redis://redis:6379
     ports:
       - "8000:8000"
     depends_on:
       - activityfinder_db
+      - redis
     networks:
       - app-network
     command: >
@@ -102,6 +104,12 @@ services:
         - activityfinder_pgdata:/var/lib/postgresql/data
       networks:
         - app-network
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
 
 networks:
   app-network:
