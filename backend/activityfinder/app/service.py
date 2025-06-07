@@ -4,7 +4,7 @@ from sqlalchemy import or_
 from fastapi import HTTPException
 from app import models, schemas
 import logging
-from typing import Optional
+from typing import Optional, List
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +42,7 @@ def search_activities(
     category: Optional[str] = None,
     day: Optional[str] = None,
     query: Optional[str] = None,
-):
+) -> List[models.Activity]:
     try:
         query_set = db.query(models.Activity)
 
