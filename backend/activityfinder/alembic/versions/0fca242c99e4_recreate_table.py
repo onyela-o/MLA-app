@@ -1,19 +1,19 @@
 """recreate table
 
-Revision ID: 9ff8ad5be742
-Revises: 9e918b6a25c1
-Create Date: 2025-06-07 23:25:44.821850
+Revision ID: 0fca242c99e4
+Revises: 
+Create Date: 2025-06-08 00:00:19.105048
 
 """
 from typing import Sequence, Union
 
 from alembic import op
 import sqlalchemy as sa
-
+from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
-revision: str = '9ff8ad5be742'
-down_revision: Union[str, None] = '9e918b6a25c1'
+revision: str = '0fca242c99e4'
+down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
@@ -26,7 +26,7 @@ def upgrade() -> None:
     sa.Column('title', sa.String(), nullable=False),
     sa.Column('description', sa.Text(), nullable=True),
     sa.Column('category', sa.String(), nullable=False),
-    sa.Column('day', sa.String(), nullable=True),
+    sa.Column('day', postgresql.ARRAY(sa.String()), nullable=True),
     sa.Column('time', sa.String(), nullable=True),
     sa.Column('location', sa.String(), nullable=True),
     sa.Column('latitude', sa.String(), nullable=True),

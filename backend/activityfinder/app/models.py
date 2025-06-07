@@ -8,8 +8,8 @@ class Activity(Base):
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, nullable=False)
     description = Column(Text, nullable=True)
-    category = Column(String, nullable=False, index=True)  # stores the Enum value as string
-    day = Column(ARRAY(String), nullable=True)                # comma-separated: "Mon,Tue"
+    category = Column(String, nullable=False, index=True)
+    day = Column(ARRAY(String), nullable=True)
     time = Column(String, nullable=True)
     location = Column(String, nullable=True)
     latitude = Column(String, nullable=True)

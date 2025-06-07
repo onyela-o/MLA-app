@@ -14,7 +14,7 @@ def create_activity(db: Session, activity: schemas.ActivityCreate) -> models.Act
             title=activity.title,
             description=activity.description,
             category=activity.category.value,
-            day=",".join(activity.day) if activity.day else None,
+            day=activity.day,
             time=activity.time,
             location=activity.location,
             latitude=activity.latitude,
