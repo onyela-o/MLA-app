@@ -1,4 +1,5 @@
 from app import schemas, service
+from fastapi import HTTPException
 
 def create_pilates_activity(db):
     activity = schemas.ActivityCreate(
@@ -63,3 +64,16 @@ def test_search_combined_filters(db):
     titles = [r.title for r in results]
     assert "Core Pilates" in titles
     assert "Beginner Tennis Session" in titles
+
+def test_get_activity_by_id_found(db):
+    created = create_pilates_activity(db)
+    activity = service.get_activity_by_id(db, created.id)
+    assert activity.id == created.id
+    assert activity.title == "Core Pilates"
+
+def test_get_activity_by_id_not_found(db):
+    try:
+        service.get_activity_by_id(db, 9999)
+    except HTTPException as e:
+        assert e.status_code == 404
+        assert e.detail == "Activity not found"
