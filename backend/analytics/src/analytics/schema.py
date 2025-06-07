@@ -95,25 +95,35 @@ class Query:
             for stat in stats
         ]
 
-@strawberry.type
-class Mutation:
-    @strawberry.mutation
-    def update_user_exercise(
-        self, username: str, exercise_type: str, new_duration: int
-    ) -> ExerciseSummary:
-        """Update the total duration for a specific exercise type for a user  ."""
-        username = username.lower()
-        exercise_type = exercise_type.lower()
-        
-        print("Updating:", username, exercise_type, new_duration)
 
-        stats_service = StatsService(ExerciseDB.get_exercises_collection())
 
-     
-        updated_summary = stats_service.update_exercise_duration(
-            username, exercise_type, new_duration
-        )
+    @strawberry.field(name="userExerciseEntries")
+    def user_exercise_entries(
+        self, username: str, start_date: str, end_date: str
+    ) -> List[Exercise]:
+        all_exercises = ExerciseDB.get_exercises_list()
 
-        return ExerciseSummary.from_pydantic(
-            ExerciseSummaryModel(**updated_summary)
-        )
+        # Convert input strings to datetime
+        start_dt = datetime.strptime(start_date, DATE_FORMAT)
+        end_dt = datetime.strptime(end_date, DATE_FORMAT)
+
+        filtered = []
+        for ex in all_exercises:
+            ex_dt = ex["date"]
+            if isinstance(ex_dt, str):
+                try:
+                    ex_dt = datetime.strptime(ex_dt, DATE_FORMAT)
+                except ValueError:
+                    continue  # skip malformed
+
+            if (
+                ex["username"].lower() == username.lower()
+                and start_dt <= ex_dt <= end_dt
+            ):
+                ex["date"] = ex_dt.strftime(DATE_FORMAT)  # for serialization
+                filtered.append(ex)
+
+        return [Exercise.from_pydantic(ExerciseModel.from_dict(ex)) for ex in filtered]
+
+
+

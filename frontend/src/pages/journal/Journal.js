@@ -31,39 +31,46 @@ const Journal = ({ currentUser }) => {
 
   const fetchExercises = async () => {
     const query = gql`
-      query GetWeeklyStats(
-        $username: String!
-        $startDate: String!
-        $endDate: String!
-      ) {
-        weeklyUserStats(
-          username: $username
-          startDate: $startDate
-          endDate: $endDate
-        ) {
-          exerciseType
-          totalDuration
-        }
+      query GetWeeklyEntries($username: String!, $startDate: String!, $endDate: String!) {
+      userExerciseEntries(username: $username, startDate: $startDate, endDate: $endDate) {
+        id
+        exerciseType
+        duration
+        date
+        description
       }
-    `;
+  }`;
 
     try {
       const variables = {
+        
         username: currentUser,
         startDate: moment(startDate).format("YYYY-MM-DD"),
         endDate: moment(endDate).format("YYYY-MM-DD"),
       };
+      console.log("Sending variables:", variables);
 
       const data = await request(`${config.apiUrl}/stats/`, query, variables);
-      setExercises(data.weeklyUserStats);
+      console.log("GraphQL raw response:", data); // not printing this
+      console.log(data);
+      console.log("graphql") // not printing this
+      setExercises(data.userExerciseEntries);
+      console.log(exercises)
+      console.log(data.userExerciseEntries);
     } catch (error) {
       setExercises([]);
+      console.log(currentUser)
     }
   };
 
   useEffect(() => {
     fetchExercises();
   }, [currentUser, startDate, endDate]);
+
+  useEffect(() => {
+  console.log("Updated exercises:", exercises);
+}, [exercises]);
+
 
   const goToPreviousWeek = () => {
     setStartDate(
@@ -100,6 +107,7 @@ const Journal = ({ currentUser }) => {
           {isMobile ? "→" : "Next →"}
         </Button>
       </DateNav>
+
       {exercises.length > 0 ? (
         exercises.map((exercise, index) => {
           const matchedExercise = exercisesConst.find(
@@ -109,7 +117,7 @@ const Journal = ({ currentUser }) => {
           const IconComponent = matchedExercise?.icon;
 
           return (
-            <Card key={index} index={index}>
+            <Card key={exercise.id || index} index={index}>
               <IconWrapper>
                 {IconComponent && <IconComponent fontSize="large" />}
               </IconWrapper>
@@ -117,7 +125,9 @@ const Journal = ({ currentUser }) => {
                 <ExerciseTitle>
                   {matchedExercise?.name ?? exercise.exerciseType}
                 </ExerciseTitle>
-                <Duration>{exercise.totalDuration} mins</Duration>
+                <Duration>{exercise.duration} mins</Duration>
+                <div>{moment(exercise.date).format("dddd, MMM D")}</div>
+                {exercise.notes && <div>Note: {exercise.notes}</div>}
               </Info>
             </Card>
           );
@@ -135,3 +145,4 @@ const Journal = ({ currentUser }) => {
 };
 
 export default Journal;
+
