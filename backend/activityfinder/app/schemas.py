@@ -23,3 +23,7 @@ class ActivityOut(ActivityBase):
     id: int
 
     model_config = ConfigDict(from_attributes=True)
+
+class PaginatedActivityResponse(BaseModel):
+    total: int
+    items: List[ActivityOut]
