@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from app import service, schemas, db
-from app.schemas import PaginatedActivityResponse
+from app.schemas import ActivityResponse
 from typing import Optional
 
 router = APIRouter(prefix="/activities", tags=["activities"])
@@ -25,7 +25,7 @@ def create_activity(activity: schemas.ActivityCreate, db: Session = Depends(get_
     """
     return service.create_activity(db, activity)
 
-@router.get("/", response_model=list[schemas.ActivityOut], status_code=200)
+@router.get("/", response_model=schemas.ActivityResponse, status_code=200)
 def list_activities(
     category: Optional[str] = None,
     day: Optional[str] = None,
@@ -42,7 +42,7 @@ def list_activities(
     """
     results = service.search_activities(db, category, day, query)
     paginated = results[skip: skip + limit]
-    return PaginatedActivityResponse(total=len(results), items=paginated)
+    return ActivityResponse(total=len(results), items=paginated)
 
 @router.get("/{activity_id}", response_model=schemas.ActivityOut, status_code=200)
 def get_activity(activity_id: int, db: Session = Depends(get_db)):
