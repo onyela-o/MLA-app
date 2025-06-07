@@ -13,6 +13,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import com.authservice.auth.client.ProfileClient;
 
 import java.util.Optional;
 
@@ -28,12 +29,16 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.doNothing;
 
 @ExtendWith(MockitoExtension.class)
 class AuthServiceTest {
 
     @Mock
     private JwtUtil jwtUtil;
+
+    @Mock
+    private ProfileClient profileClient;
 
     @Mock
     private UserRepository userRepository;
@@ -61,12 +66,15 @@ class AuthServiceTest {
         User user = new User("1","bob", "original5");
         when(userRepository.existsByUsername("bob")).thenReturn(false);
         when(passwordEncoder.encode("original5")).thenReturn("hashed");
+        when(userRepository.save(user)).thenReturn(user);
+        doNothing().when(profileClient).createProfile(any(User.class));
 
         String result = authService.registerUser(user);
 
         assertEquals("User registered successfully!", result);
         assertEquals("hashed", user.getPassword());
         verify(userRepository).save(user);
+        verify(profileClient).createProfile(user);
     }
 
     @Test
