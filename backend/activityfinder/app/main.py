@@ -1,6 +1,9 @@
 from fastapi import FastAPI
-app = FastAPI(title="Activity Finder Service")
+from app.logging_config import setup_logging
 
+setup_logging()
+
+app = FastAPI(title="Activity Finder Service")
 
 @app.get("/")
 def hello():
