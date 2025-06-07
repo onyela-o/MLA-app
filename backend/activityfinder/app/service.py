@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy import or_
 from fastapi import HTTPException
 from app import models, schemas
 import logging
@@ -50,7 +51,12 @@ def search_activities(
         if day:
             query_set = query_set.filter(models.Activity.day.contains(day))
         if query:
-            query_set = query_set.filter(models.Activity.title.ilike(f"%{query}%"))
+            query_set = query_set.filter(
+                or_(
+                    models.Activity.title.ilike(f"%{query}%"),
+                    models.Activity.description.ilike(f"%{query}%")
+                )
+    )
 
         results = query_set.all()
         logger.info(f"Found {len(results)} activities matching filters.")
