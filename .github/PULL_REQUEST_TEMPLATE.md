@@ -2,6 +2,11 @@
 
 Briefly explain the purpose of this PR. Why is this change needed? What problem does it solve?
 
+## ✅ Acceptance Criteria
+
+List the requirements this PR is intended to meet.  
+These should ideally be from tickets, spec docs, or discussions.
+
 ## ✨ Changes made
 
 List the main changes introduced in this PR. Be specific about features, fixes, refactors, config updates, etc.
