@@ -1,7 +1,5 @@
 from sqlalchemy import Column, Integer, String, Text
-from sqlalchemy.ext.declarative import declarative_base
-
-Base = declarative_base()
+from app.db import Base
 
 class Activity(Base):
     __tablename__ = "activities"
@@ -17,6 +15,8 @@ class Activity(Base):
     longitude = Column(String, nullable=True)
     organisation = Column(String, nullable=True)
     contact_email = Column(String, nullable=True)
+    source = Column(String, nullable=True)
+    external_id = Column(String, nullable=True)
 
     def __repr__(self):
         return f"<Activity(title='{self.title}', category='{self.category}', location='{self.location}')>"
