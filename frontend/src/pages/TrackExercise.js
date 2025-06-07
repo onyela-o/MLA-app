@@ -93,9 +93,9 @@ const TrackExercise = ({ currentUser }) => {
           />
         </Form.Group>
         <div style={{ marginBottom: "20px" }}>
-          {exercises.map(({ id, name, icon }) => (
-            <IconButton key={id} onClick={() => handleSelect(id)}>
-              {icon}
+          {exercises.map(({ id, name, icon: Icon }) => (
+            <IconButton key={id} onClick={() => handleSelect(id)} title={name}>
+              <Icon />
             </IconButton>
           ))}
           {state.exerciseType === "Other" && (
