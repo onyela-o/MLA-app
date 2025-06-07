@@ -11,6 +11,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.client.RestTemplate;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -36,6 +40,11 @@ public class AuthService {
     @Autowired
     private JwtUtil jwtUtil;
 
+    @Value("${profileservice.base-url}")
+    private String profileUrl;
+
+    private final RestTemplate restTemplate = new RestTemplate();
+
     public String registerUser(User user) {
         logger.info("Attempting to register user: {}", user.getUsername());
         if (userRepository.existsByUsername(user.getUsername())) {
@@ -49,9 +58,15 @@ public class AuthService {
         }
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        userRepository.save(user);
-        logger.info("User registered successfully: {}", user.getUsername());
+        User savedUser = userRepository.save(user);
+        logger.info("User registered successfully: {}", savedUser.getUsername());
 
+        Map<String, Object> payload = Map.of(
+            "userId", savedUser.getId(),
+            "username", savedUser.getUsername()
+        );
+
+        restTemplate.put(profileUrl, payload);
         return "User registered successfully!";
     }
 
