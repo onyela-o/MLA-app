@@ -38,7 +38,7 @@ const Profile = ({ currentUser }) => {
 
     try {
       const response = await axios.get(
-        `${config.apiUrl}/api/profile/${currentUser}`
+        `${config.apiUrl}/profile/${currentUser}`
       );
       const data = response.data;
       console.log("Fetched profile:", data);
@@ -108,7 +108,7 @@ const Profile = ({ currentUser }) => {
         exercisePreferences: profile.exercisePreferences,
       };
 
-      await axios.put(`${config.apiUrl}/api/profile/`, updatedProfile);
+      await axios.put(`${config.apiUrl}/profile/`, updatedProfile);
       console.log("Profile updated successfully");
 
       // Refresh the profile after save

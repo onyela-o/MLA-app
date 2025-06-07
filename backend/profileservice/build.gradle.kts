@@ -8,12 +8,6 @@ plugins {
 group = "com.example"
 version = "0.0.1-SNAPSHOT"
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
-}
-
 repositories {
 	mavenCentral()
     gradlePluginPortal()
@@ -31,9 +25,8 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.security:spring-security-test")
 
-//    <------------- dependency issues with these need to fix ---------->
-    testImplementation("de.flapdoodle.embed:de.flapdoodle.embed.mongo:4.20.0")
-    testImplementation("de.flapdoodle.embed:de.flapdoodle.embed.mongo.spring3x:4.20.0")
+    testImplementation("org.testcontainers:junit-jupiter:1.19.3")
+    testImplementation("org.testcontainers:mongodb:1.19.3")
 }
 
 springBoot {

@@ -4,37 +4,30 @@ on:
   pull_request:
     branches:
       - main
-      - 'feature/*'
+      - "feature/*"
 
 concurrency:
   group: pr-check-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  backend-test:
-    name: Backend CI - Test & Coverage Enforcement
+  setup:
+    name: Shared Setup
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend/authservice
     outputs:
-      coverage: ${{ steps.extract-coverage.outputs.coverage }}
-
+      gradle-cache-key: ${{ steps.cache-gradle.outputs.cache-primary-key }}
     steps:
-      # Fetches the source code for the repository.
-      - name: Checkout source code
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      # Set up JDK 21 for the backend service
-      - name: Set up JDK 21
+      - name: Set up JDK
         uses: actions/setup-java@v3
         with:
-          java-version: '21'
-          distribution: 'temurin'
+          java-version: "21"
+          distribution: "temurin"
 
-      # Caches Gradle dependencies to speed up subsequent builds.
-      # This is useful for large projects with many dependencies.
-      - name: Cache Gradle dependencies
+      - name: Cache Gradle
+        id: cache-gradle
         uses: actions/cache@v4
         with:
           path: |
@@ -44,22 +37,61 @@ jobs:
           restore-keys: |
             gradle-${{ runner.os }}
 
-        # Configures Gradle for the backend project and use from wrapper.
-      - name: Setup Gradle
-        uses: gradle/gradle-build-action@v3
-        with:
-          build-root-directory: backend/authservice
-          arguments: --no-daemon
+  test-authservice:
+    name: 🧪 AuthService Tests
+    needs: setup
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/authservice
+    outputs:
+      coverage: ${{ steps.extract-coverage.outputs.coverage }}
+    steps:
+      - uses: actions/checkout@v4
 
-      # Make the Gradle wrapper executable
-      - name: Make Gradlew executable
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          java-version: "21"
+          distribution: "temurin"
+
+      - name: Make Gradlew Executable
         run: chmod +x ./gradlew
 
-      # Step 1: Run the tests and generate the Jacoco report code coverage report.
-      - name: Run tests and generate Jacoco report
+      - name: Run Tests & Coverage
         run: ./gradlew test jacocoTestReport --no-daemon
 
-      # Step 2: Extract code coverage from the Jacoco report and sets it as an output.
+      - name: Extract code coverage
+        id: extract-coverage
+        run: |
+          COVERAGE=$(./scripts/parse-coverage.sh build/reports/jacoco/test/jacocoTestReport.xml)
+          echo "COVERAGE=$COVERAGE"
+          echo "coverage=$COVERAGE" >> $GITHUB_OUTPUT
+
+  test-profileservice:
+    name: 🧪 ProfileService Tests
+    needs: setup
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/profileservice
+    outputs:
+      coverage: ${{ steps.extract-coverage.outputs.coverage }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          java-version: "21"
+          distribution: "temurin"
+
+      - name: Make Gradlew Executable
+        run: chmod +x ./gradlew
+
+      - name: Run Tests & Coverage
+        run: ./gradlew test jacocoTestReport --no-daemon
+
       - name: Extract code coverage
         id: extract-coverage
         run: |
@@ -94,7 +126,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '18'
+          node-version: "18"
 
       # Install Node.js dependencies
       - name: Install frontend dependencies
@@ -151,10 +183,10 @@ jobs:
           echo "COMMENT_ID=$comment_id" >> $GITHUB_ENV
 
       # This step determines the coverage status for the backend.
-        # This step checks the backend coverage and sets the status. 
-        # If the coverage is below 70%, it sets a warning status.
-        # If the coverage is above 70%, it sets a success status.
-        # The status is set as an environment variable for later use.
+      # This step checks the backend coverage and sets the status.
+      # If the coverage is below 70%, it sets a warning status.
+      # If the coverage is above 70%, it sets a success status.
+      # The status is set as an environment variable for later use.
       - name: Determine Backend Coverage Status
         id: backend-coverage-status
         run: |
@@ -163,15 +195,15 @@ jobs:
           else
             echo "BACKEND_COVERAGE_STATUS=⚠️ Backend Coverage Warning (Below 70%)" >> $GITHUB_ENV
           fi
-      
+
       # This step determines the coverage status for the frontend.
-        # This step checks issues a warning status as the frontend tests are disabled.
+      # This step checks issues a warning status as the frontend tests are disabled.
       - name: Determine Frontend Coverage Status
         id: frontend-coverage-status
         run: |
-            echo "FRONTEND_COVERAGE_STATUS=⚠️ Frontend tests are currently disabled." >> $GITHUB_ENV
+          echo "FRONTEND_COVERAGE_STATUS=⚠️ Frontend tests are currently disabled." >> $GITHUB_ENV
 
-      #  Uncomment the following block when frontend tests are enabled 
+      #  Uncomment the following block when frontend tests are enabled
       #  - name: Determine Frontend Coverage Status
       #   id: frontend-coverage-status
       #   run: |
@@ -182,9 +214,9 @@ jobs:
       #     fi
 
       # This step posts a comment on the PR with the coverage status.
-        # It uses the GitHub CLI to post the comment.
-        # If a comment already exists, it updates the existing comment.
-        # The comment ID is fetched from the previous step.
+      # It uses the GitHub CLI to post the comment.
+      # If a comment already exists, it updates the existing comment.
+      # The comment ID is fetched from the previous step.
       - name: Post or Update a PR comment with backend and frontend coverage status
         uses: peter-evans/create-or-update-comment@v4
         with:
@@ -193,7 +225,7 @@ jobs:
           body: |
             ### 🛡️ PR Quality Check Summary
             **Test Coverage Threshold**: `70%`
-            
+
             **Backend Coverage**: `${{ needs.backend-test.outputs.coverage }}%`
             ${{ env.BACKEND_COVERAGE_STATUS }}
 

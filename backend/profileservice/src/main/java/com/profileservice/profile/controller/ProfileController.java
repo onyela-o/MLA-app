@@ -37,7 +37,7 @@ public class ProfileController {
         return ResponseEntity.ok(profile);
     }
 
-    @PutMapping
+    @PutMapping({"", "/"})
     public ResponseEntity<Profile> saveOrUpdateProfile(@RequestBody Profile profile) {
         logger.info("Received request to save profile for user: {}", profile.getUserId());
         Profile savedProfile = profileService.saveOrUpdateProfile(profile);

@@ -56,6 +56,7 @@ services:
     environment:
       - SPRING_DATA_MONGODB_DATABASE=authservice
       - SPRING_DATA_MONGODB_URI=mongodb://root:cfgmla23@mongodb:27017
+      - SPRING_PROFILES_ACTIVE=dev
     depends_on:
       - mongodb
     networks:

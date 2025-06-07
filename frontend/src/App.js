@@ -38,7 +38,7 @@ function App() {
 
   return (
     <div className="App" style={{ padding: isMobile ? "20px" : "100px" }}>
-      <Router>
+      <Router basename="/">
         {isLoggedIn && (
           <NavbarComponent onLogout={handleLogout} isMobile={isMobile} />
         )}
