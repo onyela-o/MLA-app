@@ -3,6 +3,7 @@ import { request, gql } from "graphql-request";
 import "./statistics.css";
 import config from "../config/config";
 import Button from "../components/Button";
+import Dashboard from "../components/Dashboard";
 
 const Statistics = ({ currentUser, onDataUpdate }) => {
   const [exercises, setExercises] = useState([]);
@@ -79,7 +80,7 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
   };
 
   return (
-    <div className="stats-container">
+    <><div className="stats-container">
       <h4>Well done, {currentUser}! This is your overall effort:</h4>
       {exercises.length > 0 ? (
         exercises.map((item, index) => (
@@ -98,8 +99,7 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
                     updated[index].totalDuration =
                       parseInt(e.target.value, 10) || 0;
                     setExercises(updated);
-                  }}
-                />
+                  } } />
               ) : (
                 `${item.totalDuration} min`
               )}
@@ -107,9 +107,7 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
             <div>
               {item.isEditing ? (
                 <Button
-                  onClick={() =>
-                    handleSave(item.exerciseType, item.totalDuration, index)
-                  }
+                  onClick={() => handleSave(item.exerciseType, item.totalDuration, index)}
                 >
                   Save
                 </Button>
@@ -119,7 +117,7 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
                     const updated = [...exercises];
                     updated[index].isEditing = true;
                     setExercises(updated);
-                  }}
+                  } }
                 >
                   Edit
                 </Button>
@@ -130,7 +128,7 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
       ) : (
         <p>No data available</p>
       )}
-    </div>
+    </div><Dashboard currentUser={currentUser}></Dashboard></>
   );
 };
 
