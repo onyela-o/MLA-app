@@ -3,18 +3,18 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from app.db import Base
 
-SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"
+DATABASE_URL = "postgresql://postgres:postgres@localhost:5433/activities_test"
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
-TestingSessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
+engine = create_engine(DATABASE_URL)
+TestingSessionLocal = sessionmaker(bind=engine)
 
 @pytest.fixture(scope="function")
 def db():
     Base.metadata.create_all(bind=engine)
-    test_db = TestingSessionLocal()
+    session = TestingSessionLocal()
     try:
-        yield test_db
+        yield session
     finally:
-        test_db.rollback()
-        test_db.close()
+        session.rollback()
+        session.close()
         Base.metadata.drop_all(bind=engine)

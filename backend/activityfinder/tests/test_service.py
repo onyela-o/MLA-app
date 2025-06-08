@@ -1,4 +1,5 @@
 from app import schemas, service
+from app.enums import Weekday
 from fastapi import HTTPException
 
 def create_pilates_activity(db):
@@ -6,7 +7,7 @@ def create_pilates_activity(db):
         title="Core Pilates",
         description="A mat-based Pilates class focusing on core strength",
         category="pilates",
-        day=["Mon", "Wed"],
+        day=[Weekday.monday.value, Weekday.wednesday.value],
         time="09:00",
         location="Wellness Room 2, Balance Studio",
         latitude="51.5074",
@@ -31,9 +32,9 @@ def test_search_by_category(db):
 
 def test_search_by_day(db):
     create_pilates_activity(db)
-    results = service.search_activities(db, day="Mon")
+    results = service.search_activities(db, day=Weekday.wednesday.value)
     assert len(results) == 1
-    assert "Mon" in results[0].day
+    assert Weekday.wednesday.value in results[0].day
 
 def test_search_by_query(db):
     create_pilates_activity(db)
@@ -47,7 +48,7 @@ def test_search_combined_filters(db):
         title="Beginner Tennis Session",
         description="Coaching for new players.",
         category="sport",
-        day=["Mon"],
+        day=[Weekday.monday.value],
         time="11:00",
         location="Park Courts",
         latitude="51.5000",
@@ -59,7 +60,7 @@ def test_search_combined_filters(db):
     )
 
     service.create_activity(db, activity2)
-    results = service.search_activities(db, day="Mon")
+    results = service.search_activities(db, day=Weekday.monday.value)
     assert len(results) == 2
     titles = [r.title for r in results]
     assert "Core Pilates" in titles

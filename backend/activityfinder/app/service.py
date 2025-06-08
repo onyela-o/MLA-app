@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.dialects.postgresql import array
 from sqlalchemy import or_
 from fastapi import HTTPException
 from app import models, schemas
@@ -49,7 +50,7 @@ def search_activities(
         if category:
             query_set = query_set.filter(models.Activity.category == category)
         if day:
-            query_set = query_set.filter(models.Activity.day.contains(day))
+            query_set = query_set.filter(models.Activity.day.contains([day]))
         if query:
             query_set = query_set.filter(
                 or_(
