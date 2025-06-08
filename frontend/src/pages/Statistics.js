@@ -4,6 +4,16 @@ import "./statistics.css";
 import config from "../config/config";
 import Button from "../components/Button";
 import Dashboard from "../components/Dashboard";
+import {
+  StatsContainer,
+  SectionTitle,
+  ExerciseCard,
+  ExerciseLabel,
+  Duration,
+  DashboardWrapper,
+  NoData
+} from './Statistics.styles';
+
 
 const Statistics = ({ currentUser, onDataUpdate }) => {
   const [exercises, setExercises] = useState([]);
@@ -81,16 +91,18 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
 
   return (
   <>
-    <div className="stats-container">
-      <h4>Well done, {currentUser}! This is your overall effort:</h4>
+    <StatsContainer>
+      <SectionTitle>
+        Well done, {currentUser}! This is your overall effort:
+      </SectionTitle>
+
       {exercises.length > 0 ? (
         exercises.map((item, index) => (
-          <div key={index} className="exercise-data">
-            <div>
-              <strong>{item.exerciseType}</strong>
-            </div>
-            <div>
-              Total Duration:{" "}
+          <ExerciseCard key={index} index={index}>
+            <ExerciseLabel>{item.exerciseType}</ExerciseLabel>
+
+            <Duration>
+              Total Duration:{' '}
               {item.isEditing ? (
                 <input
                   type="number"
@@ -105,39 +117,38 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
               ) : (
                 `${item.totalDuration} min`
               )}
-            </div>
-            <div>
-              {item.isEditing ? (
-                <Button
-                  onClick={() =>
-                    handleSave(item.exerciseType, item.totalDuration, index)
-                  }
-                >
-                  Save
-                </Button>
-              ) : (
-                <Button
-                  onClick={() => {
-                    const updated = [...exercises];
-                    updated[index].isEditing = true;
-                    setExercises(updated);
-                  }}
-                >
-                  Edit
-                </Button>
-              )}
-            </div>
-          </div>
+            </Duration>
+
+            {item.isEditing ? (
+              <Button
+                onClick={() =>
+                  handleSave(item.exerciseType, item.totalDuration, index)
+                }
+              >
+                Save
+              </Button>
+            ) : (
+              <Button
+                onClick={() => {
+                  const updated = [...exercises];
+                  updated[index].isEditing = true;
+                  setExercises(updated);
+                }}
+              >
+                Edit
+              </Button>
+            )}
+          </ExerciseCard>
         ))
       ) : (
-        <p>No data available</p>
+        <NoData>No data available</NoData>
       )}
-    </div>
+    </StatsContainer>
 
-    <div className="dashboard-container">
+    <DashboardWrapper>
       <Dashboard currentUser={currentUser} />
-    </div>
+    </DashboardWrapper>
   </>
-)};
+);}
 
 export default Statistics;
