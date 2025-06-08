@@ -22,8 +22,9 @@ import {
 import { formatDateRange } from "../../consts/dateFormats";
 
 const Journal = ({ currentUser }) => {
-  const [startDate, setStartDate] = useState(moment().startOf("week").toDate());
-  const [endDate, setEndDate] = useState(moment().endOf("week").toDate());
+  const [startDate, setStartDate] = useState(moment().startOf("isoWeek").toDate());
+  const [endDate, setEndDate] = useState(moment().endOf("isoWeek").toDate());
+
   const [exercises, setExercises] = useState([]);
 
   const theme = useTheme();
@@ -45,13 +46,18 @@ const Journal = ({ currentUser }) => {
     `;
 
     const variables = {
-         username: "mugg",
-       startDate: "2025-06-02", // this needs to be dynamic
-       endDate: "2025-06-08"  }
+      username: currentUser,
+      startDate: moment(startDate).format("YYYY-MM-DD"),
+      endDate: moment(endDate).format("YYYY-MM-DD"),
+    };
+
+    console.log("Fetching with variables:", variables);
 
     try {
-      const data = await request(`${config.apiUrl}/stats/`, query, variables);
-      const withEditing = data.userExerciseEntries.map((ex) => ({
+      const data = await request(`${config.apiUrl}/stats/?_=${Date.now()}`, query, variables);
+      console.log(data)
+
+      const withEditing = (data?.userExerciseEntries || []).map((ex) => ({
         ...ex,
         isEditing: false,
       }));
@@ -63,7 +69,9 @@ const Journal = ({ currentUser }) => {
   };
 
   useEffect(() => {
-    fetchExercises();
+    if (currentUser) {
+      fetchExercises();
+    }
   }, [currentUser, startDate, endDate]);
 
   const goToPreviousWeek = () => {
@@ -92,17 +100,9 @@ const Journal = ({ currentUser }) => {
     const ex = exercises[index];
 
     const mutation = gql`
-  mutation UpdateExercise(
-    $id: String!
-    $duration: Int!
-    $description: String!
-  ) {
-    updateExerciseEntry(
-      id: $id
-      duration: $duration
-      description: $description
-    )
-  }
+      mutation UpdateExercise($id: String!, $duration: Int!, $description: String!) {
+        updateExerciseEntry(id: $id, duration: $duration, description: $description)
+      }
     `;
 
     try {
@@ -113,7 +113,7 @@ const Journal = ({ currentUser }) => {
       });
 
       toggleEdit(index);
-      window.dispatchEvent(new Event("exerciseUpdated")); 
+      window.dispatchEvent(new Event("exerciseUpdated"));
     } catch (err) {
       console.error("Exercise update failed:", err);
     }
@@ -157,12 +157,12 @@ const Journal = ({ currentUser }) => {
                   <>
                     <input
                       type="number"
-                      value={isNaN(exercise.duration) ? '' : exercise.duration}
+                      value={isNaN(exercise.duration) ? "" : exercise.duration}
                       onChange={(e) => {
-                      const value = e.target.value;
-                      updateExercise(index, "duration", value === '' ? '' : parseInt(value, 10));
-                    }}
-                  />
+                        const value = e.target.value;
+                        updateExercise(index, "duration", value === "" ? "" : parseInt(value, 10));
+                      }}
+                    />
                     <input
                       type="text"
                       value={exercise.description || ""}
@@ -197,6 +197,7 @@ const Journal = ({ currentUser }) => {
 };
 
 export default Journal;
+
 
 
 

@@ -38,8 +38,9 @@ export default function AppRoutes({
             />
             <Route
               path="/journal"
-              element={<Journal currentUser={currentUser} />}
-            />
+              element={
+              <Journal currentUser={currentUser} />}
+              />
             <Route
               path="/profile"
               element={<Profile currentUser={currentUser} />}
