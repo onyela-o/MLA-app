@@ -1,6 +1,8 @@
 from sqlalchemy import Column, Integer, String, Text
 from sqlalchemy.dialects.postgresql import ARRAY
+
 from app.db import Base
+
 
 class Activity(Base):
     __tablename__ = "activities"

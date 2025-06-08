@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class ActivityCategory(str, Enum):
     sports = "sport"
     dance = "dance"
@@ -8,6 +9,7 @@ class ActivityCategory(str, Enum):
     strength = "strength"
     cycling = "cycling"
     running = "running"
+
 
 class Weekday(str, Enum):
     monday = "Monday"

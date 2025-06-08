@@ -1,6 +1,9 @@
-from typing import Optional, List
-from pydantic import BaseModel, EmailStr, ConfigDict
+from typing import List, Optional
+
+from pydantic import BaseModel, ConfigDict, EmailStr
+
 from app.enums import ActivityCategory, Weekday
+
 
 class ActivityBase(BaseModel):
     title: str
@@ -16,13 +19,16 @@ class ActivityBase(BaseModel):
     source: Optional[str] = "manual"
     external_id: Optional[str]
 
+
 class ActivityCreate(ActivityBase):
     pass
+
 
 class ActivityOut(ActivityBase):
     id: int
 
     model_config = ConfigDict(from_attributes=True)
+
 
 class ActivityResponse(BaseModel):
     total: int

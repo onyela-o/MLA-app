@@ -1,23 +1,23 @@
 import logging
-from fastapi import Request, HTTPException
-from fastapi.responses import JSONResponse
+
+from fastapi import HTTPException, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from starlette.status import (
-    HTTP_500_INTERNAL_SERVER_ERROR,
     HTTP_422_UNPROCESSABLE_ENTITY,
+    HTTP_500_INTERNAL_SERVER_ERROR,
 )
 
 logger = logging.getLogger(__name__)
+
 
 async def http_exception_handler(request: Request, exc: HTTPException):
     """
     Handles HTTPExceptions, like 404 Not Found or 403 Forbidden.
     """
     logger.warning(f"HTTP {exc.status_code} on {request.url.path}: {exc.detail}")
-    return JSONResponse(
-        status_code=exc.status_code,
-        content={"detail": exc.detail}
-    )
+    return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+
 
 async def internal_server_error_handler(request: Request, exc: Exception):
     """
@@ -26,8 +26,9 @@ async def internal_server_error_handler(request: Request, exc: Exception):
     logger.exception(f"Unhandled error: {exc}")
     return JSONResponse(
         status_code=HTTP_500_INTERNAL_SERVER_ERROR,
-        content={"detail": "An unexpected error occurred. Please try again later."}
+        content={"detail": "An unexpected error occurred. Please try again later."},
     )
+
 
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
     """
@@ -38,6 +39,6 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         status_code=HTTP_422_UNPROCESSABLE_ENTITY,
         content={
             "detail": exc.errors(),
-            "message": "Invalid input. Please check your request data."
-        }
+            "message": "Invalid input. Please check your request data.",
+        },
     )

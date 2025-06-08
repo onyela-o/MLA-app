@@ -1,13 +1,15 @@
-from sqlalchemy.orm import Session
-from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.dialects.postgresql import array
-from sqlalchemy import or_
-from fastapi import HTTPException
-from app import models, schemas
 import logging
-from typing import Optional, List
+from typing import List, Optional
+
+from fastapi import HTTPException
+from sqlalchemy import or_
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+
+from app import models, schemas
 
 logger = logging.getLogger(__name__)
+
 
 def create_activity(db: Session, activity: schemas.ActivityCreate) -> models.Activity:
     try:
@@ -55,9 +57,9 @@ def search_activities(
             query_set = query_set.filter(
                 or_(
                     models.Activity.title.ilike(f"%{query}%"),
-                    models.Activity.description.ilike(f"%{query}%")
+                    models.Activity.description.ilike(f"%{query}%"),
                 )
-    )
+            )
 
         results = query_set.all()
         logger.info(f"Found {len(results)} activities matching filters.")
@@ -67,9 +69,12 @@ def search_activities(
         logger.exception(f"Error while searching for activities: {e}")
         raise HTTPException(status_code=500, detail="Search failed")
 
+
 def get_activity_by_id(db: Session, activity_id: int) -> models.Activity:
     try:
-        activity = db.query(models.Activity).filter(models.Activity.id == activity_id).first()
+        activity = (
+            db.query(models.Activity).filter(models.Activity.id == activity_id).first()
+        )
         if not activity:
             raise HTTPException(status_code=404, detail="Activity not found")
         return activity
