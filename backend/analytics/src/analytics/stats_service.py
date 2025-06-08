@@ -4,7 +4,7 @@ from pymongo.collection import Collection
 
 from analytics.db_connection import DATE_FORMAT
 
-# Document Keys
+
 USERNAME = "username"
 EXERCISE_TYPE = "exerciseType"
 

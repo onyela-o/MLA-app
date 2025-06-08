@@ -35,6 +35,7 @@ const Journal = ({ currentUser }) => {
     const query = gql`
       query GetWeeklyEntries($username: String!, $startDate: String!, $endDate: String!) {
         userExerciseEntries(username: $username, startDate: $startDate, endDate: $endDate) {
+          id
           exerciseType
           duration
           date
@@ -92,16 +93,12 @@ const Journal = ({ currentUser }) => {
 
     const mutation = gql`
   mutation UpdateExercise(
-    $username: String!
-    $date: String!
-    $exerciseType: String!
+    $id: String!
     $duration: Int!
     $description: String!
   ) {
     updateExerciseEntry(
-      username: $username
-      date: $date
-      exerciseType: $exerciseType
+      id: $id
       duration: $duration
       description: $description
     )
@@ -110,9 +107,7 @@ const Journal = ({ currentUser }) => {
 
     try {
       await request(`${config.apiUrl}/stats/`, mutation, {
-        username: currentUser,
-        date: ex.date,
-        exerciseType: ex.exerciseType,
+        id: ex.id,
         duration: ex.duration,
         description: ex.description || "",
       });
