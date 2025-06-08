@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Bar, Doughnut } from 'react-chartjs-2';
 import {
   Chart,
   ArcElement,
@@ -13,6 +12,8 @@ import moment from 'moment';
 import { request, gql } from 'graphql-request';
 import config from '../config/config';
 
+import DoughnutChart from './DoughnutChart';
+import BarChart from './BarChart';
 
 Chart.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
@@ -67,31 +68,6 @@ const Dashboard = ({ currentUser }) => {
     }
   }, [currentUser]);
 
-  const doughnutChart = {
-    labels: overallStats.map(stat => stat.exerciseType),
-    datasets: [
-      {
-        label: 'Total Minutes',
-        data: overallStats.map(stat => stat.totalDuration),
-        backgroundColor: [
-          '#eb3486', '#f571ac', '#f53794', '#537bc4', '#c99db1',
-          '#fa0573', '#00a950', '#58595b', '#8549ba',
-        ],
-      },
-    ],
-  };
-
-  const barChart = {
-    labels: weeklyStats.map(stat => stat.exerciseType),
-    datasets: [
-      {
-        label: `Duration (${startDate} - ${endDate})`,
-        data: weeklyStats.map(stat => stat.totalDuration),
-        backgroundColor: '#4dc9f6',
-      },
-    ],
-  };
-
   if (loading) return <div>Loading dashboard...</div>;
   if (error) return <div>{error}</div>;
 
@@ -100,7 +76,7 @@ const Dashboard = ({ currentUser }) => {
       <div className="dashboard-section">
         <h4>Overall Stats</h4>
         {overallStats.length > 0 ? (
-          <Doughnut data={doughnutChart} />
+          <DoughnutChart data={overallStats} />
         ) : (
           <p>No overall data available</p>
         )}
@@ -110,7 +86,7 @@ const Dashboard = ({ currentUser }) => {
         <h4>Weekly Stats</h4>
         <p><strong>{startDate}</strong> to <strong>{endDate}</strong></p>
         {weeklyStats.length > 0 ? (
-          <Bar data={barChart} />
+          <BarChart data={weeklyStats} startDate={startDate} endDate={endDate} />
         ) : (
           <p>No weekly data available</p>
         )}
@@ -120,4 +96,5 @@ const Dashboard = ({ currentUser }) => {
 };
 
 export default Dashboard;
+
 
