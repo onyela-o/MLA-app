@@ -45,7 +45,7 @@ const Journal = ({ currentUser }) => {
 
     const variables = {
          username: "mugg",
-       startDate: "2025-06-02",
+       startDate: "2025-06-02", // this needs to be dynamic
        endDate: "2025-06-08"  }
 
     try {
@@ -91,23 +91,21 @@ const Journal = ({ currentUser }) => {
     const ex = exercises[index];
 
     const mutation = gql`
-      mutation UpdateExercise(
-        $username: String!
-        $date: String!
-        $exerciseType: String!
-        $duration: Int!
-        $description: String!
-      ) {
-        updateExerciseEntry(
-          username: $username
-          date: $date
-          exerciseType: $exerciseType
-          duration: $duration
-          description: $description
-        ) {
-          success
-        }
-      }
+  mutation UpdateExercise(
+    $username: String!
+    $date: String!
+    $exerciseType: String!
+    $duration: Int!
+    $description: String!
+  ) {
+    updateExerciseEntry(
+      username: $username
+      date: $date
+      exerciseType: $exerciseType
+      duration: $duration
+      description: $description
+    )
+  }
     `;
 
     try {
@@ -164,9 +162,12 @@ const Journal = ({ currentUser }) => {
                   <>
                     <input
                       type="number"
-                      value={exercise.duration}
-                      onChange={(e) => updateExercise(index, "duration", parseInt(e.target.value, 10))}
-                    />
+                      value={isNaN(exercise.duration) ? '' : exercise.duration}
+                      onChange={(e) => {
+                      const value = e.target.value;
+                      updateExercise(index, "duration", value === '' ? '' : parseInt(value, 10));
+                    }}
+                  />
                     <input
                       type="text"
                       value={exercise.description || ""}

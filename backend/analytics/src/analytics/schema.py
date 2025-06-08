@@ -125,7 +125,6 @@ class Query:
 
         return [Exercise.from_pydantic(ExerciseModel.from_dict(ex)) for ex in filtered]
 
-        import strawberry
 
 @strawberry.type
 class Mutation:
@@ -138,8 +137,17 @@ class Mutation:
         duration: int,
         description: str
     ) -> bool:
-        print(f"Updating exercise for {username} on {date}")
-        return True
+        stats_service = StatsService(ExerciseDB.get_exercises_collection())
+
+        success = stats_service.update_exercise_entry(
+            username, date, exercise_type, duration, description
+        )
+
+        print(f"[DEBUG] Update attempted for {username} on {date} | Success: {success}")
+        return success
+
+
+
 
 
 
