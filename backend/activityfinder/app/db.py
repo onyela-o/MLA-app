@@ -20,3 +20,12 @@ SessionLocal = sessionmaker(
 
 # Metadata object used by Alembic to generate and apply DB migrations
 metadata = MetaData()
+
+# Function to provide a database session to each request
+# It opens a connection at the start and closes it when the request is done
+def get_db():
+    db_session = SessionLocal()
+    try:
+        yield db_session
+    finally:
+        db_session.close()

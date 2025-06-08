@@ -1,19 +1,11 @@
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
-from app import service, schemas, db
+from app import service, schemas
 from app.schemas import ActivityResponse
+from app.db import get_db
 from typing import Optional
 
 router = APIRouter(prefix="/activities", tags=["activities"])
-
-# Function to provide a database session to each request
-# It opens a connection at the start and closes it when the request is done
-def get_db():
-    db_session = db.SessionLocal()
-    try:
-        yield db_session
-    finally:
-        db_session.close()
 
 @router.post("/", response_model=schemas.ActivityOut, status_code=201)
 def create_activity(activity: schemas.ActivityCreate, db: Session = Depends(get_db)):
