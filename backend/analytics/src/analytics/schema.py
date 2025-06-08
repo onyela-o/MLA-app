@@ -125,5 +125,22 @@ class Query:
 
         return [Exercise.from_pydantic(ExerciseModel.from_dict(ex)) for ex in filtered]
 
+        import strawberry
+
+@strawberry.type
+class Mutation:
+    @strawberry.mutation
+    def update_exercise_entry(
+        self,
+        username: str,
+        date: str,
+        exercise_type: str,
+        duration: int,
+        description: str
+    ) -> bool:
+        print(f"Updating exercise for {username} on {date}")
+        return True
+
+
 
 

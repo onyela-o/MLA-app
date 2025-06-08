@@ -30,43 +30,34 @@ const Journal = ({ currentUser }) => {
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const fetchExercises = async () => {
+    if (!currentUser) return;
+
     const query = gql`
       query GetWeeklyEntries($username: String!, $startDate: String!, $endDate: String!) {
-      userExerciseEntries(username: $username, startDate: $startDate, endDate: $endDate) {
-        exerciseType
-        duration
-        date
-        description
+        userExerciseEntries(username: $username, startDate: $startDate, endDate: $endDate) {
+          exerciseType
+          duration
+          date
+          description
+        }
       }
-  }`;
+    `;
 
-      const variables = {
-        
-       username: "mugg",
+    const variables = {
+         username: "mugg",
        startDate: "2025-06-02",
-       endDate: "2025-06-08",
-       };
+       endDate: "2025-06-08"  }
 
-        //username: currentUser,
-        //startDate: moment(startDate).format("YYYY-MM-DD"),
-        //endDate: moment(endDate).format("YYYY-MM-DD"),
-      
-      console.log("Sending variables:", variables);
-
-  
-     try {
-
-      const data = await request(`${config.apiUrl}/stats/`, query, variables); //  failing
-      console.log("GraphQL raw response:", data); // not printing this
-      console.log(data);
-      console.log("graphql") // not printing this
-      setExercises(data.userExerciseEntries);
-      console.log(exercises)
-      console.log(data.userExerciseEntries);
+    try {
+      const data = await request(`${config.apiUrl}/stats/`, query, variables);
+      const withEditing = data.userExerciseEntries.map((ex) => ({
+        ...ex,
+        isEditing: false,
+      }));
+      setExercises(withEditing);
     } catch (error) {
       console.error("GraphQL fetch failed:", error);
       setExercises([]);
-      console.log(currentUser)
     }
   };
 
@@ -74,15 +65,8 @@ const Journal = ({ currentUser }) => {
     fetchExercises();
   }, [currentUser, startDate, endDate]);
 
-  useEffect(() => {
-  console.log("Updated exercises:", exercises);
-}, [exercises]);
-
-
   const goToPreviousWeek = () => {
-    setStartDate(
-      moment(startDate).subtract(1, "weeks").startOf("week").toDate()
-    );
+    setStartDate(moment(startDate).subtract(1, "weeks").startOf("week").toDate());
     setEndDate(moment(endDate).subtract(1, "weeks").endOf("week").toDate());
   };
 
@@ -91,17 +75,63 @@ const Journal = ({ currentUser }) => {
     setEndDate(moment(endDate).add(1, "weeks").endOf("week").toDate());
   };
 
+  const toggleEdit = (index) => {
+    const updated = [...exercises];
+    updated[index].isEditing = !updated[index].isEditing;
+    setExercises(updated);
+  };
+
+  const updateExercise = (index, field, value) => {
+    const updated = [...exercises];
+    updated[index][field] = value;
+    setExercises(updated);
+  };
+
+  const saveExercise = async (index) => {
+    const ex = exercises[index];
+
+    const mutation = gql`
+      mutation UpdateExercise(
+        $username: String!
+        $date: String!
+        $exerciseType: String!
+        $duration: Int!
+        $description: String!
+      ) {
+        updateExerciseEntry(
+          username: $username
+          date: $date
+          exerciseType: $exerciseType
+          duration: $duration
+          description: $description
+        ) {
+          success
+        }
+      }
+    `;
+
+    try {
+      await request(`${config.apiUrl}/stats/`, mutation, {
+        username: currentUser,
+        date: ex.date,
+        exerciseType: ex.exerciseType,
+        duration: ex.duration,
+        description: ex.description || "",
+      });
+
+      toggleEdit(index);
+      window.dispatchEvent(new Event("exerciseUpdated")); 
+    } catch (err) {
+      console.error("Exercise update failed:", err);
+    }
+  };
+
   return (
     <JournalContainer>
       <Header>Weekly Exercise Journal</Header>
 
       <DateNav>
-        <Button
-          outlined
-          size="small"
-          onClick={goToPreviousWeek}
-          aria-label="Previous week"
-        >
+        <Button outlined size="small" onClick={goToPreviousWeek}>
           {isMobile ? "←" : "← Previous"}
         </Button>
 
@@ -110,7 +140,7 @@ const Journal = ({ currentUser }) => {
           {formatDateRange(startDate, endDate)}
         </DateText>
 
-        <Button size="small" onClick={goToNextWeek} aria-label="Next week">
+        <Button size="small" onClick={goToNextWeek}>
           {isMobile ? "→" : "Next →"}
         </Button>
       </DateNav>
@@ -118,32 +148,51 @@ const Journal = ({ currentUser }) => {
       {exercises.length > 0 ? (
         exercises.map((exercise, index) => {
           const matchedExercise = exercisesConst.find(
-            (ex) =>
-              ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
+            (ex) => ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
           );
           const IconComponent = matchedExercise?.icon;
 
           return (
-            <Card key={`${exercise.exerciseType}-${exercise.date}-${index}`}
-           index={index}>
-               <IconWrapper>
+            <Card key={`${exercise.exerciseType}-${exercise.date}-${index}`} index={index}>
+              <IconWrapper>
                 {IconComponent && <IconComponent fontSize="large" />}
               </IconWrapper>
               <Info>
-                <ExerciseTitle>
-                  {matchedExercise?.name ?? exercise.exerciseType}
-                </ExerciseTitle>
-                <Duration>{exercise.duration} mins</Duration>
-                <div>{moment(exercise.date).format("dddd, MMM D")}</div>
+                <ExerciseTitle>{matchedExercise?.name ?? exercise.exerciseType}</ExerciseTitle>
+
+                {exercise.isEditing ? (
+                  <>
+                    <input
+                      type="number"
+                      value={exercise.duration}
+                      onChange={(e) => updateExercise(index, "duration", parseInt(e.target.value, 10))}
+                    />
+                    <input
+                      type="text"
+                      value={exercise.description || ""}
+                      onChange={(e) => updateExercise(index, "description", e.target.value)}
+                    />
+                    <Button size="small" onClick={() => saveExercise(index)}>
+                      Save
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Duration>{exercise.duration} mins</Duration>
+                    <div>{moment(exercise.date).format("dddd, MMM D")}</div>
+                    {exercise.description && <div>{exercise.description}</div>}
+                    <Button size="small" onClick={() => toggleEdit(index)}>
+                      Edit
+                    </Button>
+                  </>
+                )}
               </Info>
             </Card>
           );
         })
       ) : (
         <NoData>
-          <SentimentDissatisfiedIcon
-            style={{ fontSize: "2rem", marginBottom: "0.5rem" }}
-          />
+          <SentimentDissatisfiedIcon style={{ fontSize: "2rem", marginBottom: "0.5rem" }} />
           <div>No exercises found for this period.</div>
         </NoData>
       )}
@@ -152,4 +201,6 @@ const Journal = ({ currentUser }) => {
 };
 
 export default Journal;
+
+
 

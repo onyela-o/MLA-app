@@ -1,34 +1,46 @@
 import React, { useState, useEffect } from "react";
 import { request, gql } from "graphql-request";
-import "./statistics.css";
 import config from "../config/config";
+import "./statistics.css";
 
 const Statistics = ({ currentUser }) => {
   const [exercises, setExercises] = useState([]);
 
-  useEffect(() => {
-    const fetchStatistics = async () => {
-      const query = gql`
-        query GetUserStats($username: String!) {
-          userStats(username: $username) {
-            exerciseType
-            totalDuration
-          }
+  const fetchStatistics = async () => {
+    const query = gql`
+      query GetUserStats($username: String!) {
+        userStats(username: $username) {
+          exerciseType
+          totalDuration
         }
-      `;
-
-      try {
-        const data = await request(`${config.apiUrl}/stats/`, query, {
-          username: currentUser,
-        });
-
-        setExercises(data.userStats);
-      } catch (error) {
-        console.error("GraphQL fetch error:", error?.message);
       }
+    `;
+
+    try {
+      const data = await request(`${config.apiUrl}/stats/`, query, {
+        username: currentUser,
+      });
+
+      setExercises(data.userStats);
+    } catch (error) {
+      console.error("GraphQL fetch error:", error?.message);
+    }
+  };
+
+  useEffect(() => {
+    if (!currentUser) return;
+    fetchStatistics();
+
+    // Listen for update events from Journal component
+    const handleExerciseUpdate = () => {
+      fetchStatistics();
     };
 
-    fetchStatistics();
+    window.addEventListener("exerciseUpdated", handleExerciseUpdate);
+
+    return () => {
+      window.removeEventListener("exerciseUpdated", handleExerciseUpdate);
+    };
   }, [currentUser]);
 
   return (
@@ -51,3 +63,4 @@ const Statistics = ({ currentUser }) => {
 };
 
 export default Statistics;
+
