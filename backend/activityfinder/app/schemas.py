@@ -6,9 +6,9 @@ class ActivityBase(BaseModel):
     title: str
     description: Optional[str]
     category: ActivityCategory
-    day: Optional[List[Weekday]] = []
-    time: Optional[str]
-    location: Optional[str]
+    day: List[Weekday]
+    time: str
+    location: str
     latitude: Optional[str]
     longitude: Optional[str]
     organisation: Optional[str]
