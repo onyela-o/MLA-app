@@ -4,6 +4,8 @@ from app import service, schemas
 from app.schemas import ActivityResponse
 from app.db import get_db
 from typing import Optional
+from fastapi_limiter.depends import RateLimiter
+from fastapi import Depends
 
 router = APIRouter(prefix="/activities", tags=["activities"])
 
@@ -17,7 +19,8 @@ def create_activity(activity: schemas.ActivityCreate, db: Session = Depends(get_
     """
     return service.create_activity(db, activity)
 
-@router.get("/", response_model=schemas.ActivityResponse, status_code=200)
+@router.get("/", response_model=schemas.ActivityResponse, status_code=200,
+dependencies=[Depends(RateLimiter(times=10, seconds=60))])
 def list_activities(
     category: Optional[str] = None,
     day: Optional[str] = None,

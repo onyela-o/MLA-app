@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from contextlib import asynccontextmanager
 from app.logging_config import setup_logging
 from app.error_handlers import (
     http_exception_handler,
@@ -8,8 +9,16 @@ from app.error_handlers import (
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException
 from app import routes
+from fastapi_limiter import FastAPILimiter
+import redis.asyncio as redis
 
 setup_logging()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    redis_client = redis.from_url("redis://redis:6379", encoding="utf-8", decode_responses=True)
+    await FastAPILimiter.init(redis_client)
+    yield
 
 app = FastAPI(title="Activity Finder Service")
 
