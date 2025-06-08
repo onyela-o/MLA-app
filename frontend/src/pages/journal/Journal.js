@@ -46,15 +46,16 @@ const Journal = ({ currentUser }) => {
     `;
 
     const variables = {
-      username: currentUser,
-      startDate: moment(startDate).format("YYYY-MM-DD"),
-      endDate: moment(endDate).format("YYYY-MM-DD"),
-    };
+  username: currentUser,
+  startDate: moment(startDate).format("YYYY-MM-DD"),
+  endDate: moment(endDate).add(1, "days").format("YYYY-MM-DD"),
+};
+
 
     console.log("Fetching with variables:", variables);
 
     try {
-      const data = await request(`${config.apiUrl}/stats/?_=${Date.now()}`, query, variables);
+      const data = await request(`${config.apiUrl}/stats/`, query, variables);
       console.log(data)
 
       const withEditing = (data?.userExerciseEntries || []).map((ex) => ({
@@ -75,13 +76,13 @@ const Journal = ({ currentUser }) => {
   }, [currentUser, startDate, endDate]);
 
   const goToPreviousWeek = () => {
-    setStartDate(moment(startDate).subtract(1, "weeks").startOf("week").toDate());
-    setEndDate(moment(endDate).subtract(1, "weeks").endOf("week").toDate());
+    setStartDate(moment(startDate).subtract(1, "weeks").startOf("isoWeek").toDate());
+    setEndDate(moment(endDate).subtract(1, "weeks").endOf("isoWeek").toDate());
   };
 
   const goToNextWeek = () => {
-    setStartDate(moment(startDate).add(1, "weeks").startOf("week").toDate());
-    setEndDate(moment(endDate).add(1, "weeks").endOf("week").toDate());
+    setStartDate(moment(startDate).add(1, "weeks").startOf("isoWeek").toDate());
+    setEndDate(moment(endDate).add(1, "weeks").endOf("isoWeek").toDate());
   };
 
   const toggleEdit = (index) => {
