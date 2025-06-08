@@ -23,8 +23,29 @@ const Dashboard = ({ currentUser }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const startDate = moment().startOf('week').format('YYYY-MM-DD');
-  const endDate = moment().endOf('week').format('YYYY-MM-DD');
+  const startDate = moment().startOf('isoWeek').format('YYYY-MM-DD'); 
+  const endDate = moment().endOf('isoWeek').format('YYYY-MM-DD');     
+   
+  const formatDateWithSuffix = (dateStr) => {
+  const date = moment(dateStr);
+  const day = date.date();
+  const month = date.format("MMMM");
+
+  const getSuffix = (d) => {
+    if (d > 3 && d < 21) return "th";
+    switch (d % 10) {
+      case 1: return "st";
+      case 2: return "nd";
+      case 3: return "rd";
+      default: return "th";
+    }
+  };
+
+  return `${day}${getSuffix(day)} ${month}`;
+};
+
+const formattedRange = `${formatDateWithSuffix(startDate)} to ${formatDateWithSuffix(endDate)}`;
+
 
   const fetchStats = async () => {
     try {
@@ -74,7 +95,7 @@ const Dashboard = ({ currentUser }) => {
   return (
     <div className="dashboard-container">
       <div className="dashboard-section">
-        <h4>Overall Stats</h4>
+        <h4>Your Activity by Exercise Type</h4>
         {overallStats.length > 0 ? (
           <DoughnutChart data={overallStats} />
         ) : (
@@ -84,7 +105,7 @@ const Dashboard = ({ currentUser }) => {
 
       <div className="dashboard-section">
         <h4>Weekly Stats</h4>
-        <p><strong>{startDate}</strong> to <strong>{endDate}</strong></p>
+        <p><strong>{formattedRange}</strong></p>
         {weeklyStats.length > 0 ? (
           <BarChart data={weeklyStats} startDate={startDate} endDate={endDate} />
         ) : (

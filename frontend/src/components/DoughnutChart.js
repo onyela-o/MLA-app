@@ -1,5 +1,6 @@
 import React from 'react';
 import { Doughnut } from 'react-chartjs-2';
+import { ChartContainer, ChartTitle } from './DoughnutChart.styles';
 
 const DoughnutChart = ({ data }) => {
   const chartData = {
@@ -16,7 +17,12 @@ const DoughnutChart = ({ data }) => {
     ],
   };
 
-  return <Doughnut data={chartData} />;
+  return (
+    <ChartContainer>
+      <ChartTitle>Overall Exercise Distribution</ChartTitle>
+      <Doughnut data={chartData} />
+    </ChartContainer>
+  );
 };
 
 export default DoughnutChart;
