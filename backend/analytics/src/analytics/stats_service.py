@@ -111,22 +111,7 @@ class StatsService:
             raise ValueError("Invalid date format") from e
 
 
-    def update_exercise_entry(self, username, date_str, exercise_type, duration, description):
-        date = datetime.strptime(date_str, DATE_FORMAT)
-        result = self.collection.update_one( # finds the first documentat that matches the filter
-            {
-                "username": username,
-                "exerciseType": exercise_type,
-                "date": {"$gte": date, "$lt": date + timedelta(days=1)}
-            },
-            {
-                "$set": {
-                    "duration": duration, # update duration
-                    "description": description # update description
-                }
-            }
-        )
-        return result.modified_count > 0
+   
 
 
     

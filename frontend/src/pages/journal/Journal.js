@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import moment from "moment";
-import { request, gql } from "graphql-request";
 import SentimentDissatisfiedIcon from "@mui/icons-material/SentimentDissatisfied";
 import config from "../../config/config";
 import Button from "../../components/Button";
@@ -24,7 +23,6 @@ import { formatDateRange } from "../../consts/dateFormats";
 const Journal = ({ currentUser }) => {
   const [startDate, setStartDate] = useState(moment().startOf("isoWeek").toDate());
   const [endDate, setEndDate] = useState(moment().endOf("isoWeek").toDate());
-
   const [exercises, setExercises] = useState([]);
 
   const theme = useTheme();
@@ -33,38 +31,27 @@ const Journal = ({ currentUser }) => {
   const fetchExercises = async () => {
     if (!currentUser) return;
 
-    const query = gql`
-      query GetWeeklyEntries($username: String!, $startDate: String!, $endDate: String!) {
-        userExerciseEntries(username: $username, startDate: $startDate, endDate: $endDate) {
-          id
-          exerciseType
-          duration
-          date
-          description
-        }
-      }
-    `;
-
-    const variables = {
-  username: currentUser,
-  startDate: moment(startDate).format("YYYY-MM-DD"),
-  endDate: moment(endDate).add(1, "days").format("YYYY-MM-DD"),
-};
-
-
-    console.log("Fetching with variables:", variables);
-
     try {
-      const data = await request(`${config.apiUrl}/stats/`, query, variables);
-      console.log(data)
+      const res = await fetch(`${config.apiUrl}/exercises`);
+      const allExercises = await res.json();
 
-      const withEditing = (data?.userExerciseEntries || []).map((ex) => ({
+      const filtered = allExercises.filter((ex) => {
+        const date = new Date(ex.date);
+        return (
+          ex.username.toLowerCase() === currentUser.toLowerCase() &&
+          date >= new Date(startDate) &&
+          date <= new Date(endDate)
+        );
+      });
+
+      const withEditing = filtered.map((ex) => ({
         ...ex,
         isEditing: false,
       }));
+
       setExercises(withEditing);
     } catch (error) {
-      console.error("GraphQL fetch failed:", error);
+      console.error("REST fetch failed:", error);
       setExercises([]);
     }
   };
@@ -100,18 +87,20 @@ const Journal = ({ currentUser }) => {
   const saveExercise = async (index) => {
     const ex = exercises[index];
 
-    const mutation = gql`
-      mutation UpdateExercise($id: String!, $duration: Int!, $description: String!) {
-        updateExerciseEntry(id: $id, duration: $duration, description: $description)
-      }
-    `;
-
     try {
-      await request(`${config.apiUrl}/stats/`, mutation, {
-        id: ex.id,
-        duration: ex.duration,
-        description: ex.description || "",
+      const response = await fetch(`${config.apiUrl}/exercises/update/${ex._id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: ex.username,
+          exerciseType: ex.exerciseType,
+          description: ex.description || "",
+          duration: Number(ex.duration),
+          date: ex.date,
+        }),
       });
+
+      if (!response.ok) throw new Error("Failed to update");
 
       toggleEdit(index);
       window.dispatchEvent(new Event("exerciseUpdated"));
@@ -147,7 +136,7 @@ const Journal = ({ currentUser }) => {
           const IconComponent = matchedExercise?.icon;
 
           return (
-            <Card key={`${exercise.exerciseType}-${exercise.date}-${index}`} index={index}>
+            <Card key={`${exercise._id}-${exercise.date}-${index}`} index={index}>
               <IconWrapper>
                 {IconComponent && <IconComponent fontSize="large" />}
               </IconWrapper>
@@ -198,6 +187,7 @@ const Journal = ({ currentUser }) => {
 };
 
 export default Journal;
+
 
 
 
