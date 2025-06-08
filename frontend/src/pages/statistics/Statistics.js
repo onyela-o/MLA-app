@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { request, gql } from "graphql-request";
-import "./statistics.css";
-import config from "../config/config";
-import Button from "../components/Button";
-import Dashboard from "../components/Dashboard";
+import config from "../../config/config";
+import Button from "../../components/Button";
+import Dashboard from "../../components/dashboard/Dashboard";
 import {
   StatsContainer,
   SectionTitle,

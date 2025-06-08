@@ -10,10 +10,10 @@ import {
 } from 'chart.js';
 import moment from 'moment';
 import { request, gql } from 'graphql-request';
-import config from '../config/config';
+import config from '../../config/config';
 
-import DoughnutChart from './DoughnutChart';
-import BarChart from './BarChart';
+import DoughnutChart from '../doughnutChart/DoughnutChart';
+import BarChart from '../barChart/BarChart';
 
 Chart.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
