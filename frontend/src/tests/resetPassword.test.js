@@ -11,10 +11,13 @@ const navigate = jest.fn()
 describe('ResetPassword Component', () => {
   beforeEach(() => {
     jest.spyOn(router, 'useNavigate').mockImplementation(() => navigate)
+    jest.useFakeTimers()
   })
 
   afterEach(() => {
     jest.clearAllMocks()
+    jest.runOnlyPendingTimers()
+    jest.useRealTimers()
   })
 
   test('renders ResetPassword component correctly', () => {
@@ -59,12 +62,11 @@ describe('ResetPassword Component', () => {
       ).toBeInTheDocument()
     })
 
-    await waitFor(
-      () => {
-        expect(navigate).toHaveBeenCalledWith('/login')
-      },
-      { timeout: 5000 }
-    )
+    jest.advanceTimersByTime(3000)
+
+    await waitFor(() => {
+      expect(navigate).toHaveBeenCalledWith('/login')
+    })
   })
 
   test('displays error message on failed password reset', async () => {
