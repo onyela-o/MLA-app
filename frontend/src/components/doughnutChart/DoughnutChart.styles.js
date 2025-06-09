@@ -1,16 +1,11 @@
 import styled from 'styled-components';
 
 export const ChartContainer = styled.div`
-  background-color: white;
-  border-radius: ${({ theme }) => theme.borderRadius};
-  padding: ${({ theme }) => theme.spacing.md};
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  margin-bottom: ${({ theme }) => theme.spacing.lg};
+  max-width: 580px;
+  margin: 0 auto;
 `;
 
-export const ChartTitle = styled.h4`
-  margin-bottom: ${({ theme }) => theme.spacing.sm};
+export const ChartTitle = styled.h5`
   text-align: center;
-  font-size: 1.1rem;
-  color: ${({ theme }) => theme.colors.textDark};
+  margin-bottom: 10px;
 `;

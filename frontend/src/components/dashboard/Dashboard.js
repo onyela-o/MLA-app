@@ -14,6 +14,8 @@ import config from '../../config/config';
 
 import DoughnutChart from '../doughnutChart/DoughnutChart';
 import BarChart from '../barChart/BarChart';
+import { SectionHeading, Subtext } from './Dashboard.styles';
+
 
 Chart.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
@@ -122,17 +124,17 @@ const Dashboard = ({ currentUser }) => {
   return (
     <div className="dashboard-container">
       <div className="dashboard-section">
-        <h4>Your Activity by Exercise Type</h4>
+        <SectionHeading>Your Activity by Exercise Type</SectionHeading>
         {overallStats.length > 0 ? (
-          <DoughnutChart data={overallStats} />
+          <DoughnutChart data={overallStats} width={200} height={200} />
         ) : (
           <p>No overall data available</p>
         )}
       </div>
 
       <div className="dashboard-section">
-        <h4>This Week's Stats</h4>
-        <p><strong>{formatDateWithSuffix(thisWeekStart)} to {formatDateWithSuffix(thisWeekEnd)}</strong></p>
+        <SectionHeading>This Week's Stats</SectionHeading>
+        <Subtext>{formatDateWithSuffix(thisWeekStart)} to {formatDateWithSuffix(thisWeekEnd)}</Subtext>
         {weeklyStats.length > 0 ? (
           <BarChart data={weeklyStats} startDate={thisWeekStart} endDate={thisWeekEnd} />
         ) : (
@@ -141,18 +143,16 @@ const Dashboard = ({ currentUser }) => {
       </div>
 
       <div className="dashboard-section">
-        <h4>Last Week's Stats</h4>
-        <p><strong>{formatDateWithSuffix(lastWeekStart)} to {formatDateWithSuffix(lastWeekEnd)}</strong></p>
-        {lastWeekStats.length > 0 ? (
-          <BarChart data={lastWeekStats} startDate={lastWeekStart} endDate={lastWeekEnd} />
-        ) : (
-          <p>No data available for last week</p>
-        )}
-      </div>
-
-      <div className="dashboard-section">
-        <h4>This Month's Stats</h4>
-        <p><strong>{formatDateWithSuffix(monthStart)} to {formatDateWithSuffix(monthEnd)}</strong></p>
+        <SectionHeading>Last Week's Stats</SectionHeading>
+        <Subtext>{formatDateWithSuffix(lastWeekStart)} to {formatDateWithSuffix(lastWeekEnd)}</Subtext>
+      {lastWeekStats.length > 0 ? (
+        <BarChart data={lastWeekStats} startDate={lastWeekStart} endDate={lastWeekEnd} />
+      ) : (
+        <p>No data available for last week</p>
+      )}
+    </div><div className="dashboard-section">
+        <SectionHeading>This Month's Stats</SectionHeading>
+        <Subtext>{formatDateWithSuffix(monthStart)} to {formatDateWithSuffix(monthEnd)}</Subtext>
         {monthlyStats.length > 0 ? (
           <BarChart data={monthlyStats} startDate={monthStart} endDate={monthEnd} />
         ) : (

@@ -20,7 +20,7 @@ const DoughnutChart = ({ data }) => {
   return (
     <ChartContainer>
       <ChartTitle>Overall Exercise Distribution</ChartTitle>
-      <Doughnut data={chartData} />
+      <Doughnut data={chartData} width={400} height={400} />
     </ChartContainer>
   );
 };

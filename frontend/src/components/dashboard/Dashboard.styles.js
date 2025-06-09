@@ -31,6 +31,7 @@ export const SectionHeading = styled.h4`
   margin-bottom: ${({ theme }) => theme.spacing.sm};
   font-size: 1.2rem;
   color: ${({ theme }) => theme.colors.textDark};
+  text-align: center;
 `;
 
 export const Subtext = styled.p`
@@ -38,7 +39,9 @@ export const Subtext = styled.p`
   margin-bottom: ${({ theme }) => theme.spacing.md};
   font-size: 0.95rem;
   color: ${({ theme }) => theme.colors.text};
+  text-align: center;
 `;
+
 
 export const ErrorMessage = styled.div`
   text-align: center;
