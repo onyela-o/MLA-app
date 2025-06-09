@@ -3,20 +3,15 @@ import { BrowserRouter } from 'react-router-dom'
 import axios from 'axios'
 import ResetPassword from '../components/resetPassword'
 import React from 'react'
+import * as router from 'react-router'
 
 jest.mock('axios')
-const mockNavigate = jest.fn()
-
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
-  useNavigate: jest.fn(() => mockNavigate),
-}))
+const navigate = jest.fn()
 
 describe('ResetPassword Component', () => {
-  
-    beforeEach(() => {
-      mockNavigate.mockClear()
-    })
+  beforeEach(() => {
+    jest.spyOn(router, 'useNavigate').mockImplementation(() => navigate)
+  })
 
   afterEach(() => {
     jest.clearAllMocks()
@@ -38,7 +33,7 @@ describe('ResetPassword Component', () => {
     expect(screen.getByText(/Remembered your password\?/i)).toBeInTheDocument()
   })
 
-  test('displays success message and navigates to login on successful password reset', async () => {
+  test('displays success message and navigates to login on successful password reset after a 2 second delay', async () => {
     axios.post.mockResolvedValueOnce({ data: { resetToken: 'mockToken' } })
     axios.post.mockResolvedValueOnce({
       data: { message: 'Password reset successfully' },
@@ -64,9 +59,12 @@ describe('ResetPassword Component', () => {
       ).toBeInTheDocument()
     })
 
-    await waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith('/login')
-    })
+    await waitFor(
+      () => {
+        expect(navigate).toHaveBeenCalledWith('/login')
+      },
+      { timeout: 5000 }
+    )
   })
 
   test('displays error message on failed password reset', async () => {
