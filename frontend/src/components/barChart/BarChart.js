@@ -8,7 +8,7 @@ const BarChart = ({ data, startDate, endDate }) => {
       {
         label: `Duration (${startDate} - ${endDate})`,
         data: data.map(stat => stat.totalDuration),
-        backgroundColor: '#4dc9f6',
+        backgroundColor: '#c99db1',
       },
     ],
   };

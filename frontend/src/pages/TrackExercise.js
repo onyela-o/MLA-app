@@ -41,7 +41,7 @@ const TrackExercise = ({ currentUser }) => {
     const dataToSubmit = {
       username: currentUser,
       exerciseType:
-        state.exerciseType === "Other"
+        state.exerciseType.toLowerCase() === "other"
           ? customExerciseType.trim()
           : state.exerciseType,
       description: state.description.trim(),
@@ -74,7 +74,7 @@ const TrackExercise = ({ currentUser }) => {
       ...prev,
       exerciseType: exerciseId,
     }));
-    if (exerciseId !== "other") {
+    if (exerciseId.toLowerCase() !== "other") {
       setCustomExerciseType("");
     }
   };
@@ -98,11 +98,13 @@ const TrackExercise = ({ currentUser }) => {
               <Icon />
             </IconButton>
           ))}
-          {state.exerciseType === "Other" && (
+          {state.exerciseType === "other" && (
             <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
-              <Form.Label>Enter a custom activity type:</Form.Label>
+              <Form.Label htmlFor="customType">Enter a custom activity type:</Form.Label>
               <Form.Control
                 type="text"
+                id="customType"
+                placeholder="e.g. dance"
                 value={customExerciseType}
                 onChange={(e) => {
                   const input = e.target.value;

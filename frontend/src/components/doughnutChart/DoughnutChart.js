@@ -10,8 +10,8 @@ const DoughnutChart = ({ data }) => {
         label: 'Total Minutes',
         data: data.map(stat => stat.totalDuration),
         backgroundColor: [
-          '#eb3486', '#f571ac', '#f53794', '#537bc4', '#c99db1',
-          '#fa0573', '#00a950', '#58595b', '#8549ba',
+          '#fb3486', '#f571ac', '#95849c', '#537bc4', '#c99db1',
+          '#fa0573', '#bdf2ee', '#58595b', '#8549ba',
         ],
       },
     ],
