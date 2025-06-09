@@ -70,7 +70,13 @@ function App() {
                 )
               }
             />
-                        <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/"/> : <ResetPassword />} />
+            <Route
+              path="/reset-password"
+              element={
+                isLoggedIn ?
+                  <Navigate to="/" />
+                  : <ResetPassword />}
+            />
             <Route
               path="/trackExercise"
               element={
