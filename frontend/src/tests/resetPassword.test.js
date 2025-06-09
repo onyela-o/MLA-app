@@ -9,6 +9,19 @@ jest.mock('axios')
 const navigate = jest.fn()
 
 describe('ResetPassword Component', () => {
+  let consoleErrorSpy
+  let consoleWarnSpy
+
+  beforeAll(() => {
+    consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
+    consoleWarnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {})
+  })
+
+  afterAll(() => {
+    consoleErrorSpy.mockRestore()
+    consoleWarnSpy.mockRestore()
+  })
+
   beforeEach(() => {
     jest.spyOn(router, 'useNavigate').mockImplementation(() => navigate)
     jest.useFakeTimers()
@@ -69,7 +82,41 @@ describe('ResetPassword Component', () => {
     })
   })
 
+  //   test('displays error message on failed password reset', async () => {
+  //     axios.post.mockRejectedValueOnce({
+  //       response: { data: { message: 'Invalid username' } },
+  //     })
+
+  //     render(
+  //       <BrowserRouter>
+  //         <ResetPassword />
+  //       </BrowserRouter>
+  //     )
+
+  //     fireEvent.change(screen.getByPlaceholderText(/Enter username/i), {
+  //       target: { value: 'invaliduser' },
+  //     })
+  //     fireEvent.change(screen.getByPlaceholderText(/Enter new password/i), {
+  //       target: { value: 'newpassword123' },
+  //     })
+  //     fireEvent.click(screen.getByText(/Reset my password/i))
+
+  //     await waitFor(() => {
+  //       expect(
+  //         screen.getByText(/Failed to reset password - Invalid username/i)
+  //       ).toBeInTheDocument()
+  //     })
+  //   })
+
   test('displays error message on failed password reset', async () => {
+    // Mock console.error and console.warn to no-op
+    const consoleErrorSpy = jest
+      .spyOn(console, 'error')
+      .mockImplementation(() => {})
+    const consoleWarnSpy = jest
+      .spyOn(console, 'warn')
+      .mockImplementation(() => {})
+
     axios.post.mockRejectedValueOnce({
       response: { data: { message: 'Invalid username' } },
     })
@@ -93,5 +140,9 @@ describe('ResetPassword Component', () => {
         screen.getByText(/Failed to reset password - Invalid username/i)
       ).toBeInTheDocument()
     })
+
+    // Restore original console methods after test finishes
+    consoleErrorSpy.mockRestore()
+    consoleWarnSpy.mockRestore()
   })
 })
