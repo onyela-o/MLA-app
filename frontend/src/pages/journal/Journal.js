@@ -147,6 +147,7 @@ const Journal = ({ currentUser }) => {
                   <>
                     <input
                       type="number"
+                      placeholder="duration"
                       value={isNaN(exercise.duration) ? "" : exercise.duration}
                       onChange={(e) => {
                         const value = e.target.value;
@@ -155,6 +156,7 @@ const Journal = ({ currentUser }) => {
                     />
                     <input
                       type="text"
+                      placeholder="description"
                       value={exercise.description || ""}
                       onChange={(e) => updateExercise(index, "description", e.target.value)}
                     />
