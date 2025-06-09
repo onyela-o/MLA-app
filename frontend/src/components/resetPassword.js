@@ -1,18 +1,18 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import config from '../config'
 import { Alert } from '@mui/material'
 
 const ResetPassword = () => {
-  const [username, setUsername] = useState('')
-  const [newPassword, setNewPassword] = useState('')
-  const [successMessage, setSuccessMessage] = useState('')
-  const [errorMessage, setErrorMessage] = useState('')
+  const [username, setUsername] = useState(null)
+  const [newPassword, setNewPassword] = useState(null)
+  const [successMessage, setSuccessMessage] = useState(null)
+  const [errorMessage, setErrorMessage] = useState(null)
+  const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
-    console.log('Username:', username)
-    console.log('New Password:', newPassword)
+    e.preventDefault()
     try {
       // Send a request to the backend to reset password
       const {
@@ -25,15 +25,16 @@ const ResetPassword = () => {
         `${config.apiUrl}/auth/reset-password`,
         body
       )
-      console.log('Response:', response)
 
-      console.log('Password reset successfully')
-      setSuccessMessage('Password reset successfully')
-      setErrorMessage('') // Clear any previous error message
+      setSuccessMessage(response.data.message)
+
+      // Show success message for 2 seconds, then redirect to login page
+      setTimeout(() => {
+        navigate('/login')
+      }, 2000)
     } catch (error) {
       console.error('Error resetting password:', error)
-      setErrorMessage('Failed to reset password. Please try again.')
-      setSuccessMessage('') // Clear any previous success message
+      setErrorMessage('Failed to reset password - ' + error.response.data.message)
     }
   }
 
@@ -50,10 +51,12 @@ const ResetPassword = () => {
           <input
             className='form-control'
             id='username'
+            autoComplete='username'
             placeholder='Enter username'
             onChange={(e) => setUsername(e.target.value)}
           />
-          <br></br>
+        </div>
+        <div className='form-group' style={{ marginTop: '1rem' }}>
           <label htmlFor='new-password' hidden>
             New Password
           </label>
@@ -61,13 +64,16 @@ const ResetPassword = () => {
             className='form-control'
             id='new-password'
             placeholder='Enter new password'
+            type='password'
+            autoComplete='new-password'
             onChange={(e) => setNewPassword(e.target.value)}
           />
         </div>
-        <br></br>
-        <button type='submit' className='btn btn-primary'>
-          Reset my password
-        </button>
+        <div style={{ marginTop: '1.5rem' }}>
+          <button type='submit' className='btn btn-primary'>
+            Reset my password
+          </button>
+        </div>
       </form>
       <p className='mt-3'>
         Remembered your password? <Link to='/login'>Login here</Link>
