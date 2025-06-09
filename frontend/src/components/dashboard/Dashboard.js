@@ -14,8 +14,16 @@ import config from '../../config/config';
 
 import DoughnutChart from '../doughnutChart/DoughnutChart';
 import BarChart from '../barChart/BarChart';
-import { SectionHeading, Subtext } from './Dashboard.styles';
 
+import {
+  DashboardContainer,
+  DashboardSection,
+  SectionHeading,
+  Subtext,
+  ChartWrapper,
+  LoadingMessage,
+  ErrorMessage
+} from './Dashboard.styles';
 
 Chart.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
@@ -29,10 +37,8 @@ const Dashboard = ({ currentUser }) => {
 
   const thisWeekStart = moment().startOf('isoWeek').format('YYYY-MM-DD');
   const thisWeekEnd = moment().endOf('isoWeek').format('YYYY-MM-DD');
-
   const lastWeekStart = moment().subtract(1, 'weeks').startOf('isoWeek').format('YYYY-MM-DD');
   const lastWeekEnd = moment().subtract(1, 'weeks').endOf('isoWeek').format('YYYY-MM-DD');
-
   const monthStart = moment().startOf('month').format('YYYY-MM-DD');
   const monthEnd = moment().endOf('month').format('YYYY-MM-DD');
 
@@ -76,12 +82,7 @@ const Dashboard = ({ currentUser }) => {
         }
       `;
 
-      const [
-        overallData,
-        thisWeekData,
-        lastWeekData,
-        monthlyData
-      ] = await Promise.all([
+      const [overallData, thisWeekData, lastWeekData, monthlyData] = await Promise.all([
         request(`${config.apiUrl}/stats/`, overallQuery, { username: currentUser }),
         request(`${config.apiUrl}/stats/`, weeklyQuery, {
           username: currentUser,
@@ -118,52 +119,63 @@ const Dashboard = ({ currentUser }) => {
     }
   }, [currentUser]);
 
-  if (loading) return <div>Loading dashboard...</div>;
-  if (error) return <div>{error}</div>;
+  if (loading) return <LoadingMessage>Loading dashboard...</LoadingMessage>;
+  if (error) return <ErrorMessage>{error}</ErrorMessage>;
 
   return (
-    <div className="dashboard-container">
-      <div className="dashboard-section">
+    <DashboardContainer>
+      <DashboardSection>
         <SectionHeading>Your Activity by Exercise Type</SectionHeading>
         {overallStats.length > 0 ? (
-          <DoughnutChart data={overallStats} width={200} height={200} />
+          <ChartWrapper>
+            <DoughnutChart data={overallStats} width={500} height={500} />
+          </ChartWrapper>
         ) : (
           <p>No overall data available</p>
         )}
-      </div>
+      </DashboardSection>
 
-      <div className="dashboard-section">
+      <DashboardSection>
         <SectionHeading>This Week's Stats</SectionHeading>
         <Subtext>{formatDateWithSuffix(thisWeekStart)} to {formatDateWithSuffix(thisWeekEnd)}</Subtext>
         {weeklyStats.length > 0 ? (
-          <BarChart data={weeklyStats} startDate={thisWeekStart} endDate={thisWeekEnd} />
+          <ChartWrapper>
+            <BarChart data={weeklyStats} startDate={thisWeekStart} endDate={thisWeekEnd} />
+          </ChartWrapper>
         ) : (
           <p>No data available for this week</p>
         )}
-      </div>
+      </DashboardSection>
 
-      <div className="dashboard-section">
+      <DashboardSection>
         <SectionHeading>Last Week's Stats</SectionHeading>
         <Subtext>{formatDateWithSuffix(lastWeekStart)} to {formatDateWithSuffix(lastWeekEnd)}</Subtext>
-      {lastWeekStats.length > 0 ? (
-        <BarChart data={lastWeekStats} startDate={lastWeekStart} endDate={lastWeekEnd} />
-      ) : (
-        <p>No data available for last week</p>
-      )}
-    </div><div className="dashboard-section">
+        {lastWeekStats.length > 0 ? (
+          <ChartWrapper>
+            <BarChart data={lastWeekStats} startDate={lastWeekStart} endDate={lastWeekEnd} />
+          </ChartWrapper>
+        ) : (
+          <p>No data available for last week</p>
+        )}
+      </DashboardSection>
+
+      <DashboardSection>
         <SectionHeading>This Month's Stats</SectionHeading>
         <Subtext>{formatDateWithSuffix(monthStart)} to {formatDateWithSuffix(monthEnd)}</Subtext>
         {monthlyStats.length > 0 ? (
-          <BarChart data={monthlyStats} startDate={monthStart} endDate={monthEnd} />
+          <ChartWrapper>
+            <BarChart data={monthlyStats} startDate={monthStart} endDate={monthEnd} />
+          </ChartWrapper>
         ) : (
           <p>No data available for this month</p>
         )}
-      </div>
-    </div>
+      </DashboardSection>
+    </DashboardContainer>
   );
 };
 
 export default Dashboard;
+
 
 
 

@@ -17,12 +17,25 @@ const DoughnutChart = ({ data }) => {
     ],
   };
 
+  const chartOptions = {
+    maintainAspectRatio: false,
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'bottom',
+      },
+    },
+  };
+
   return (
     <ChartContainer>
       <ChartTitle>Overall Exercise Distribution</ChartTitle>
-      <Doughnut data={chartData} width={400} height={400} />
+      <div className="doughnut-wrapper">
+        <Doughnut data={chartData} options={chartOptions} />
+      </div>
     </ChartContainer>
   );
 };
 
 export default DoughnutChart;
+

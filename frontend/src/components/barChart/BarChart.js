@@ -13,7 +13,33 @@ const BarChart = ({ data, startDate, endDate }) => {
     ],
   };
 
-  return <Bar data={chartData} />;
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      x: {
+        ticks: {
+          color: '#333333', 
+        },
+      },
+      y: {
+        ticks: {
+          color: '#333333',
+        },
+        beginAtZero: true,
+      },
+    },
+    plugins: {
+      legend: {
+        labels: {
+          color: '#333333',
+        },
+      },
+    },
+  };
+
+  return <Bar data={chartData} options={options} />;
 };
 
 export default BarChart;
+

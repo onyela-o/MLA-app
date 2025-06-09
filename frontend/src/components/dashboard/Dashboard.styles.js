@@ -1,20 +1,8 @@
 import styled from 'styled-components';
 
-export const ChartWrapper = styled.div`
-  width: 100%;
-  max-width: 100%;
-  height: 300px;
-  margin: 0 auto;
-
-  canvas {
-    height: 100% !important;
-    width: 100% !important;
-  }
-`;
-
-
 export const DashboardContainer = styled.div`
-  max-width: 600px;
+  max-width: 100%
+  width: 100%;
   margin: 0 auto;
   padding: ${({ theme }) => theme.spacing.lg};
 `;
@@ -42,6 +30,27 @@ export const Subtext = styled.p`
   text-align: center;
 `;
 
+export const ChartWrapper = styled.div`
+  width: 100%;
+  max-width: 100%;
+  height: 500px;
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding-bottom: 8px;
+
+    canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+`;
+
+
+
+
 
 export const ErrorMessage = styled.div`
   text-align: center;
@@ -54,3 +63,4 @@ export const LoadingMessage = styled.div`
   color: ${({ theme }) => theme.colors.textSecondary};
   margin-top: ${({ theme }) => theme.spacing.md};
 `;
+
