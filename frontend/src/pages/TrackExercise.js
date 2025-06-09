@@ -22,7 +22,7 @@ const TrackExercise = ({ currentUser }) => {
   const onSubmit = async (e) => {
     e.preventDefault();
 
-    if (state.exerciseType === "Other" && customExerciseType.trim() === "") {
+    if (state.exerciseType.toLowerCase() === "other" && customExerciseType.trim() === "") {
       setMessage("Please enter a custom activity name.");
       setTimeout(() => setMessage(""), 3000);
       return;
@@ -70,9 +70,10 @@ const TrackExercise = ({ currentUser }) => {
   };
 
   const handleSelect = (exerciseId) => {
+    const normalised = exerciseId.toLowerCase();
     setState((prev) => ({
       ...prev,
-      exerciseType: exerciseId,
+      exerciseType: normalised,
     }));
     if (exerciseId.toLowerCase() !== "other") {
       setCustomExerciseType("");

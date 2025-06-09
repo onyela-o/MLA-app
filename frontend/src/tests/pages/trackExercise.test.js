@@ -44,14 +44,14 @@ describe("TrackExercise Component", () => {
 });
 
 
-  xtest("submits a default exercise type", async () => {
+  test("submits a default exercise type", async () => {
     mockTrackExercise.mockResolvedValueOnce({
       data: { message: "Exercise added!" },
     });
 
     renderWithTheme(<TrackExercise currentUser={currentUser} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /Running/i }));
+    fireEvent.click(screen.getByRole("button", { name: /running/i }));
     fireEvent.change(screen.getByLabelText(/Description/i), {
       target: { value: "Jogging in park" },
     });
@@ -65,7 +65,7 @@ describe("TrackExercise Component", () => {
       expect(mockTrackExercise).toHaveBeenCalledWith(
         expect.objectContaining({
           username: currentUser,
-          exerciseType: "Running",
+          exerciseType: "running",
           description: "Jogging in park",
           duration: 30,
         })
