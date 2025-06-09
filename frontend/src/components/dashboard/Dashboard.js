@@ -22,7 +22,7 @@ import {
   Subtext,
   ChartWrapper,
   LoadingMessage,
-  ErrorMessage
+  ErrorMessage,
 } from './Dashboard.styles';
 
 Chart.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
@@ -175,6 +175,9 @@ const Dashboard = ({ currentUser }) => {
 };
 
 export default Dashboard;
+
+
+
 
 
 

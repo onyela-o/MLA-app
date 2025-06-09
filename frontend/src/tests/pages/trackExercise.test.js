@@ -8,12 +8,13 @@ const mockTrackExercise = jest.fn();
 
 jest.mock("../../hooks/useTrackExercise", () => ({
   __esModule: true,
-  default: () => ({
+  useTrackExercise: () => ({
     trackExercise: mockTrackExercise,
     loading: false,
     error: null,
   }),
 }));
+
 
 describe("TrackExercise Component", () => {
   const currentUser = "testUser";
@@ -73,18 +74,22 @@ describe("TrackExercise Component", () => {
     ).toBeInTheDocument();
   });
 
-  test('shows an error if "Other" is selected but no custom input has been entered', async () => {
-    renderWithTheme(<TrackExercise currentUser={currentUser} />);
-    fireEvent.click(screen.getByRole("button", { name: /Other/i }));
-    fireEvent.change(screen.getByLabelText(/Description/i), {
-      target: { value: "Something fun" },
-    });
-    fireEvent.change(screen.getByLabelText(/Duration/i), {
-      target: { value: "20" },
-    });
+ test('shows an error if "Other" is selected but no custom input has been entered', async () => {
+  renderWithTheme(<TrackExercise currentUser={currentUser} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /Save activity/i }));
-
-    await screen.findByText(/Please enter a custom activity name./i);
+  fireEvent.click(screen.getByTitle("Other")); 
+  fireEvent.change(screen.getByLabelText(/Description/i), {
+    target: { value: "Something fun" },
   });
+  fireEvent.change(screen.getByLabelText(/Duration/i), {
+    target: { value: "20" },
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: /Save activity/i }));
+
+  await waitFor(() =>
+    expect(screen.getByText(/Please enter a custom activity name./i)).toBeInTheDocument()
+  );
+});
+
 });
