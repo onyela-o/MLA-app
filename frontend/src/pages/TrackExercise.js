@@ -143,7 +143,12 @@ const TrackExercise = ({ currentUser }) => {
           Save activity
         </Button>
       </Form>
-      {message && <p style={{ color: "green" }}>{message}</p>}
+      {message && (
+      <p data-testid="feedback-message" style={{ color: "green" }}>
+    {message}
+  </p>
+)}
+
     </div>
   );
 };

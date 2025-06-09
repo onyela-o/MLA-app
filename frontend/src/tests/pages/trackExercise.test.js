@@ -77,10 +77,10 @@ describe("TrackExercise Component", () => {
     ).toBeInTheDocument();
   });
 
- xtest('shows an error if "Other" is selected but no custom input has been entered', async () => {
+ test('shows an error if "Other" is selected but no custom input has been entered', async () => {
   renderWithTheme(<TrackExercise currentUser={currentUser} />);
 
-  fireEvent.click(screen.getByTitle("Other")); 
+  fireEvent.click(screen.getByTitle("Other"));
   fireEvent.change(screen.getByLabelText(/Description/i), {
     target: { value: "Something fun" },
   });
@@ -90,14 +90,12 @@ describe("TrackExercise Component", () => {
 
   fireEvent.click(screen.getByRole("button", { name: /Save activity/i }));
 
-  await waitFor(() =>
-  expect(
-    screen.getByText((content, element) =>
-      element?.textContent?.includes("Please enter a custom activity name")
-    )
-  ).toBeInTheDocument()
-);
-
+  await waitFor(() => {
+    expect(screen.getByTestId("feedback-message")).toHaveTextContent(
+      /Please enter a custom activity name/i
+    );
+  });
 });
+
 
 });
