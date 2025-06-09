@@ -15,7 +15,7 @@ export const DashboardSection = styled.section`
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 `;
 
-export const SectionHeading = styled.h4`
+export const SectionHeading = styled.h3`
   margin-bottom: ${({ theme }) => theme.spacing.sm};
   font-size: 1.2rem;
   color: ${({ theme }) => theme.colors.textDark};
