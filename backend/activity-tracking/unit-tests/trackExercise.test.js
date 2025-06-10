@@ -5,7 +5,9 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Exercise = require('../models/exercise.model');
 const exerciseRouter = require('../routes/exercises'); 
+const { MongoMemoryServer } = require('mongodb-memory-server');
 
+let mongoServer
 const app = express();
 app.use(express.json());
 app.use('/exercises', exerciseRouter);
@@ -17,22 +19,18 @@ const fullUri = `${mongoUri}/${mongoDb}?authSource=admin`;
 jest.setTimeout(15000)
 
 beforeAll(async () => {
-  await mongoose.connect(fullUri, {
+  mongoServer = await MongoMemoryServer.create()
+  const uri = mongoServer.getUri()
+
+  await mongoose.connect(uri, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
-  });
-  await Exercise.deleteMany({});
-});
-
-afterEach(async () => {
-  if (mongoose.connection.readyState === 1) {
-    await mongoose.connection.db.dropDatabase();
-  }
-});
-
+  })
+})
 
 afterAll(async () => {
-  await mongoose.connection.close();
+  await mongoose.disconnect();
+  await mongoServer.stop();
 });
 
 describe('POST /exercises/add', () => {
