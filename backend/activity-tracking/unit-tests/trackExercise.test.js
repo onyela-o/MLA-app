@@ -1,5 +1,5 @@
 const request = require('supertest');
-require('dotenv').config({ path: '.env.test' });
+require('dotenv').config({ path: '.env.bdd' });
 
 const express = require('express');
 const mongoose = require('mongoose');
