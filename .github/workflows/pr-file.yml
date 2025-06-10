@@ -67,13 +67,47 @@ jobs:
           echo "COVERAGE=$COVERAGE"
           echo "coverage=$COVERAGE" >> $GITHUB_OUTPUT
 
+  activity-tracking-test:
+    name: Activity Tracking Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/activity-tracking
+    steps:
+      - name: Checkout Code
+        uses:
+          actions/checkout@v4
+      
+      # Caches Node.js dependencies to speed up subsequent builds.
+      - name: Cache Node modules
+        uses: actions/cache@v4
+        with:
+          path: backend/activity-tracking/node_modules
+          key: node-${{ runner.os }}-${{ hashFiles('backend/activity-tracking/package-lock.json') }}
+          restore-keys: |
+            node-${{ runner.os }}
+
+      # Set up Node.js for the activity tracking service
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      # Install Node.js dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # Run tests 
+      - name: Run activity tracking tests
+        run: npm test
+
   frontend-test:
     name: Frontend Tests (currently disabled)
     # This job is currently disabled. To enable remove following line or set at 'true'.
     if: false
     runs-on: ubuntu-latest
     outputs:
-      coverage: "0" # Dummy output for now
+      coverage: '0' # Dummy output for now
     defaults:
       run:
         working-directory: frontend/
@@ -151,10 +185,10 @@ jobs:
           echo "COMMENT_ID=$comment_id" >> $GITHUB_ENV
 
       # This step determines the coverage status for the backend.
-        # This step checks the backend coverage and sets the status. 
-        # If the coverage is below 70%, it sets a warning status.
-        # If the coverage is above 70%, it sets a success status.
-        # The status is set as an environment variable for later use.
+      # This step checks the backend coverage and sets the status.
+      # If the coverage is below 70%, it sets a warning status.
+      # If the coverage is above 70%, it sets a success status.
+      # The status is set as an environment variable for later use.
       - name: Determine Backend Coverage Status
         id: backend-coverage-status
         run: |
@@ -163,15 +197,15 @@ jobs:
           else
             echo "BACKEND_COVERAGE_STATUS=⚠️ Backend Coverage Warning (Below 70%)" >> $GITHUB_ENV
           fi
-      
+
       # This step determines the coverage status for the frontend.
-        # This step checks issues a warning status as the frontend tests are disabled.
+      # This step checks issues a warning status as the frontend tests are disabled.
       - name: Determine Frontend Coverage Status
         id: frontend-coverage-status
         run: |
-            echo "FRONTEND_COVERAGE_STATUS=⚠️ Frontend tests are currently disabled." >> $GITHUB_ENV
+          echo "FRONTEND_COVERAGE_STATUS=⚠️ Frontend tests are currently disabled." >> $GITHUB_ENV
 
-      #  Uncomment the following block when frontend tests are enabled 
+      #  Uncomment the following block when frontend tests are enabled
       #  - name: Determine Frontend Coverage Status
       #   id: frontend-coverage-status
       #   run: |
@@ -182,9 +216,9 @@ jobs:
       #     fi
 
       # This step posts a comment on the PR with the coverage status.
-        # It uses the GitHub CLI to post the comment.
-        # If a comment already exists, it updates the existing comment.
-        # The comment ID is fetched from the previous step.
+      # It uses the GitHub CLI to post the comment.
+      # If a comment already exists, it updates the existing comment.
+      # The comment ID is fetched from the previous step.
       - name: Post or Update a PR comment with backend and frontend coverage status
         uses: peter-evans/create-or-update-comment@v4
         with:
@@ -193,7 +227,7 @@ jobs:
           body: |
             ### 🛡️ PR Quality Check Summary
             **Test Coverage Threshold**: `70%`
-            
+
             **Backend Coverage**: `${{ needs.backend-test.outputs.coverage }}%`
             ${{ env.BACKEND_COVERAGE_STATUS }}
 
