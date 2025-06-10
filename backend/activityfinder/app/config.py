@@ -1,10 +1,9 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
     database_url: str
+    redis_url: str
 
-    model_config = SettingsConfigDict(env_file=".env")
-
-
-settings = Settings()
+# reads from the Docker environment
+settings = Settings() # pyright: ignore[reportCallIssue]

@@ -4,15 +4,15 @@ from fastapi import APIRouter, Depends, Query
 from fastapi_limiter.depends import RateLimiter
 from sqlalchemy.orm import Session
 
-from app import schemas, service
+from app import service
 from app.db import get_db
-from app.schemas import ActivityResponse
+from app.schemas import ActivityCreate, ActivityOut, ActivityResponse
 
 router = APIRouter(prefix="/activities", tags=["activities"])
 
 
-@router.post("/", response_model=schemas.ActivityOut, status_code=201)
-def create_activity(activity: schemas.ActivityCreate, db: Session = Depends(get_db)):
+@router.post("/", response_model=ActivityOut, status_code=201)
+def create_activity(activity: ActivityCreate, db: Session = Depends(get_db)):
     """
     Create a new activity and save it to the database.
 
@@ -24,7 +24,7 @@ def create_activity(activity: schemas.ActivityCreate, db: Session = Depends(get_
 
 @router.get(
     "/",
-    response_model=schemas.ActivityResponse,
+    response_model=ActivityResponse,
     status_code=200,
     dependencies=[Depends(RateLimiter(times=10, seconds=60))],
 )
@@ -47,7 +47,7 @@ def list_activities(
     return ActivityResponse(total=len(results), items=paginated)
 
 
-@router.get("/{activity_id}", response_model=schemas.ActivityOut, status_code=200)
+@router.get("/{activity_id}", response_model=ActivityOut, status_code=200)
 def get_activity(activity_id: int, db: Session = Depends(get_db)):
     """
     Retrieve a single activity by its ID.

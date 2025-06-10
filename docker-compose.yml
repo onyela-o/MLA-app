@@ -56,6 +56,7 @@ services:
       - ./backend/activityfinder:/app
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@activityfinder_db:5432/activities_db
+      - TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/activities_test_db
       - REDIS_URL=redis://redis:6379
     ports:
       - "8000:8000"
@@ -100,8 +101,6 @@ services:
         POSTGRES_USER: postgres
         POSTGRES_PASSWORD: postgres
         POSTGRES_DB: activities_db
-      ports:
-        - "5432:5432"
       volumes:
         - activityfinder_pgdata:/var/lib/postgresql/data
       networks:
@@ -119,7 +118,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: activities_test
     ports:
-      - "5433:5432"  # Different port from main
+      - "5433:5432"
     volumes:
       - activityfinder_test_pgdata:/var/lib/postgresql/data
     networks:

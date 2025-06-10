@@ -1,5 +1,6 @@
+from typing import Generator
 from sqlalchemy import MetaData, create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import declarative_base, sessionmaker, Session
 
 from app.config import settings
 
@@ -26,7 +27,7 @@ metadata = MetaData()
 
 # Function to provide a database session to each request
 # It opens a connection at the start and closes it when the request is done
-def get_db():
+def get_db() -> Generator[Session, None, None]:
     db_session = SessionLocal()
     try:
         yield db_session
