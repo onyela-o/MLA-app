@@ -1,7 +1,7 @@
+import { gql } from "graphql-request";
 
 const GET_USER_STATS = gql`
-query {
-GetUserStats($username: String!) {
+query GetUserStats($username: String!) {
         userStats(username: $username) {
           exerciseType
           totalDuration

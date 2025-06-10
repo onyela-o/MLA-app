@@ -103,7 +103,6 @@ const Journal = ({ currentUser }) => {
       if (!response.ok) throw new Error("Failed to update");
 
       toggleEdit(index);
-      window.dispatchEvent(new Event("exerciseUpdated"));
     } catch (err) {
       console.error("Exercise update failed:", err);
     }

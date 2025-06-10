@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { request, gql } from "graphql-request";
+import { request } from "graphql-request";
 import { GET_USER_STATS } from "../graphql/queries/queries";
 import config from "../config/config";
 import "./statistics.css";
@@ -30,16 +30,6 @@ const Statistics = ({ currentUser }) => {
 
     fetchStatistics();
 
-    const handleExerciseUpdate = () => {
-      console.log("Statistics: exerciseUpdated event received");
-      fetchStatistics();
-    };
-
-    window.addEventListener("exerciseUpdated", handleExerciseUpdate);
-
-    return () => {
-      window.removeEventListener("exerciseUpdated", handleExerciseUpdate);
-    };
   }, [currentUser]);
 
   return (
