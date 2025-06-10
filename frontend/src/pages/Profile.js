@@ -2,24 +2,24 @@ import React, { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardActions,
-  Typography,
-  TextField,
-  Button,
-  Avatar,
-  Select,
-  MenuItem,
-  InputLabel,
   FormControl,
   Chip,
   OutlinedInput,
+  Avatar,
+  Typography,
+  CardHeader,
+  TextField,
+  MenuItem,
+  CardActions,
+  InputLabel,
+  Select,
   Snackbar,
   Alert,
 } from "@mui/material";
 import axios from "axios";
 import config from "../config";
-import { exerciseOptions } from "../consts/exerciseOptions";
+import { exercises } from "../consts/exercises";
+import Button from "../components/Button";
 
 const Profile = ({ currentUser }) => {
   const [profile, setProfile] = useState({
@@ -71,7 +71,6 @@ const Profile = ({ currentUser }) => {
       [name]: value,
     }));
   };
-
   const handleExerciseChange = (e) => {
     const { value } = e.target;
     setProfile((prev) => ({
@@ -201,9 +200,7 @@ const Profile = ({ currentUser }) => {
                 renderValue={(selected) => (
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {selected.map((id) => {
-                      const option = exerciseOptions.find(
-                        (opt) => opt.id === id
-                      );
+                      const option = exercises.find((opt) => opt.id === id);
                       return option ? (
                         <Chip key={id} label={option.name} />
                       ) : null;
@@ -211,7 +208,7 @@ const Profile = ({ currentUser }) => {
                   </div>
                 )}
               >
-                {exerciseOptions.map((exercise) => (
+                {exercises.map((exercise) => (
                   <MenuItem key={exercise.id} value={exercise.id}>
                     {exercise.name}
                   </MenuItem>
