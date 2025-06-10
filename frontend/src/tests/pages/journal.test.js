@@ -1,15 +1,9 @@
 import React from "react";
 import { screen, fireEvent } from "@testing-library/react";
-import Journal from "../../pages/journal/Journal";
-import { request } from "graphql-request";
 import moment from "moment";
+import Journal from "../../pages/journal/Journal";
 import { renderWithTheme } from "../utils/renderWithTheme";
 import { formatDateRange, startDate, endDate } from "../../consts/dateFormats";
-
-jest.mock("graphql-request", () => ({
-  request: jest.fn(),
-  gql: (strings) => strings[0],
-}));
 
 describe("Journal component", () => {
   const mockUser = "testuser";
@@ -19,29 +13,44 @@ describe("Journal component", () => {
   });
 
   test("renders title and dates", async () => {
-    request.mockResolvedValueOnce({ weeklyUserStats: [] });
+    global.fetch = jest.fn().mockResolvedValue({
+      json: jest.fn().mockResolvedValue([]),
+    });
 
     renderWithTheme(<Journal currentUser={mockUser} />);
 
     expect(screen.getByText("Weekly Exercise Journal")).toBeInTheDocument();
 
-    const start = moment().startOf("week").format(startDate);
-    const end = moment().endOf("week").format(endDate);
-
+    const start = moment().startOf("isoWeek").toDate();
+    const end = moment().endOf("isoWeek").toDate();
     const expectedText = formatDateRange(start, end);
 
     expect(await screen.findByText(expectedText)).toBeInTheDocument();
   });
 
   test("renders exercise data from the backend", async () => {
-    const mockStats = {
-      weeklyUserStats: [
-        { exerciseType: "Cycling", totalDuration: 60 },
-        { exerciseType: "Running", totalDuration: 30 },
-      ],
-    };
+    const mockExercises = [
+      {
+        _id: "1",
+        username: mockUser,
+        exerciseType: "Cycling",
+        description: "",
+        duration: 60,
+        date: new Date().toISOString(),
+      },
+      {
+        _id: "2",
+        username: mockUser,
+        exerciseType: "Running",
+        description: "",
+        duration: 30,
+        date: new Date().toISOString(),
+      },
+    ];
 
-    request.mockResolvedValueOnce(mockStats);
+    global.fetch = jest.fn().mockResolvedValue({
+      json: jest.fn().mockResolvedValue(mockExercises),
+    });
 
     renderWithTheme(<Journal currentUser={mockUser} />);
 
@@ -51,8 +60,10 @@ describe("Journal component", () => {
     expect(await screen.findByText("30 mins")).toBeInTheDocument();
   });
 
-  test("renders message when there is not any data", async () => {
-    request.mockResolvedValueOnce({ weeklyUserStats: [] });
+  test("renders message when there is no data", async () => {
+    global.fetch = jest.fn().mockResolvedValue({
+      json: jest.fn().mockResolvedValue([]),
+    });
 
     renderWithTheme(<Journal currentUser={mockUser} />);
 
@@ -61,47 +72,49 @@ describe("Journal component", () => {
     ).toBeInTheDocument();
   });
 
-  test("deals with issues from GraphQL", async () => {
-    request.mockRejectedValueOnce(new Error("GraphQL error"));
+  test("deals with fetch error (e.g., GraphQL failure)", async () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+
+    global.fetch = jest.fn().mockRejectedValueOnce(new Error("GraphQL error"));
 
     renderWithTheme(<Journal currentUser={mockUser} />);
 
     expect(
       await screen.findByText("No exercises found for this period.")
     ).toBeInTheDocument();
+
+    console.error.mockRestore(); 
   });
 
   test("navigates to the previous week when the user clicks the button", async () => {
-    request.mockResolvedValue({ weeklyUserStats: [] });
+    global.fetch = jest.fn().mockResolvedValue({
+      json: jest.fn().mockResolvedValue([]),
+    });
 
     renderWithTheme(<Journal currentUser={mockUser} />);
 
     const previousButton = screen.getByText("← Previous");
-
     fireEvent.click(previousButton);
 
-    const newStart = moment()
-      .startOf("week")
-      .subtract(1, "weeks")
-      .format(startDate);
-    const newEnd = moment().endOf("week").subtract(1, "weeks").format(endDate);
-
+    const newStart = moment().startOf("isoWeek").subtract(1, "weeks").toDate();
+    const newEnd = moment().endOf("isoWeek").subtract(1, "weeks").toDate();
     const expectedText = formatDateRange(newStart, newEnd);
 
     expect(await screen.findByText(expectedText)).toBeInTheDocument();
   });
 
   test("navigates to the next week when the button is clicked", async () => {
-    request.mockResolvedValue({ weeklyUserStats: [] });
+    global.fetch = jest.fn().mockResolvedValue({
+      json: jest.fn().mockResolvedValue([]),
+    });
 
     renderWithTheme(<Journal currentUser={mockUser} />);
 
     const nextButton = screen.getByText("Next →");
-
     fireEvent.click(nextButton);
 
-    const newStart = moment().startOf("week").add(1, "weeks").format(startDate);
-    const newEnd = moment().endOf("week").add(1, "weeks").format(endDate);
+    const newStart = moment().startOf("isoWeek").add(1, "weeks").toDate();
+    const newEnd = moment().endOf("isoWeek").add(1, "weeks").toDate();
     const expectedText = formatDateRange(newStart, newEnd);
 
     expect(await screen.findByText(expectedText)).toBeInTheDocument();

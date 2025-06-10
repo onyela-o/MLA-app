@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import moment from "moment";
 import SentimentDissatisfiedIcon from "@mui/icons-material/SentimentDissatisfied";
-import config from "../../config/config";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import { useMediaQuery, useTheme } from "@mui/material";
+
 import Button from "../../components/Button";
 import { exercises as exercisesConst } from "../../consts/exercises";
-import { useMediaQuery, useTheme } from "@mui/material";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import { formatDateRange } from "../../consts/dateFormats";
 import {
   JournalContainer,
   DateNav,
@@ -18,48 +19,30 @@ import {
   Duration,
   NoData,
 } from "./Journal.styles";
-import { formatDateRange } from "../../consts/dateFormats";
+
+import { useFetchExercises } from "../../hooks/useFetchExercises";
+import { useUpdateExercise } from "../../hooks/useUpdateExercise";
 
 const Journal = ({ currentUser }) => {
   const [startDate, setStartDate] = useState(moment().startOf("isoWeek").toDate());
   const [endDate, setEndDate] = useState(moment().endOf("isoWeek").toDate());
   const [exercises, setExercises] = useState([]);
 
+  const { fetchExercises, loading: fetchLoading, error: fetchError } = useFetchExercises();
+  const { updateExercise, loading: updateLoading, error: updateError } = useUpdateExercise();
+
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const fetchExercises = async () => {
-    if (!currentUser) return;
-
-    try {
-      const res = await fetch(`${config.apiUrl}/exercises`);
-      const allExercises = await res.json();
-
-      const filtered = allExercises.filter((ex) => {
-        const date = new Date(ex.date);
-        return (
-          ex.username.toLowerCase() === currentUser.toLowerCase() &&
-          date >= new Date(startDate) &&
-          date <= new Date(endDate)
-        );
-      });
-
-      const withEditing = filtered.map((ex) => ({
-        ...ex,
-        isEditing: false,
-      }));
-
-      setExercises(withEditing);
-    } catch (error) {
-      console.error("REST fetch failed:", error);
-      setExercises([]);
-    }
-  };
-
   useEffect(() => {
-    if (currentUser) {
-      fetchExercises();
-    }
+    const getExercises = async () => {
+      if (currentUser) {
+        const data = await fetchExercises(currentUser, startDate, endDate);
+        setExercises(data);
+      }
+    };
+
+    getExercises();
   }, [currentUser, startDate, endDate]);
 
   const goToPreviousWeek = () => {
@@ -78,7 +61,7 @@ const Journal = ({ currentUser }) => {
     setExercises(updated);
   };
 
-  const updateExercise = (index, field, value) => {
+  const updateExerciseField = (index, field, value) => {
     const updated = [...exercises];
     updated[index][field] = value;
     setExercises(updated);
@@ -86,26 +69,10 @@ const Journal = ({ currentUser }) => {
 
   const saveExercise = async (index) => {
     const ex = exercises[index];
+    const success = await updateExercise(ex);
 
-    try {
-      const response = await fetch(`${config.apiUrl}/exercises/update/${ex._id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: ex.username,
-          exerciseType: ex.exerciseType,
-          description: ex.description || "",
-          duration: Number(ex.duration),
-          date: ex.date,
-        }),
-      });
-
-      if (!response.ok) throw new Error("Failed to update");
-
+    if (success) {
       toggleEdit(index);
-      window.dispatchEvent(new Event("exerciseUpdated"));
-    } catch (err) {
-      console.error("Exercise update failed:", err);
     }
   };
 
@@ -128,6 +95,10 @@ const Journal = ({ currentUser }) => {
         </Button>
       </DateNav>
 
+      {fetchLoading && <p>Loading exercises...</p>}
+      {fetchError && <p style={{ color: "red" }}>Failed to fetch: {fetchError.message}</p>}
+      {updateError && <p style={{ color: "red" }}>Failed to update: {updateError.message}</p>}
+
       {exercises.length > 0 ? (
         exercises.map((exercise, index) => {
           const matchedExercise = exercisesConst.find(
@@ -147,19 +118,20 @@ const Journal = ({ currentUser }) => {
                   <>
                     <input
                       type="number"
+                      placeholder="duration"
                       value={isNaN(exercise.duration) ? "" : exercise.duration}
-                      onChange={(e) => {
-                        const value = e.target.value;
-                        updateExercise(index, "duration", value === "" ? "" : parseInt(value, 10));
-                      }}
+                      onChange={(e) =>
+                        updateExerciseField(index, "duration", e.target.value === "" ? "" : parseInt(e.target.value, 10))
+                      }
                     />
                     <input
                       type="text"
+                      placeholder="description"
                       value={exercise.description || ""}
-                      onChange={(e) => updateExercise(index, "description", e.target.value)}
+                      onChange={(e) => updateExerciseField(index, "description", e.target.value)}
                     />
-                    <Button size="small" onClick={() => saveExercise(index)}>
-                      Save
+                    <Button size="small" onClick={() => saveExercise(index)} disabled={updateLoading}>
+                      {updateLoading ? "Saving..." : "Save"}
                     </Button>
                   </>
                 ) : (
@@ -177,10 +149,12 @@ const Journal = ({ currentUser }) => {
           );
         })
       ) : (
-        <NoData>
-          <SentimentDissatisfiedIcon style={{ fontSize: "2rem", marginBottom: "0.5rem" }} />
-          <div>No exercises found for this period.</div>
-        </NoData>
+        !fetchLoading && (
+          <NoData>
+            <SentimentDissatisfiedIcon style={{ fontSize: "2rem", marginBottom: "0.5rem" }} />
+            <div>No exercises found for this period.</div>
+          </NoData>
+        )
       )}
     </JournalContainer>
   );
