@@ -16,7 +16,7 @@ export default function AppRoutes({
   onLogout,
 }) {
   return (
-    <Routes>
+    <Routes basename="/">
       {!isLoggedIn ? (
         <>
           <Route element={<PublicLayout />}>
