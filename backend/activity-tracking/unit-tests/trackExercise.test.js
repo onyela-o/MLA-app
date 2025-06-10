@@ -14,6 +14,8 @@ const mongoUri = process.env.MONGODB_URI;
 const mongoDb = process.env.MONGODB_DB;
 const fullUri = `${mongoUri}/${mongoDb}?authSource=admin`;
 
+jest.setTimeout(15000)
+
 beforeAll(async () => {
   await mongoose.connect(fullUri, {
     useNewUrlParser: true,
