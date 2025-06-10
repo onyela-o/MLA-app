@@ -1,23 +1,33 @@
-import { useApiRequest } from "../hooks/useApiRequest";
+import { useState } from "react";
+import { request } from "graphql-request";
 import { GET_USER_STATS } from "../graphql/queries/queries";
 import config from "../config/config";
 
 export function useUserStats() {
-  const { request, loading, error } = useApiRequest((username) => ({
-    method: "post",
-    url: `${config.apiUrl}/stats/`,
-    data: {
-      query: GET_USER_STATS,
-      variables: { username },
-    },
-    headers: {
-      "Content-Type": "application/json",
-    },
-  }));
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const fetchUserStats = async (username) => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const data = await request(`${config.apiUrl}/stats/`, GET_USER_STATS, {
+        username,
+      });
+      return data;
+    } catch (err) {
+      setError(err);
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return {
-    fetchUserStats: request,
+    fetchUserStats,
     loading,
     error,
   };
 }
+
