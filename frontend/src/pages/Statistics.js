@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { request, gql } from "graphql-request";
+import { GET_USER_STATS } from "../graphql/queries/queries";
 import config from "../config/config";
 import "./statistics.css";
 
@@ -11,17 +12,8 @@ const Statistics = ({ currentUser }) => {
     if (!currentUser) return;
     setLoading(true);
 
-    const query = gql`
-      query GetUserStats($username: String!) {
-        userStats(username: $username) {
-          exerciseType
-          totalDuration
-        }
-      }
-    `;
-
     try {
-      const data = await request(`${config.apiUrl}/stats/`, query, {
+      const data = await request(`${config.apiUrl}/stats/`, GET_USER_STATS, {
         username: currentUser,
       });
 
