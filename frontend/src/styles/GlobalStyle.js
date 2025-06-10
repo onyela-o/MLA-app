@@ -9,7 +9,7 @@ export const GlobalStyle = createGlobalStyle`
 
   html, body, #root {
     height: 100%;
-    font-family: "Merriweather", serif;
+    font-family: "nunito", serif;
     line-height: 1.6;
     background-color: ${({ theme }) => theme.colors.lavender};
     color: ${({ theme }) => theme.colors.text};
