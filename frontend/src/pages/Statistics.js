@@ -1,35 +1,25 @@
 import React, { useState, useEffect } from "react";
-import { request } from "graphql-request";
-import { GET_USER_STATS } from "../graphql/queries/queries";
-import config from "../config/config";
+import { useUserStats } from "../hooks/useUserStats";
 import "./statistics.css";
 
 const Statistics = ({ currentUser }) => {
   const [exercises, setExercises] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const { fetchUserStats, loading, error } = useUserStats();
 
   const fetchStatistics = async () => {
     if (!currentUser) return;
-    setLoading(true);
 
     try {
-      const data = await request(`${config.apiUrl}/stats/`, GET_USER_STATS, {
-        username: currentUser,
-      });
-
-      setExercises(data.userStats);
-    } catch (error) {
-      console.error("GraphQL fetch error:", error?.message);
-    } finally {
-      setLoading(false);
+      const data = await fetchUserStats(currentUser);
+      setExercises(data?.userStats || []);
+    } catch (err) {
+      console.error("Failed to fetch stats:", err?.message);
     }
   };
 
   useEffect(() => {
     if (!currentUser) return;
-
     fetchStatistics();
-
   }, [currentUser]);
 
   return (
@@ -40,12 +30,12 @@ const Statistics = ({ currentUser }) => {
         {loading ? "Refreshing..." : "Refresh Stats"}
       </button>
 
+      {error && <p style={{ color: "red" }}>Failed to load stats: {error.message}</p>}
+
       {exercises.length > 0 ? (
         exercises.map((item, index) => (
           <div key={index} className="exercise-data">
-            <div>
-              <strong>{item.exerciseType}</strong>
-            </div>
+            <div><strong>{item.exerciseType}</strong></div>
             <div>Total Duration: {item.totalDuration} min</div>
           </div>
         ))
@@ -57,4 +47,5 @@ const Statistics = ({ currentUser }) => {
 };
 
 export default Statistics;
+
 
