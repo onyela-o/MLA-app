@@ -14,7 +14,7 @@ def test_valid_activity_schema():
     activity = ActivityCreate(**data)
     assert activity.title == "Test Yoga"
 
-def test_invalid_email():
+def test_raises_validation_error_when_invalid_email():
     data = {
         "title": "Bad Email Test",
         "category": "yoga",
@@ -25,3 +25,19 @@ def test_invalid_email():
     }
     with pytest.raises(ValidationError):
         ActivityCreate(**data)
+
+
+def test_raises_validation_error_when_invalid_day():
+    data = {
+        "title": "Test",
+        "category": "yoga",
+        "day": ["Moonday"],  # Invalid day
+        "time": "08:00",
+        "location": "Studio A",
+        "contact_email": "test@example.com",
+    }
+    with pytest.raises(ValidationError) as e:
+        ActivityCreate(**data)
+    
+    assert "Input should be" in str(e.value)
+    assert "Monday" in str(e.value)
