@@ -7,17 +7,17 @@ from app.enums import ActivityCategory, Weekday
 
 class ActivityBase(BaseModel):
     title: str
-    description: Optional[str]
+    description: Optional[str] = None
     category: ActivityCategory
     day: List[Weekday]
     time: str
     location: str
-    latitude: Optional[str]
-    longitude: Optional[str]
-    organisation: Optional[str]
-    contact_email: Optional[EmailStr]
+    latitude: Optional[str] = None
+    longitude: Optional[str] = None
+    organisation: Optional[str] = None
+    contact_email: Optional[EmailStr] = None
     source: Optional[str] = "manual"
-    external_id: Optional[str]
+    external_id: Optional[str] = None
 
 
 class ActivityCreate(ActivityBase):
