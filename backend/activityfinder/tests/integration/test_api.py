@@ -1,6 +1,3 @@
-from fastapi.testclient import TestClient
-from app.main import app
-import pytest
     
 def test_create_activity_api(client):
     """
@@ -8,7 +5,7 @@ def test_create_activity_api(client):
     """
     response = client.post("/activities/", json={
         "title": "Test Yoga",
-        "description": "Gentle morning class",
+        "description": "Beginners morning class",
         "category": "yoga",
         "day": ["Monday", "Wednesday"],
         "time": "08:00",
