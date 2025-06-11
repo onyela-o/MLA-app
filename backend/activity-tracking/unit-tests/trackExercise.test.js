@@ -19,7 +19,9 @@ const fullUri = `${mongoUri}/${mongoDb}?authSource=admin`;
 jest.setTimeout(15000)
 
 beforeAll(async () => {
-  mongoServer = await MongoMemoryServer.create()
+  mongoServer = await MongoMemoryServer.create({
+    binary: { version: '7.0.3'}}
+  )
   const uri = mongoServer.getUri()
 
   await mongoose.connect(uri, {
