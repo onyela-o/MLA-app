@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const config = require('./config.json');
+const promClient = require('prom-client');
 require('dotenv').config();
 
 const app = express();
@@ -37,6 +38,23 @@ mongoose.connection.once('open', () => {
 // Event listener for MongoDB connection errors
 connection.on('error', (error) => {
   console.error("MongoDB connection error:", error);
+});
+
+// Create a Registry to register the metrics
+const register = new promClient.Registry();
+
+// Enable the collection of default metrics
+promClient.collectDefaultMetrics({ register });
+
+// Add a route for the metrics endpoint
+app.get('/metrics', async (req, res) => {
+  try {
+    // Retrieve metrics from the registry
+    res.set('Content-Type', register.contentType);
+    res.end(await register.metrics());
+  } catch (err) {
+    res.status(500).end(err);
+  }
 });
 
 // Routes
