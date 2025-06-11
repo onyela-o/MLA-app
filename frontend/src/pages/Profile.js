@@ -6,7 +6,6 @@ import {
   CardActions,
   Typography,
   TextField,
-  Button,
   Avatar,
   Select,
   MenuItem,
@@ -15,7 +14,8 @@ import {
   Chip,
   OutlinedInput,
 } from "@mui/material";
-import { exerciseOptions } from "../consts/exerciseOptions";
+import Button from "../components/Button";
+import { exercises } from "../consts/exercises";
 const Profile = ({ currentUser }) => {
   const [profile, setProfile] = useState({
     firstName: "",
@@ -62,7 +62,7 @@ const Profile = ({ currentUser }) => {
   };
 
   const handleSave = () => {
-    console.log("Saved profile:", profile);
+    // console.log("Saved profile:", profile);
     setEditing(false);
     // Send to backend if needed
   };
@@ -133,9 +133,7 @@ const Profile = ({ currentUser }) => {
                 renderValue={(selected) => (
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {selected.map((id) => {
-                      const option = exerciseOptions.find(
-                        (opt) => opt.id === id
-                      );
+                      const option = exercises.find((opt) => opt.id === id);
                       return option ? (
                         <Chip key={id} label={option.name} />
                       ) : null;
@@ -143,7 +141,7 @@ const Profile = ({ currentUser }) => {
                   </div>
                 )}
               >
-                {exerciseOptions.map((exercise) => (
+                {exercises.map((exercise) => (
                   <MenuItem key={exercise.id} value={exercise.id}>
                     {exercise.name}
                   </MenuItem>
