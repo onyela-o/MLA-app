@@ -213,7 +213,8 @@ jobs:
       - name: Determine authservice Coverage Status
         id: authservice-coverage-status
         run: |
-          if [ "${{ needs.authservice-test.outputs.coverage }}" -ge 70 ]; then
+          coverage="${{ needs.authservice-test.outputs.coverage }}"
+          if echo "$coverage >= 70" | bc | grep -q 1; then
             echo "AUTHSERVICE_COVERAGE_STATUS=✅ Authservice Coverage Passed!" >> $GITHUB_ENV
           else
             echo "AUTHSERVICE_COVERAGE_STATUS=⚠️ Authservice Coverage Warning (Below 70%)" >> $GITHUB_ENV
