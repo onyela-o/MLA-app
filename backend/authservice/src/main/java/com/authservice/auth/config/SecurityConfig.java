@@ -27,7 +27,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/signup",
                         "/api/auth/login",
                         "/api/auth/request-password-reset",
-                        "/api/auth/reset-password",
+                        "/api/auth/reset-password"
                 ).permitAll()
                 .anyRequest().authenticated()
             )
