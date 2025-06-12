@@ -4,38 +4,37 @@ global:
 scrape_configs:
   - job_name: "frontend"
     static_configs:
-      - targets: ["nginx-host:80"]
-    
-
+      - targets: ["frontend:3000"]
 
   - job_name: "activity-tracking"
     static_configs:
-      - targets: ["nginx-host:5300"]
-    metrics_path: "/exercises/metrics"
+      - targets: ["activity-tracking:5300"]
+    #metrics_path: "/exercises/metrics"
 
   - job_name: "analytics"
     static_configs:
-      - targets: ["nginx-host:5050"]
-    metrics_path: "/stats/metrics"
+      - targets: ["analytics:6000"]
+    #metrics_path: "/stats/metrics"
 
-  - job_name: "profileservice"
-    static_configs:
-      - targets: ["profileservice:5050"] # change 
-    # to add later
+  #- job_name: "profileservice"
+   # static_configs:
+    #  - targets: ["profileservice:8080"]
 
-  - job_name: "activityfinder"
-    static_configs:
-      - targets: ["nginx-host:5050"] # change
-    # to add later
+  #- job_name: "activityfinder"
+   # static_configs:
+    #  - targets: ["activityfinder:8089"]
 
-  - job_name: "machinelearning-service"
-    static_configs:
-      - targets: ["nginx-host:5050"] # change 
-  # to add later
+  #- job_name: "machinelearning-service"
+   # static_configs:
+    #  - targets: ["ml-service:8500"]  
 
   - job_name: "authservice"
     static_configs:
-      - targets: ["nginx-host:8080"] 
-    metrics_path: "/auth/metrics"
+      - targets: ["authservice:8080"]
     metrics_path: "/actuator/prometheus"
+    #basic_auth:
+     # username: "prometheus"
+     # password: "test"
+
+
 
