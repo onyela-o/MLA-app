@@ -33,5 +33,9 @@ rate(process_cpu_seconds_total[5m]) - works
 
 sum(rate(http_requests_total[5m])) by (method, status_code) - works - had to remove flask as our analytics service is now built with fastapi
 
+jvm_memory_used_bytes{area="heap"} - nothing at present since auth prometheus endpoint is down
+frontend prometheus endpoint is also down
+
+
 
 

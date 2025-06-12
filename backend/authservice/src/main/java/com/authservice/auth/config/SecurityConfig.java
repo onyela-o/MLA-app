@@ -23,7 +23,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .cors(cors -> {})
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("actuator/prometheus").permitAll()
+                .requestMatchers("/actuator/prometheus").permitAll()
                         .requestMatchers("/api/auth/signup",
                         "/api/auth/login",
                         "/api/auth/request-password-reset",
