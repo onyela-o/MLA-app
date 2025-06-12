@@ -25,7 +25,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      # Set up JDK 21 for the backend service
+      # Set up JDK 21 for the authservice service
       - name: Set up JDK 21
         uses: actions/setup-java@v3
         with:
@@ -44,7 +44,7 @@ jobs:
           restore-keys: |
             gradle-${{ runner.os }}
 
-        # Configures Gradle for the backend project and use from wrapper.
+        # Configures Gradle for the authservice project and use from wrapper.
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v3
         with:
@@ -205,18 +205,18 @@ jobs:
           comment_id=$(gh pr view ${{ github.event.pull_request.number }} --json comments -q '.comments[0].id')
           echo "COMMENT_ID=$comment_id" >> $GITHUB_ENV
 
-      # This step determines the coverage status for the backend.
-      # This step checks the backend coverage and sets the status.
+      # This step determines the coverage status for the authservice.
+      # This step checks the authservice coverage and sets the status.
       # If the coverage is below 70%, it sets a warning status.
       # If the coverage is above 70%, it sets a success status.
       # The status is set as an environment variable for later use.
-      - name: Determine Backend Coverage Status
-        id: backend-coverage-status
+      - name: Determine authservice Coverage Status
+        id: authservice-coverage-status
         run: |
           if [ "${{ needs.authservice-test.outputs.coverage }}" -ge 70 ]; then
-            echo "BACKEND_COVERAGE_STATUS=✅ Backend Coverage Passed!" >> $GITHUB_ENV
+            echo "AUTHSERVICE_COVERAGE_STATUS=✅ Authservice Coverage Passed!" >> $GITHUB_ENV
           else
-            echo "BACKEND_COVERAGE_STATUS=⚠️ Backend Coverage Warning (Below 70%)" >> $GITHUB_ENV
+            echo "AUTHSERVICE_COVERAGE_STATUS=⚠️ Authservice Coverage Warning (Below 70%)" >> $GITHUB_ENV
           fi
 
       # This step determines the coverage status for the frontend.
@@ -240,7 +240,7 @@ jobs:
       # It uses the GitHub CLI to post the comment.
       # If a comment already exists, it updates the existing comment.
       # The comment ID is fetched from the previous step.
-      - name: Post or Update a PR comment with backend and frontend coverage status
+      - name: Post or Update a PR comment with authservice and frontend coverage status
         uses: peter-evans/create-or-update-comment@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -249,8 +249,8 @@ jobs:
             ### 🛡️ PR Quality Check Summary
             **Test Coverage Threshold**: `70%`
 
-            **Backend Coverage**: `${{ needs.authservice-test.outputs.coverage }}%`
-            ${{ env.BACKEND_COVERAGE_STATUS }}
+            **Auth-service Coverage**: `${{ needs.authservice-test.outputs.coverage }}%`
+            ${{ env.AUTHSERVICE_COVERAGE_STATUS }}
 
             **Frontend Coverage**: `${{ needs.frontend-test.outputs.coverage }}%`
             ${{ env.FRONTEND_COVERAGE_STATUS }}
@@ -268,13 +268,13 @@ jobs:
       - name: Check overall test status
         run: |
           if [[ "${{ needs.authservice-test.result }}" != "success" ]]; then
-            echo "Backend tests failed!"
+            echo "authservice tests failed!"
             exit 1
           fi
 
-          echo "✅ All backend tests passed."
+          echo "✅ All authservice tests passed."
 
       - name: Echo Coverage Warning in Logs
         if: ${{ needs.authservice-test.outputs.coverage < 70 }}
         run: |
-          echo "⚠️ Backend code coverage is at ${{ needs.authservice-test.outputs.coverage }}%. Minimum is 70%. (This is a warning, not a failure.)"
+          echo "⚠️ authservice code coverage is at ${{ needs.authservice-test.outputs.coverage }}%. Minimum is 70%. (This is a warning, not a failure.)"
