@@ -67,6 +67,30 @@ jobs:
           echo "COVERAGE=$COVERAGE"
           echo "coverage=$COVERAGE" >> $GITHUB_OUTPUT
 
+
+  profile-test:
+    name: Profile Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/profileservice
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v3
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Grant execute permission for Gradle wrapper
+        run: chmod +x ./gradlew
+
+      - name: Run tests
+        run: ./gradlew test
+
+
   activity-tracking-test:
     name: Activity Tracking Tests
     runs-on: ubuntu-latest
