@@ -4,15 +4,16 @@ global:
 scrape_configs:
   - job_name: "frontend"
     static_configs:
-      - targets: ["frontend:80"]
+      - targets: ["nginx-host:80"]
+
 
   - job_name: "activity-tracking"
     static_configs:
-      - targets: ["activity-tracking:5300"]
+      - targets: ["nginx-host:5300"]
 
   - job_name: "analytics"
     static_configs:
-      - targets: ["analytics:5050"]
+      - targets: ["nginx-host:5050"]
 
   - job_name: "profileservice"
     static_configs:
@@ -20,15 +21,15 @@ scrape_configs:
 
   - job_name: "activityfinder"
     static_configs:
-      - targets: ["activityfind:5050"] # change
+      - targets: ["nginx-host:5050"] # change
 
   - job_name: "machinelearning-service"
     static_configs:
-      - targets: ["machinelearning-service:5050"] # change 
+      - targets: ["nginx-host:5050"] # change 
 
   - job_name: "authservice"
     static_configs:
-      - targets: ["authservice:8080"] 
+      - targets: ["nginx-host:8080"] 
     metrics_path: "/actuator/prometheus"
 
   # need to change the ports
