@@ -31,8 +31,8 @@ services:
       - NODE_ENV=development
       - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
       - MONGO_DB=activity
-      - OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
-      - OTEL_SERVICE_NAME: activity-tracking
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_SERVICE_NAME:=activity-tracking
     depends_on:
       - mongodb
       - otel-collector
@@ -49,8 +49,8 @@ services:
       - NODE_ENV=development
       - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
       - MONGO_DB=activity 
-      - OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
-      - OTEL_SERVICE_NAME: analytics
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_SERVICE_NAME=analytics
     depends_on:
       - mongodb
       - otel-collector
@@ -63,8 +63,8 @@ services:
     environment:
       - SPRING_DATA_MONGODB_DATABASE=authservice
       - SPRING_DATA_MONGODB_URI=mongodb://root:cfgmla23@mongodb:27017
-      - OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
-      - OTEL_SERVICE_NAME: authservice
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_SERVICE_NAME=authservice
     depends_on:
       - mongodb
       - otel-collector
@@ -77,9 +77,9 @@ services:
     volumes:
       - ./otel-collector-config.yaml:/etc/otel-collector-config.yaml
     ports:
-      - "4317:4317"  # gRPC
-      - "4318:4318"  # HTTP
-      - "9464:9464"  # Prometheus 
+      - "4317:4317"  
+      - "4318:4318" 
+      - "9464:9464" 
 
   jaeger:
     image: jaegertracing/all-in-one:1.53
