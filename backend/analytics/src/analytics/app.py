@@ -25,6 +25,12 @@ graphql_app = GraphQLRouter(schema)
 
 app.include_router(graphql_app, prefix="/graphql")
 
+resource = Resource(attributes={SERVICE_NAME: "analytics"})
+trace.set_tracer_provider(TracerProvider(resource=resource))
+trace.get_tracer_provider().add_span_processor(
+    BatchSpanProcessor(OTLPSpanExporter(endpoint="http://otel-collector:4317", insecure=True))
+)
+
 Instrumentator().instrument(app).expose(app)
 
 FastAPIInstrumentor.instrument_app(app)

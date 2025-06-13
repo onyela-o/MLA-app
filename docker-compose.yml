@@ -2,6 +2,8 @@ services:
   frontend:
     build:
       context: ./frontend
+    environment:
+      REACT_APP_OTEL_COLLECTOR_URL: http://localhost:4318/v1/traces
     networks:
       - app-network
 
@@ -29,8 +31,11 @@ services:
       - NODE_ENV=development
       - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
       - MONGO_DB=activity
+      - OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      - OTEL_SERVICE_NAME: activity-tracking
     depends_on:
       - mongodb
+      - otel-collector
     networks:
       - app-network
 
@@ -44,8 +49,11 @@ services:
       - NODE_ENV=development
       - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
       - MONGO_DB=activity 
+      - OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      - OTEL_SERVICE_NAME: analytics
     depends_on:
       - mongodb
+      - otel-collector
     networks:
       - app-network
 
@@ -55,10 +63,29 @@ services:
     environment:
       - SPRING_DATA_MONGODB_DATABASE=authservice
       - SPRING_DATA_MONGODB_URI=mongodb://root:cfgmla23@mongodb:27017
+      - OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      - OTEL_SERVICE_NAME: authservice
     depends_on:
       - mongodb
+      - otel-collector
     networks:
       - app-network
+  
+  otel-collector:
+    image: otel/opentelemetry-collector:0.94.0
+    command: ["--config=/etc/otel-collector-config.yaml"]
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otel-collector-config.yaml
+    ports:
+      - "4317:4317"  # gRPC
+      - "4318:4318"  # HTTP
+      - "9464:9464"  # Prometheus 
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.53
+    ports:
+      - "16686:16686" # UI
+      - "14250:14250" # OTLP gRPC
 
   mongodb:
     image: mongo:latest
