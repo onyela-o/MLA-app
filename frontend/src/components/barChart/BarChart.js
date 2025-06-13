@@ -1,5 +1,6 @@
 import React from 'react';
 import { Bar } from 'react-chartjs-2';
+import { barChartOptions } from './BarChart.styles';
 
 const BarChart = ({ data, startDate, endDate }) => {
   const chartData = {
@@ -13,32 +14,9 @@ const BarChart = ({ data, startDate, endDate }) => {
     ],
   };
 
-  const options = {
-    responsive: true,
-    maintainAspectRatio: false,
-    scales: {
-      x: {
-        ticks: {
-          color: '#333333', 
-        },
-      },
-      y: {
-        ticks: {
-          color: '#333333',
-        },
-        beginAtZero: true,
-      },
-    },
-    plugins: {
-      legend: {
-        labels: {
-          color: '#333333',
-        },
-      },
-    },
-  };
+  
 
-  return <Bar data={chartData} options={options} />;
+  return <Bar data={chartData} options={barChartOptions} />;
 };
 
 export default BarChart;

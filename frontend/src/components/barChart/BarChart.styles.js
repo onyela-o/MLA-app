@@ -14,3 +14,29 @@ export const ChartTitle = styled.h4`
   font-size: 1.1rem;
   color: ${({ theme }) => theme.colors.textDark};
 `;
+
+
+export const barChartOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  scales: {
+    x: {
+      ticks: {
+        color: '#333333',
+      },
+    },
+    y: {
+      beginAtZero: true,
+      ticks: {
+        color: '#333333',
+      },
+    },
+  },
+  plugins: {
+    legend: {
+      labels: {
+        color: '#333333',
+      },
+    },
+  },
+};
