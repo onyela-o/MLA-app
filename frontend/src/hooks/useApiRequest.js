@@ -16,13 +16,20 @@ export function useApiRequest(configBuilder) {
       setError(null);
 
       try {
+        const config = configBuilder(...args);
+
+        if (typeof config.customRequest === "function") {
+          const result = await config.customRequest();
+          return result;
+        }
+
         const {
           method = "get",
           url,
           data,
           params,
           headers,
-        } = configBuilder(...args);
+        } = config;
 
         const response = await api.request({
           method,
@@ -34,8 +41,8 @@ export function useApiRequest(configBuilder) {
 
         return response.data;
       } catch (err) {
-        setError(err);
         console.error("API request failed:", err);
+        setError(err);
         return null;
       } finally {
         setLoading(false);
@@ -46,3 +53,4 @@ export function useApiRequest(configBuilder) {
 
   return { request, loading, error };
 }
+
