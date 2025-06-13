@@ -70,12 +70,12 @@ const TrackExercise = ({ currentUser }) => {
   };
 
   const handleSelect = (exerciseId) => {
-    const normalised = exerciseId.toLowerCase();
+    const normalised = exerciseId.trim().toLowerCase();
     setState((prev) => ({
       ...prev,
       exerciseType: normalised,
     }));
-    if (exerciseId.toLowerCase() !== "other") {
+    if (normalised !== "other") {
       setCustomExerciseType("");
     }
   };
