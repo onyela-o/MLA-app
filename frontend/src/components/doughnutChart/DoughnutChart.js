@@ -1,23 +1,23 @@
 import React from 'react';
 import { Doughnut } from 'react-chartjs-2';
+import { useTheme } from 'styled-components';
 import {
   ChartContainer,
   ChartTitle,
   DoughnutWrapper,
-  doughnutChartOptions
+  getDoughnutChartOptions,
 } from './DoughnutChart.styles';
 
 const DoughnutChart = ({ data }) => {
+  const theme = useTheme();
+
   const chartData = {
     labels: data.map(stat => stat.exerciseType),
     datasets: [
       {
         label: 'Total Minutes',
         data: data.map(stat => stat.totalDuration),
-        backgroundColor: [
-          '#fb3486', '#f571ac', '#95849c', '#537bc4', '#c99db1',
-          '#fa0573', '#bdf2ee', '#58595b', '#8549ba',
-        ],
+        backgroundColor: theme.colors.chartPalette,
       },
     ],
   };
@@ -26,13 +26,14 @@ const DoughnutChart = ({ data }) => {
     <ChartContainer>
       <ChartTitle>Overall Exercise Distribution</ChartTitle>
       <DoughnutWrapper>
-        <Doughnut data={chartData} options={doughnutChartOptions} />
+        <Doughnut data={chartData} options={getDoughnutChartOptions(theme)} />
       </DoughnutWrapper>
     </ChartContainer>
   );
 };
 
 export default DoughnutChart;
+
 
 
 

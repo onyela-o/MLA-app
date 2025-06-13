@@ -11,11 +11,10 @@ export const ChartTitle = styled.h5`
   margin-bottom: 10px;
 `;
 
-
 export const DoughnutWrapper = styled.div`
   width: 100%;
-  max-width: 350px;  /* Was 250px */
-  height: 350px;     /* Was 250px */
+  max-width: 350px;
+  height: 350px;
   margin: 0 auto;
 
   canvas {
@@ -24,18 +23,20 @@ export const DoughnutWrapper = styled.div`
   }
 `;
 
-export const doughnutChartOptions = {
+export const getDoughnutChartOptions = (theme) => ({
   maintainAspectRatio: false,
   responsive: true,
   plugins: {
     legend: {
       position: 'bottom',
       labels: {
-        color: '#333333', 
+        color: theme.colors.text,
       },
     },
   },
-};
+});
+
+
 
 
 
