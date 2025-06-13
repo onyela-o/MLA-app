@@ -1,6 +1,11 @@
 import React from 'react';
 import { Doughnut } from 'react-chartjs-2';
-import { ChartContainer, ChartTitle, DoughnutWrapper } from './DoughnutChart.styles';
+import {
+  ChartContainer,
+  ChartTitle,
+  DoughnutWrapper,
+  doughnutChartOptions
+} from './DoughnutChart.styles';
 
 const DoughnutChart = ({ data }) => {
   const chartData = {
@@ -17,26 +22,17 @@ const DoughnutChart = ({ data }) => {
     ],
   };
 
-  const chartOptions = {
-    maintainAspectRatio: false,
-    responsive: true,
-    plugins: {
-      legend: {
-        position: 'bottom',
-      },
-    },
-  };
-
   return (
     <ChartContainer>
       <ChartTitle>Overall Exercise Distribution</ChartTitle>
       <DoughnutWrapper>
-        <Doughnut data={chartData} options={chartOptions} />
+        <Doughnut data={chartData} options={doughnutChartOptions} />
       </DoughnutWrapper>
     </ChartContainer>
   );
 };
 
 export default DoughnutChart;
+
 
 

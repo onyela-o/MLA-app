@@ -24,4 +24,18 @@ export const DoughnutWrapper = styled.div`
   }
 `;
 
+export const doughnutChartOptions = {
+  maintainAspectRatio: false,
+  responsive: true,
+  plugins: {
+    legend: {
+      position: 'bottom',
+      labels: {
+        color: '#333333', 
+      },
+    },
+  },
+};
+
+
 
