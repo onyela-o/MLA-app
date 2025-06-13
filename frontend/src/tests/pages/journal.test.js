@@ -1,5 +1,6 @@
 import MockAdapter from "axios-mock-adapter";
-import api from "../../config/api"; 
+import axios from "axios";
+import React from "react"
 import Journal from "../../pages/journal/Journal";
 import { renderWithTheme } from "../utils/renderWithTheme";
 import { screen, waitFor } from "@testing-library/react";
@@ -9,7 +10,7 @@ describe("Journal component", () => {
   let mock;
 
   beforeEach(() => {
-    mock = new MockAdapter(api); 
+    mock = new MockAdapter(axios); 
   });
 
   afterEach(() => {
