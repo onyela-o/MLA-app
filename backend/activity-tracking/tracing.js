@@ -1,23 +1,14 @@
 const { NodeSDK } = require('@opentelemetry/sdk-node');
-const { OTLPTraceExporter } = require('@opentelemetry/exporter-trace-otlp-grpc');
+const { OTLPTraceExporter } = require('@opentelemetry/exporter-trace-otlp-http');
 const { ExpressInstrumentation } = require('@opentelemetry/instrumentation-express');
 const { HttpInstrumentation } = require('@opentelemetry/instrumentation-http');
-
-const {
-  detectResources,
-  envDetector,
-  processDetector,
-} = require('@opentelemetry/resources');
-const { Resource } = require('@opentelemetry/resources'); 
-
+const { detectResources, envDetector, processDetector, Resource } = require('@opentelemetry/resources');
 const { SemanticResourceAttributes } = require('@opentelemetry/semantic-conventions');
 
 (async () => {
-
   const detectedResources = await detectResources({
     detectors: [envDetector, processDetector],
   });
-
 
   const customAttributes = {
     [SemanticResourceAttributes.SERVICE_NAME]: 'activity-tracking',
@@ -29,10 +20,9 @@ const { SemanticResourceAttributes } = require('@opentelemetry/semantic-conventi
     new Resource(customAttributes)
   );
 
-
   const sdk = new NodeSDK({
     traceExporter: new OTLPTraceExporter({
-      url: 'http://otel-collector:4317',
+      url: 'http://otel-collector:4318/v1/traces',
     }),
     resource,
     instrumentations: [
@@ -42,13 +32,8 @@ const { SemanticResourceAttributes } = require('@opentelemetry/semantic-conventi
   });
 
   sdk.start()
-    .then(() => {
-      console.log('OpenTelemetry tracing initialized');
-    })
-    .catch((error) => {
-      console.error('Error initializing OpenTelemetry SDK:', error);
-    });
-
+    .then(() => console.log('OpenTelemetry tracing initialized'))
+    .catch((error) => console.error('Error initializing OpenTelemetry SDK:', error));
 
   process.on('SIGTERM', () => {
     sdk.shutdown()
@@ -57,5 +42,6 @@ const { SemanticResourceAttributes } = require('@opentelemetry/semantic-conventi
       .finally(() => process.exit(0));
   });
 })();
+
 
 
