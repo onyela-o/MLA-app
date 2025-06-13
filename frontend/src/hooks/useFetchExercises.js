@@ -1,18 +1,15 @@
-import { useState } from "react";
-import moment from "moment";
-import config from "../config/config";
+import { useCallback } from "react";
+import { useApiRequest } from "./useApiRequest";
 
 export function useFetchExercises() {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const { request, loading, error } = useApiRequest(() => ({
+    url: "/exercises", 
+  }));
 
-  const fetchExercises = async (username, startDate, endDate) => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const res = await fetch(`${config.apiUrl}/exercises`);
-      const allExercises = await res.json();
+  const fetchExercises = useCallback(
+    async (username, startDate, endDate) => {
+      const allExercises = await request();
+      if (!allExercises) return [];
 
       const filtered = allExercises.filter((ex) => {
         const date = new Date(ex.date);
@@ -23,20 +20,13 @@ export function useFetchExercises() {
         );
       });
 
-      const withEditing = filtered.map((ex) => ({
+      return filtered.map((ex) => ({
         ...ex,
         isEditing: false,
       }));
-
-      return withEditing;
-    } catch (err) {
-      console.error("Error fetching exercises:", err);
-      setError(err);
-      return [];
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    [request]
+  );
 
   return {
     fetchExercises,
@@ -44,4 +34,6 @@ export function useFetchExercises() {
     error,
   };
 }
+
+
 
