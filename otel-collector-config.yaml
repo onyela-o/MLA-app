@@ -5,12 +5,12 @@ receivers:
       http:
 
 exporters:
-  logging:
-    loglevel: debug
-  jaeger:
-    endpoint: "jaeger:14250"
+  debug:      
+    verbosity: detailed
+  otlp/jaeger:   
+    endpoint: jaeger:4317  
     tls:
-      insecure: true
+      insecure: true      
   prometheus:
     endpoint: "0.0.0.0:9464"
 
@@ -18,4 +18,5 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      exporters: [jaeger, logging]
+      exporters: [otlp/jaeger]
+
