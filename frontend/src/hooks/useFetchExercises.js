@@ -23,6 +23,7 @@ export function useFetchExercises() {
       return filtered.map((ex) => ({
         ...ex,
         isEditing: false,
+        username,
       }));
     },
     [request]

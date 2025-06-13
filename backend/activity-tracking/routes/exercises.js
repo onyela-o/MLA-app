@@ -76,9 +76,16 @@ router.put('/update/:id', async (req, res) => {
   try {
     const { username, exerciseType, description, duration, date } = req.body;
 
-    if (!username || !exerciseType || !description || !duration || !date) {
-      return res.status(400).json({ error: 'All fields are required' });
-    }
+   if (
+  typeof username !== "string" || username.trim() === "" ||
+  typeof exerciseType !== "string" || exerciseType.trim() === "" ||
+  typeof description !== "string" || description.trim() === "" ||
+  duration === undefined || duration === null || isNaN(duration) || Number(duration) <= 0 ||
+  !date || isNaN(new Date(date).getTime())
+) {
+  return res.status(400).json({ error: 'Missing or invalid required fields' });
+}
+
 
     const exercise = await Exercise.findById(req.params.id);
     if (!exercise) {
