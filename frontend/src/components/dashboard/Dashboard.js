@@ -25,88 +25,80 @@ import {
   ErrorMessage,
 } from './Dashboard.styles';
 
+import { Button, ButtonGroup } from '@mui/material';
+
 Chart.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
 const Dashboard = ({ currentUser }) => {
-  const [overallStats, setOverallStats] = useState([]);
-  const [weeklyStats, setWeeklyStats] = useState([]);
-  const [lastWeekStats, setLastWeekStats] = useState([]);
-  const [monthlyStats, setMonthlyStats] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [selectedPeriod, setSelectedPeriod] = useState('thisWeek');
+  const [stats, setStats] = useState([]);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const thisWeekStart = moment().startOf('isoWeek').format('YYYY-MM-DD');
-  const thisWeekEnd = moment().endOf('isoWeek').format('YYYY-MM-DD');
-  const lastWeekStart = moment().subtract(1, 'weeks').startOf('isoWeek').format('YYYY-MM-DD');
-  const lastWeekEnd = moment().subtract(1, 'weeks').endOf('isoWeek').format('YYYY-MM-DD');
-  const monthStart = moment().startOf('month').format('YYYY-MM-DD');
-  const monthEnd = moment().endOf('month').format('YYYY-MM-DD');
+  const dateRanges = {
+    thisWeek: {
+      start: moment().startOf('isoWeek').format('YYYY-MM-DD'),
+      end: moment().endOf('isoWeek').format('YYYY-MM-DD'),
+    },
+    lastWeek: {
+      start: moment().subtract(1, 'weeks').startOf('isoWeek').format('YYYY-MM-DD'),
+      end: moment().subtract(1, 'weeks').endOf('isoWeek').format('YYYY-MM-DD'),
+    },
+    thisMonth: {
+      start: moment().startOf('month').format('YYYY-MM-DD'),
+      end: moment().endOf('month').format('YYYY-MM-DD'),
+    },
+    overall: {
+      start: null,
+      end: null,
+    },
+  };
 
-  const formatDateWithSuffix = (dateStr) => {
-    const date = moment(dateStr);
-    const day = date.date();
-    const month = date.format('MMMM');
-
-    const getSuffix = (d) => {
-      if (d > 3 && d < 21) return 'th';
-      switch (d % 10) {
-        case 1: return 'st';
-        case 2: return 'nd';
-        case 3: return 'rd';
-        default: return 'th';
-      }
-    };
-
-    return `${day}${getSuffix(day)} ${month}`;
+  const getPeriodLabel = () => {
+    if (selectedPeriod === 'overall') return 'All-time stats';
+    const { start, end } = dateRanges[selectedPeriod];
+    return `${moment(start).format('D MMMM')} to ${moment(end).format('D MMMM')}`;
   };
 
   const fetchStats = async () => {
+    if (!currentUser) return;
+    setLoading(true);
+    setError(null);
+
+    const { start, end } = dateRanges[selectedPeriod];
+
+    const weeklyQuery = gql`
+      query GetWeeklyStats($username: String!, $startDate: String!, $endDate: String!) {
+        weeklyUserStats(username: $username, startDate: $startDate, endDate: $endDate) {
+          exerciseType
+          totalDuration
+        }
+      }
+    `;
+
+    const overallQuery = gql`
+      query GetUserStats($username: String!) {
+        userStats(username: $username) {
+          exerciseType
+          totalDuration
+        }
+      }
+    `;
+
     try {
-      setLoading(true);
+      const response =
+        selectedPeriod === 'overall'
+          ? await request(`${config.apiUrl}/stats/`, overallQuery, { username: currentUser })
+          : await request(`${config.apiUrl}/stats/`, weeklyQuery, {
+              username: currentUser,
+              startDate: start,
+              endDate: end,
+            });
 
-      const weeklyQuery = gql`
-        query GetWeeklyStats($username: String!, $startDate: String!, $endDate: String!) {
-          weeklyUserStats(username: $username, startDate: $startDate, endDate: $endDate) {
-            exerciseType
-            totalDuration
-          }
-        }
-      `;
-
-      const overallQuery = gql`
-        query GetUserStats($username: String!) {
-          userStats(username: $username) {
-            exerciseType
-            totalDuration
-          }
-        }
-      `;
-
-      const [overallData, thisWeekData, lastWeekData, monthlyData] = await Promise.all([
-        request(`${config.apiUrl}/stats/`, overallQuery, { username: currentUser }),
-        request(`${config.apiUrl}/stats/`, weeklyQuery, {
-          username: currentUser,
-          startDate: thisWeekStart,
-          endDate: thisWeekEnd,
-        }),
-        request(`${config.apiUrl}/stats/`, weeklyQuery, {
-          username: currentUser,
-          startDate: lastWeekStart,
-          endDate: lastWeekEnd,
-        }),
-        request(`${config.apiUrl}/stats/`, weeklyQuery, {
-          username: currentUser,
-          startDate: monthStart,
-          endDate: monthEnd,
-        }),
-      ]);
-
-      setOverallStats(overallData.userStats);
-      setWeeklyStats(thisWeekData.weeklyUserStats);
-      setLastWeekStats(lastWeekData.weeklyUserStats);
-      setMonthlyStats(monthlyData.weeklyUserStats);
+      const result = selectedPeriod === 'overall' ? response.userStats : response.weeklyUserStats;
+      setStats(result);
     } catch (err) {
-      console.error('Error fetching stats:', err.message);
+      console.error('Fetch error:', err.message);
       setError('Failed to load stats');
     } finally {
       setLoading(false);
@@ -114,68 +106,58 @@ const Dashboard = ({ currentUser }) => {
   };
 
   useEffect(() => {
-    if (currentUser) {
-      fetchStats();
-    }
-  }, [currentUser]);
+    fetchStats();
+  }, [currentUser, selectedPeriod]);
 
-  if (loading) return <LoadingMessage>Loading dashboard...</LoadingMessage>;
+  if (loading) return <LoadingMessage>Loading...</LoadingMessage>;
   if (error) return <ErrorMessage>{error}</ErrorMessage>;
 
+  const periods = [
+    { key: 'thisWeek', label: 'This Week' },
+    { key: 'lastWeek', label: 'Last Week' },
+    { key: 'thisMonth', label: 'This Month' },
+    { key: 'overall', label: 'Overall' },
+  ];
+
   return (
-    <DashboardContainer>
-      <DashboardSection>
-        <SectionHeading>Your Activity by Exercise Type</SectionHeading>
-        {overallStats.length > 0 ? (
-          <ChartWrapper>
-            <DoughnutChart data={overallStats} width={500} height={500} />
-          </ChartWrapper>
-        ) : (
-          <p>No overall data available</p>
-        )}
-      </DashboardSection>
+  <DashboardContainer>
+    <DashboardSection>
+      <SectionHeading>Your Activity</SectionHeading>
 
-      <DashboardSection>
-        <SectionHeading>This Week's Stats</SectionHeading>
-        <Subtext>{formatDateWithSuffix(thisWeekStart)} to {formatDateWithSuffix(thisWeekEnd)}</Subtext>
-        {weeklyStats.length > 0 ? (
-          <ChartWrapper>
-            <BarChart data={weeklyStats} startDate={thisWeekStart} endDate={thisWeekEnd} />
-          </ChartWrapper>
-        ) : (
-          <p>No data available for this week</p>
-        )}
-      </DashboardSection>
+      <ButtonGroup variant="outlined" color="primary" sx={{ mb: 2 }}>
+        {periods.map(({ key, label }) => (
+          <Button
+            key={key}
+            onClick={() => setSelectedPeriod(key)}
+            variant={selectedPeriod === key ? 'contained' : 'outlined'}
+          >
+            {label}
+          </Button>
+        ))}
+      </ButtonGroup>
 
-      <DashboardSection>
-        <SectionHeading>Last Week's Stats</SectionHeading>
-        <Subtext>{formatDateWithSuffix(lastWeekStart)} to {formatDateWithSuffix(lastWeekEnd)}</Subtext>
-        {lastWeekStats.length > 0 ? (
-          <ChartWrapper>
-            <BarChart data={lastWeekStats} startDate={lastWeekStart} endDate={lastWeekEnd} />
-          </ChartWrapper>
-        ) : (
-          <p>No data available for last week</p>
-        )}
-      </DashboardSection>
+      <Subtext>{getPeriodLabel()}</Subtext>
 
-      <DashboardSection>
-        <SectionHeading>This Month's Stats</SectionHeading>
-        <Subtext>{formatDateWithSuffix(monthStart)} to {formatDateWithSuffix(monthEnd)}</Subtext>
-        {monthlyStats.length > 0 ? (
-          <ChartWrapper>
-            <BarChart data={monthlyStats} startDate={monthStart} endDate={monthEnd} />
-          </ChartWrapper>
-        ) : (
-          <p>No data available for this month</p>
-        )}
-      </DashboardSection>
-    </DashboardContainer>
-  );
-};
-
+      {stats.length > 0 ? (
+        <ChartWrapper>
+          {selectedPeriod === 'overall' ? (
+            <DoughnutChart data={stats} width={500} height={500} />
+          ) : (
+            <BarChart
+              data={stats}
+              startDate={dateRanges[selectedPeriod].start}
+              endDate={dateRanges[selectedPeriod].end}
+            />
+          )}
+        </ChartWrapper>
+      ) : (
+        <p>No data available for this period.</p>
+      )}
+    </DashboardSection>
+  </DashboardContainer>
+);
+}
 export default Dashboard;
-
 
 
 
