@@ -2,8 +2,8 @@ This branch is for learning/experimentation purposes (ES) :)
 
 # Ports
 
-* To access prometheus: localhost:9090
-* To access grafana: localhost:4000
+* To access prometheus: localhost:9090 - can enter queries
+* To access grafana: localhost:4000 - can add data sources and create dashboards. Reduce or expand time periods, run queries
 
 
 # Grafana
@@ -38,4 +38,13 @@ frontend prometheus endpoint is also down
 
 
 
+NB
+Can only add monitoring for analytics, auth and activity-tracking at present, since mlservice and activityfinder are WIP, and profile - parts of the backend e.g. Dockerfile need to be merged in.
 
+
+
+
+# To do
+
+* Add custom queries
+* Integrate Opentelemetry for distributed tracing
