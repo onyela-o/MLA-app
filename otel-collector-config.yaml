@@ -7,13 +7,13 @@ receivers:
         endpoint: 0.0.0.0:4318
 
 exporters:
-  debug:
-    verbosity: detailed
-
-  otlp/jaeger:
+  jaeger:
     endpoint: jaeger:14250
     tls:
       insecure: true
+
+  debug:
+    verbosity: detailed
 
   prometheus:
     endpoint: "0.0.0.0:9464"
@@ -35,12 +35,13 @@ service:
     traces:
       receivers: [otlp]
       processors: [memory_limiter, batch]
-      exporters: [otlp/jaeger, debug]
+      exporters: [jaeger, debug]
 
     metrics:
       receivers: [otlp]
       processors: [memory_limiter, batch]
       exporters: [prometheus]
+
 
 
 
