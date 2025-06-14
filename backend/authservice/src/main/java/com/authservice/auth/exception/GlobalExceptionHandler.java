@@ -32,20 +32,6 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
     }
 
-    @ExceptionHandler(SamePasswordException.class)
-    public ResponseEntity<ErrorResponse> handleSamePassword(SamePasswordException ex) {
-        logger.info("Handling SamePasswordException: {}", ex.getMessage());
-        ErrorResponse errorResponse = new ErrorResponse(ex.getMessage());
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
-    }
-
-    @ExceptionHandler(JWTVerificationException.class)
-    public ResponseEntity<ErrorResponse> handleJwtException(JWTVerificationException ex) {
-        logger.warn("JWT verification failed: {}", ex.getMessage());
-        ErrorResponse errorResponse = new ErrorResponse(ex.getMessage());
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);  // HTTP 400
-    }
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidationExceptions(MethodArgumentNotValidException ex) {
         List<String> errorMessages = ex.getBindingResult()
@@ -58,5 +44,12 @@ public class GlobalExceptionHandler {
         logger.warn("Validation error(s): {}", allErrors);
         ErrorResponse errorResponse = new ErrorResponse(allErrors);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleGenericException(Exception ex) {
+        logger.error("Unexpected error: {}", ex.getMessage(), ex);
+        ErrorResponse errorResponse = new ErrorResponse("An unexpected error occurred.");
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
     }
 }
