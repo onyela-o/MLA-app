@@ -13,6 +13,7 @@ import Journal from "../pages/journal/Journal";
 import Profile from "../pages/Profile";
 import Layout from "../components/Layout/Layout";
 import ResetPassword from "../pages/ResetPassword";
+import ChangePassword from "../pages/ChangePassword";
 
 export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }) {
   return (
@@ -23,8 +24,8 @@ export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }
             <Route path="/login" element={<Login onLogin={onLogin} />} />
             <Route path="/signup" element={<Signup onSignup={onLogin} />} />
           </Route>
-          <Route path="*" element={<Navigate to="/login" />} />
           <Route path="/resetPassword" element={<ResetPassword />} />
+          <Route path="*" element={<Navigate to="/login" />} />
         </>
       ) : (
         <>
@@ -52,6 +53,10 @@ export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }
                   <Journal currentUser={currentUser} />
                 </Layout>
               }
+            />
+            <Route
+              path="/changePassword"
+              element={<ChangePassword currentUser={currentUser} />}
             />
             <Route
               path="/profile"
