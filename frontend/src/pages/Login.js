@@ -33,7 +33,7 @@ const Login = ({ onLogin }) => {
 
       <Form onSubmit={handleLogin}>
         <Form.Group controlId="formEmail" className="mb-3">
-          <Form.Label>Username</Form.Label>
+          <Form.Label>Email</Form.Label>
           <Form.Control
             type="email"
             placeholder="Enter email"

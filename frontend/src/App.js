@@ -20,9 +20,9 @@ function App() {
           <AppRoutes
             isLoggedIn={isLoggedIn}
             currentUser={currentUser}
-            onLogin={(username) => {
+            onLogin={(email) => {
               setIsLoggedIn(true);
-              setCurrentUser(username);
+              setCurrentUser(email);
             }}
             onLogout={() => {
               setIsLoggedIn(false);
