@@ -59,6 +59,12 @@ app.get('/metrics', async (req, res) => {
   }
 });
 
+
+//app.post('/collect-metrics', express.json(), (req, res) => {
+  //console.log('Web Vitals received:', req.body);
+  //res.sendStatus(204);
+//});
+
 // Routes
 const exercisesRouter = require('./routes/exercises');
 app.use('/exercises', exercisesRouter);
