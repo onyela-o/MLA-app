@@ -1,37 +1,38 @@
-// otel.js
 import { WebTracerProvider } from '@opentelemetry/sdk-trace-web';
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
 import { SimpleSpanProcessor } from '@opentelemetry/sdk-trace-base';
-import { registerInstrumentations } from '@opentelemetry/instrumentation';
-import { ConsoleSpanExporter } from '@opentelemetry/sdk-trace-base';
-import { Resource } from '@opentelemetry/resources';
+import { resourceFromAttributes } from '@opentelemetry/resources';
 import { SemanticResourceAttributes } from '@opentelemetry/semantic-conventions';
+import { registerInstrumentations } from '@opentelemetry/instrumentation';
 
-// Optional: Define the resource for this service
-const resource = new Resource({
-  [SemanticResourceAttributes.SERVICE_NAME]: 'my-browser-app',
+
+const resource = resourceFromAttributes({
+  [SemanticResourceAttributes.SERVICE_NAME]: 'my-react-app',
 });
+
 
 const provider = new WebTracerProvider({ resource });
 
+
 const exporter = new OTLPTraceExporter({
-  url: 'http://localhost:4318/v1/traces', // Replace with your actual collector endpoint
+  url: 'http://localhost:4318/v1/traces', 
 });
+
 
 provider.addSpanProcessor(new SimpleSpanProcessor(exporter));
 
-// Optional: also log spans to console
-provider.addSpanProcessor(new SimpleSpanProcessor(new ConsoleSpanExporter()));
 
 provider.register();
 
-// Optional: Auto-instrumentation
+
 registerInstrumentations({
   tracerProvider: provider,
   instrumentations: [],
 });
 
-// Export a tracer for use elsewhere
-export const tracer = provider.getTracer('my-browser-app');
+
+export const tracer = provider.getTracer('my-react-app');
+
+
 
 
