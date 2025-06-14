@@ -1,16 +1,14 @@
 import React, { useState } from "react";
 import { Form, Alert } from "react-bootstrap";
-import axios from "axios";
 import { Link } from "react-router-dom";
-import config from "../config/config";
 import Button from "../components/Button";
 import AuthFormLayout from "../components/AuthFormLayout";
-import { useSignup } from "../hooks/useSignup";
+import { useFirebaseSignup } from "../hooks/useFirebaseSignup";
 
 const Signup = ({ onSignup }) => {
-  const [formData, setFormData] = useState({ username: "", password: "" });
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
-  const { signup } = useSignup();
+  const { signup } = useFirebaseSignup();
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -22,12 +20,12 @@ const Signup = ({ onSignup }) => {
     setError("");
 
     try {
-      const response = await signup(formData);
+      const result = await signup(formData);
 
-      if (response === "User registered successfully!") {
-        onSignup(formData.username);
+      if (result) {
+        onSignup(result.email);
       } else {
-        setError(response);
+        setError("Signup failed. Please try again.");
       }
     } catch (err) {
       setError("Signup failed. Please try again.");
@@ -39,13 +37,13 @@ const Signup = ({ onSignup }) => {
       {error && <Alert variant="danger">{error}</Alert>}
 
       <Form onSubmit={handleSignup}>
-        <Form.Group controlId="formUsername" className="mb-3">
-          <Form.Label>Username</Form.Label>
+        <Form.Group controlId="formEmail" className="mb-3">
+          <Form.Label>Email</Form.Label>
           <Form.Control
-            type="text"
-            placeholder="Enter username"
-            name="username"
-            value={formData.username}
+            type="email"
+            placeholder="Enter email"
+            name="email"
+            value={formData.email}
             onChange={handleInputChange}
             required
           />
