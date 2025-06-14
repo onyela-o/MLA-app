@@ -37,7 +37,7 @@ def create_activity(db: Session, activity: schemas.ActivityCreate) -> models.Act
     except SQLAlchemyError as e:
         db.rollback()
         logger.exception(f"Database error while creating activity: {e}")
-        raise HTTPException(status_code=500, detail="Internal server error")
+        raise HTTPException(status_code=500, detail="Internal server error: search failed")
 
 
 def search_activities(
@@ -80,4 +80,4 @@ def get_activity_by_id(db: Session, activity_id: int) -> models.Activity:
         return activity
     except SQLAlchemyError as e:
         logger.exception(f"Error fetching activity with ID {activity_id}: {e}")
-        raise HTTPException(status_code=500, detail="Database error")
+        raise HTTPException(status_code=500, detail="Internal server error: Search failed")
