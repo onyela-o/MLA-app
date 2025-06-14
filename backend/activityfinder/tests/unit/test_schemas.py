@@ -1,6 +1,7 @@
 import pytest
-from pydantic import ValidationError
 from app.schemas import ActivityCreate
+from pydantic import ValidationError
+
 
 def test_valid_activity_schema():
     data = {
@@ -9,10 +10,11 @@ def test_valid_activity_schema():
         "day": ["Monday"],
         "time": "08:00",
         "location": "Studio A",
-        "contact_email": "test@example.com"
+        "contact_email": "test@example.com",
     }
     activity = ActivityCreate(**data)
     assert activity.title == "Test Yoga"
+
 
 def test_raises_validation_error_when_invalid_email():
     data = {
@@ -21,7 +23,7 @@ def test_raises_validation_error_when_invalid_email():
         "day": ["Monday"],
         "time": "08:00",
         "location": "Studio A",
-        "contact_email": "not-an-email"
+        "contact_email": "not-an-email",
     }
     with pytest.raises(ValidationError):
         ActivityCreate(**data)
@@ -38,6 +40,21 @@ def test_raises_validation_error_when_invalid_day():
     }
     with pytest.raises(ValidationError) as e:
         ActivityCreate(**data)
-    
+
     assert "Input should be" in str(e.value)
     assert "Monday" in str(e.value)
+
+
+def test_raises_validation_error_when_missing_required_fields():
+    data = {
+        # 'title' is missing
+        "category": "yoga",
+        "day": ["Monday"],
+        "time": "08:00",
+        "location": "Studio A",
+        "contact_email": "test@example.com",
+    }
+    with pytest.raises(ValidationError) as e:
+        ActivityCreate(**data)
+
+    assert "title" in str(e.value)
