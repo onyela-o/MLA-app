@@ -56,6 +56,7 @@ const Login = ({ onLogin }) => {
         <Form.Group controlId="formPassword" className="mb-3">
           <Form.Label>Password</Form.Label>
           <Form.Control
+            autoComplete="current-password"
             type="password"
             placeholder="Password"
             value={password}
