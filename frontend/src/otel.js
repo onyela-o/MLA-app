@@ -6,7 +6,7 @@ import { FetchInstrumentation } from "@opentelemetry/instrumentation-fetch";
 
 const provider = new WebTracerProvider();
 const exporter = new OTLPTraceExporter({
-  url: "http://localhost:4317/v1/traces",  // use env var
+  url: "http://localhost:4317", // use env var
 });
 
 provider.addSpanProcessor(new SimpleSpanProcessor(exporter));
