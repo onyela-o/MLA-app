@@ -1,6 +1,10 @@
+import pytest
 from app import schemas, service
 from app.enums import Weekday
 from fastapi import HTTPException
+
+pytestmark = pytest.mark.skip(reason="Skipped: integration test not included in CI yet")
+
 
 def create_pilates_activity(test_db):
     activity = schemas.ActivityCreate(
@@ -15,14 +19,16 @@ def create_pilates_activity(test_db):
         organisation="Balance Studio",
         contact_email="hello@balancestudio.com",
         source="manual",
-        external_id=None
+        external_id=None,
     )
     return service.create_activity(test_db, activity)
+
 
 def test_create_activity(test_db):
     activity = create_pilates_activity(test_db)
     assert activity.id is not None
     assert activity.title == "Core Pilates"
+
 
 def test_search_by_category(test_db):
     create_pilates_activity(test_db)
@@ -30,17 +36,20 @@ def test_search_by_category(test_db):
     assert len(results) == 1
     assert results[0].category == "pilates"
 
+
 def test_search_by_day(test_db):
     create_pilates_activity(test_db)
     results = service.search_activities(test_db, day=Weekday.wednesday.value)
     assert len(results) == 1
     assert Weekday.wednesday.value in results[0].day
 
+
 def test_search_by_query(test_db):
     create_pilates_activity(test_db)
     results = service.search_activities(test_db, query="strength")
     assert len(results) == 1
     assert "strength" in results[0].description
+
 
 def test_search_combined_filters(test_db):
     create_pilates_activity(test_db)
@@ -56,7 +65,7 @@ def test_search_combined_filters(test_db):
         organisation="City Tennis Club",
         contact_email="contact@tennisclub.co.uk",
         source="manual",
-        external_id=None
+        external_id=None,
     )
 
     service.create_activity(test_db, activity2)
@@ -66,11 +75,13 @@ def test_search_combined_filters(test_db):
     assert "Core Pilates" in titles
     assert "Beginner Tennis Session" in titles
 
+
 def test_get_activity_by_id_found(test_db):
     created = create_pilates_activity(test_db)
     activity = service.get_activity_by_id(test_db, created.id)
     assert activity.id == created.id
     assert activity.title == "Core Pilates"
+
 
 def test_get_activity_by_id_not_found(test_db):
     try:

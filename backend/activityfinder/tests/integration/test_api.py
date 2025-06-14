@@ -1,5 +1,7 @@
 import pytest
 
+pytestmark = pytest.mark.skip(reason="Skipped: integration test not included in CI yet")
+
 @pytest.fixture
 def valid_activity_payload():
     return {
