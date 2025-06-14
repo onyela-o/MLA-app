@@ -22,7 +22,7 @@ except ArgumentError as e:
     raise RuntimeError(f"Invalid TEST_DATABASE_URL: {e}")
 
 # Create DB schema and shared session for all tests
-@pytest.fixture(scope="session", autouse=True)
+@pytest.fixture(scope="function")
 def test_db():
     Base.metadata.create_all(bind=engine)   # Create tables once for the test DB
 
