@@ -37,7 +37,9 @@ const ResetPassword = () => {
     } catch (error) {
       console.error("Error resetting password:", error);
       setErrorMessage(
-        "Failed to reset password - " + error.response.data.message
+        error.response.data.message
+          ? "Failed to change password - " + error.response.data.message
+          : "Failed to change password"
       );
       // Show error message for 1 second, then reset fields
       setTimeout(() => {
