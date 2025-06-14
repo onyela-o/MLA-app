@@ -39,12 +39,12 @@ const ResetPassword = () => {
       setErrorMessage(
         "Failed to reset password - " + error.response.data.message
       );
-      // Show error message for 2 seconds, then reset fields
+      // Show error message for 1 second, then reset fields
       setTimeout(() => {
         setErrorMessage(null);
         setUsername("");
         setNewPassword("");
-      }, 2000);
+      }, 1000);
     }
   };
 
