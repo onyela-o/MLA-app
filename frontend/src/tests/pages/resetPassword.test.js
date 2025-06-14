@@ -1,11 +1,13 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { BrowserRouter } from "react-router-dom";
-import axios from "axios";
-import ResetPassword from "../components/resetPassword";
 import React from "react";
+import { screen, fireEvent, waitFor } from "@testing-library/react";
+import axios from "axios";
+import ResetPassword from "../../pages/ResetPassword";
+import { BrowserRouter } from "react-router-dom";
+import { renderWithTheme } from "../utils/renderWithTheme";
 import * as router from "react-router";
 
 jest.mock("axios");
+
 const navigate = jest.fn();
 
 describe("ResetPassword Component", () => {
@@ -33,12 +35,12 @@ describe("ResetPassword Component", () => {
     jest.useRealTimers();
   });
 
+  const renderWithRouterAndTheme = (ui) => {
+    return renderWithTheme(<BrowserRouter>{ui}</BrowserRouter>);
+  };
+
   test("renders ResetPassword component correctly", () => {
-    render(
-      <BrowserRouter>
-        <ResetPassword />
-      </BrowserRouter>
-    );
+    renderWithRouterAndTheme(<ResetPassword />);
 
     expect(screen.getByText(/Reset Password/i)).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/Enter username/i)).toBeInTheDocument();
@@ -49,17 +51,13 @@ describe("ResetPassword Component", () => {
     expect(screen.getByText(/Remembered your password\?/i)).toBeInTheDocument();
   });
 
-  test("displays success message and navigates to login on successful password reset after a 2 second delay", async () => {
+  test("displays success message and navigates to login on successful password reset after a 1 second delay", async () => {
     axios.post.mockResolvedValueOnce({ data: { resetToken: "mockToken" } });
     axios.post.mockResolvedValueOnce({
       data: { message: "Password reset successfully" },
     });
 
-    render(
-      <BrowserRouter>
-        <ResetPassword />
-      </BrowserRouter>
-    );
+    renderWithRouterAndTheme(<ResetPassword />);
 
     fireEvent.change(screen.getByPlaceholderText(/Enter username/i), {
       target: { value: "testuser" },
@@ -82,50 +80,12 @@ describe("ResetPassword Component", () => {
     });
   });
 
-  //   test('displays error message on failed password reset', async () => {
-  //     axios.post.mockRejectedValueOnce({
-  //       response: { data: { message: 'Invalid username' } },
-  //     })
-
-  //     render(
-  //       <BrowserRouter>
-  //         <ResetPassword />
-  //       </BrowserRouter>
-  //     )
-
-  //     fireEvent.change(screen.getByPlaceholderText(/Enter username/i), {
-  //       target: { value: 'invaliduser' },
-  //     })
-  //     fireEvent.change(screen.getByPlaceholderText(/Enter new password/i), {
-  //       target: { value: 'newpassword123' },
-  //     })
-  //     fireEvent.click(screen.getByText(/Reset my password/i))
-
-  //     await waitFor(() => {
-  //       expect(
-  //         screen.getByText(/Failed to reset password - Invalid username/i)
-  //       ).toBeInTheDocument()
-  //     })
-  //   })
-
   test("displays error message on failed password reset", async () => {
-    // Mock console.error and console.warn to no-op
-    const consoleErrorSpy = jest
-      .spyOn(console, "error")
-      .mockImplementation(() => {});
-    const consoleWarnSpy = jest
-      .spyOn(console, "warn")
-      .mockImplementation(() => {});
-
     axios.post.mockRejectedValueOnce({
       response: { data: { message: "Invalid username" } },
     });
 
-    render(
-      <BrowserRouter>
-        <ResetPassword />
-      </BrowserRouter>
-    );
+    renderWithRouterAndTheme(<ResetPassword />);
 
     fireEvent.change(screen.getByPlaceholderText(/Enter username/i), {
       target: { value: "invaliduser" },
@@ -140,9 +100,5 @@ describe("ResetPassword Component", () => {
         screen.getByText(/Failed to reset password - Invalid username/i)
       ).toBeInTheDocument();
     });
-
-    // Restore original console methods after test finishes
-    consoleErrorSpy.mockRestore();
-    consoleWarnSpy.mockRestore();
   });
 });
