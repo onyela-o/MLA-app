@@ -7,8 +7,8 @@ import AuthFormLayout from "../components/AuthFormLayout";
 import Button from "../components/Button";
 
 const ResetPassword = () => {
-  const [username, setUsername] = useState(null);
-  const [newPassword, setNewPassword] = useState(null);
+  const [username, setUsername] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const [successMessage, setSuccessMessage] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
   const navigate = useNavigate();
@@ -42,8 +42,8 @@ const ResetPassword = () => {
       // Show error message for 2 seconds, then reset fields
       setTimeout(() => {
         setErrorMessage(null);
-        setUsername(null);
-        setNewPassword(null);
+        setUsername("");
+        setNewPassword("");
       }, 2000);
     }
   };
@@ -78,6 +78,7 @@ const ResetPassword = () => {
               type="password"
               autoComplete="new-password"
               onChange={(e) => setNewPassword(e.target.value)}
+              value={newPassword || ""}
             />
           </div>
           <div style={{ marginTop: "1.5rem" }}>
