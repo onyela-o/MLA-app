@@ -5,7 +5,7 @@ services:
     build:
       context: ./frontend
     environment:
-      REACT_APP_OTEL_COLLECTOR_URL: http://localhost:4318/v1/traces
+      REACT_APP_OTEL_COLLECTOR_URL: http://otel-collector:4318/v1/traces
     networks:
       - app-network
 
@@ -33,11 +33,13 @@ services:
       - NODE_ENV=development
       - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
       - MONGO_DB=activity
-      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_EXPORTER_OTLP_ENDPOINT=otel-collector:4317
       - OTEL_SERVICE_NAME=activity-tracking
     depends_on:
-      - mongodb
       - otel-collector
+       # condition: service_healthy
+      - mongodb
+        #condition: service_started
     networks:
       - app-network
 
@@ -46,16 +48,15 @@ services:
       context: ./backend/analytics
     volumes:
       - ./backend/analytics:/app
-      - /app/node_modules
     environment:
-      - NODE_ENV=development
       - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
       - MONGO_DB=activity
-      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_EXPORTER_OTLP_ENDPOINT=otel-collector:4317
       - OTEL_SERVICE_NAME=analytics
     depends_on:
-      - mongodb
       - otel-collector
+      - mongodb
+        #condition: service_started
     networks:
       - app-network
 
@@ -65,12 +66,14 @@ services:
     environment:
       - SPRING_DATA_MONGODB_DATABASE=authservice
       - SPRING_DATA_MONGODB_URI=mongodb://root:cfgmla23@mongodb:27017
-      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_EXPORTER_OTLP_ENDPOINT=otel-collector:4317
       - OTEL_SERVICE_NAME=authservice
       - OTEL_INSTRUMENTATION_JDBC_ENABLED=false
     depends_on:
-      - mongodb
       - otel-collector
+        #condition: service_healthy
+      - mongodb
+        #condition: service_started
     networks:
       - app-network
 
@@ -79,18 +82,19 @@ services:
     command: ["--config=/etc/otel-collector-config.yaml"]
     volumes:
       - ./otel-collector-config.yaml:/etc/otel-collector-config.yaml
-      - ./bin/grpc_health_probe:/usr/local/bin/grpc_health_probe
     ports:
-      - "4317:4317"  # OTLP gRPC
-      - "4318:4318"  # OTLP HTTP
-      - "9464:9464"  # Prometheus
+      - "4317:4317"    # OTLP gRPC
+      - "4318:4318"    # OTLP HTTP
+      - "9464:9464"    # Prometheus exporter
+      - "13133:13133"  # Health check
     networks:
       - app-network
     healthcheck:
-      test: ["CMD", "grpc_health_probe", "-addr=localhost:4317"]
+      test: ["CMD", "curl", "--fail", "http://localhost:13133/ready"]
       interval: 5s
       timeout: 3s
       retries: 3
+
 
   jaeger:
     image: jaegertracing/all-in-one:1.53
@@ -142,4 +146,6 @@ networks:
 volumes:
   mongodbdata:
   grafana_data:
+
+
 

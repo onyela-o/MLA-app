@@ -23,7 +23,12 @@ processors:
     limit_mib: 400
     spike_limit_mib: 50
 
+extensions:
+  health_check:
+    endpoint: "0.0.0.0:13133"
+
 service:
+  extensions: [health_check]
   pipelines:
     traces:
       receivers: [otlp]
@@ -34,5 +39,8 @@ service:
       receivers: [otlp]
       processors: [memory_limiter, batch]
       exporters: [prometheus]
+
+
+
 
 
