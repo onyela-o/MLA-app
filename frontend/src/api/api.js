@@ -19,7 +19,7 @@ const api = axios.create({
   baseURL: "/auth",
 });
 
-// Attach the ID-token (if any) before every request.
+// Attach the ID-token (if any) before every request
 api.interceptors.request.use(async (config) => {
   const token = await auth.currentUser?.getIdToken();
   if (token) {                                        // may be null if logged-out, we skip
