@@ -1,10 +1,5 @@
 import { useState, useCallback } from "react";
-import axios from "axios";
-import config from "../config/config";
-
-const api = axios.create({
-  baseURL: config.apiUrl,
-});
+import api from "../api/api";
 
 export function useApiRequest(configBuilder) {
   const [loading, setLoading] = useState(false);
