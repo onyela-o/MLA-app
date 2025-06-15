@@ -8,6 +8,7 @@ import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
 import { ThemeProvider as StyledThemeProvider } from "styled-components";
 import { muiTheme } from "./styles/muiTheme";
 
+import { auth } from "./firebase";
 import { useAuthState } from "./hooks/useAuthState";
 
 function App() {
@@ -26,7 +27,7 @@ function App() {
             isLoggedIn={!!user}
             currentUser={user?.email || ""}
             onLogin={() => {}} 
-            onLogout={() => {}} // TODO: need to add signOut handler
+            onLogout={() => auth.signOut()}
           />
         </Router>
       </StyledThemeProvider>
