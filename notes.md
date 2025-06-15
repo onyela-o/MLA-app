@@ -50,3 +50,12 @@ Can only add monitoring for analytics, auth and activity-tracking at present, si
 * Set up alerts
 * Integrate Opentelemetry for distributed tracing
 * Open a proper branch linked to Jira
+
+
+
+
+# Jaeger
+
+To view jaeger - go to
+localhost:16686
+

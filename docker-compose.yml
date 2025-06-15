@@ -5,7 +5,7 @@ services:
     build:
       context: ./frontend
     environment:
-      REACT_APP_OTEL_COLLECTOR_URL: http://otel-collector:4318/v1/traces
+      REACT_APP_OTEL_COLLECTOR_URL: http://otel-collector:4317/v1/traces
     ports:
     - "3000:3000"
 
@@ -40,9 +40,7 @@ services:
       - OTEL_SERVICE_NAME=activity-tracking
     depends_on:
       - otel-collector
-       # condition: service_healthy
       - mongodb
-        #condition: service_started
     networks:
       - app-network
 
@@ -59,7 +57,6 @@ services:
     depends_on:
       - otel-collector
       - mongodb
-        #condition: service_started
     networks:
       - app-network
 
@@ -69,14 +66,12 @@ services:
     environment:
       - SPRING_DATA_MONGODB_DATABASE=authservice
       - SPRING_DATA_MONGODB_URI=mongodb://root:cfgmla23@mongodb:27017
-      - OTEL_EXPORTER_OTLP_ENDPOINT=otel-collector:4317
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
       - OTEL_SERVICE_NAME=authservice
       - OTEL_INSTRUMENTATION_JDBC_ENABLED=false
     depends_on:
       - otel-collector
-        #condition: service_healthy
       - mongodb
-        #condition: service_started
     networks:
       - app-network
 
@@ -89,7 +84,7 @@ services:
       - "4317:4317"    # OTLP gRPC
       - "4318:4318"    # OTLP HTTP
       - "9464:9464"    # Prometheus exporter
-      - "13133:13133"  # Health check
+      - "13133:13133"  
     depends_on:
       - jaeger
     networks:

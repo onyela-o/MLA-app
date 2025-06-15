@@ -1,6 +1,8 @@
 require('./tracing');
 
 const express = require('express');
+const axios = require('axios');
+const { trace, context, propagation } = require('@opentelemetry/api');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const config = require('./config.json');
@@ -8,6 +10,7 @@ const promClient = require('prom-client');
 require('dotenv').config();
 
 const app = express();
+const tracer = trace.getTracer('activity-tracking');
 const port = process.env.PORT || 5300;
 const isTest = process.env.NODE_ENV === 'test';
 
@@ -57,6 +60,25 @@ app.get('/metrics', async (req, res) => {
   } catch (err) {
     res.status(500).end(err);
   }
+});
+
+app.get('/activity', async (req, res) => {
+  const span = tracer.startSpan('activity-handler');
+
+  await context.with(trace.setSpan(context.active(), span), async () => {
+    const headers = {};
+    propagation.inject(context.active(), headers);
+
+    try {
+      const response = await axios.get('http://authservice:3000/status', { headers });
+      res.json({ fromAuth: response.data });
+    } catch (err) {
+      console.error('Authservice call failed:', err.message);
+      res.status(500).send('Error contacting authservice');
+    }
+
+    span.end();
+  });
 });
 
 
