@@ -22,10 +22,17 @@ const api = axios.create({
 // Attach the ID-token (if any) before every request
 api.interceptors.request.use(async (config) => {
   const token = await auth.currentUser?.getIdToken();
+  console.log("[API] Sending request to:", config.url);
   if (token) {                                        // may be null if logged-out, we skip
     config.headers.Authorization = `Bearer ${token}`; // the format backend (Spring) expects
+    console.log("[API] Attached Authorization header:", token.slice(0, 20) + "...");
+  } else {
+    console.warn("[API] No token found. Are you logged in?");
   }
   return config;
-});
+},(error) => {
+    console.error("[API] Interceptor error:", error);
+    return Promise.reject(error);
+  });
 
 export default api;
