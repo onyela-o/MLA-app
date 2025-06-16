@@ -17,7 +17,7 @@ export function useFirebaseSignup(){
       console.log("Token at signup:", idToken);
 
       // Trigger backend user creation
-      await api.get("/auth/me", {
+      await api.get("/me", {
         headers: {
           "X-User-Signup": "true",
         },
