@@ -8,8 +8,11 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+
+import com.authservice.config.OpenTelemetryConfig;
+
 @SpringBootApplication
-//@ComponentScan(basePackages = "com.authservice.auth.exception")
+@ComponentScan(basePackages = "com.authservice.auth.exception")
 public class AuthApplication {
 
 	public static void main(String[] args) {

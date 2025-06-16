@@ -44,13 +44,14 @@ const sdk = new NodeSDK({
   //provider.addSpanProcessor(new SimpleSpanProcessor(new ConsoleSpanExporter()));
 //});
 
-sdk.start()
-  .then(() => {
+(async () => {
+  try {
+    await sdk.start(); 
     console.log('OpenTelemetry SDK started for activity-tracking');
-  })
-  .catch((error) => {
+  } catch (error) {
     console.error('Error starting OpenTelemetry SDK', error);
-  });
+  }
+})();
 
 process.on('SIGTERM', () => {
   sdk.shutdown()
