@@ -9,7 +9,7 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @SpringBootApplication
-@ComponentScan(basePackages = "com.authservice.auth.exception")
+//@ComponentScan(basePackages = "com.authservice.auth.exception")
 public class AuthApplication {
 
 	public static void main(String[] args) {

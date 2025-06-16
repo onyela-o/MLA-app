@@ -26,6 +26,16 @@ const mongoDb = process.env.MONGODB_DB ||
 app.use(cors());
 app.use(express.json());
 
+app.use((req, res, next) => {
+  const currentSpan = trace.getSpan(context.active());
+  if (currentSpan) {
+    const traceId = currentSpan.spanContext().traceId;
+    const spanId = currentSpan.spanContext().spanId;
+    console.log(`➡️ Incoming request [${req.method} ${req.url}] - traceId: ${traceId}, spanId: ${spanId}`);
+  }
+  next();
+});
+
 const fullUri = `${mongoUri}/${mongoDb}?authSource=admin`
 
 // MongoDB connection
@@ -70,14 +80,18 @@ app.get('/activity', async (req, res) => {
     propagation.inject(context.active(), headers);
 
     try {
+      span.addEvent('Calling authservice /status');
       const response = await axios.get('http://authservice:3000/status', { headers });
+      span.setAttribute('authservice.status', response.status);
       res.json({ fromAuth: response.data });
     } catch (err) {
+      span.recordException(err);
+      span.setStatus({ code: 2, message: err.message });
       console.error('Authservice call failed:', err.message);
       res.status(500).send('Error contacting authservice');
+    } finally {
+      span.end();
     }
-
-    span.end();
   });
 });
 

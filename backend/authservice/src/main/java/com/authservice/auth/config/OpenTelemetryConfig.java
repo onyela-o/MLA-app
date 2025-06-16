@@ -7,6 +7,8 @@ import io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter;
 import io.opentelemetry.sdk.resources.Resource;
 import io.opentelemetry.api.common.Attributes;
 
+import jakarta.annotation.PostConstruct;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -38,5 +40,10 @@ public class OpenTelemetryConfig {
     @Bean
     public Tracer tracer(OpenTelemetry openTelemetry) {
         return openTelemetry.getTracer("authservice.tracer");
+    }
+
+    @PostConstruct
+    public void init() {
+        System.out.println("✅ OpenTelemetryConfig loaded and Tracer bean registered.");
     }
 }
