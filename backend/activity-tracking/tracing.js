@@ -3,9 +3,6 @@ const { OTLPTraceExporter } = require('@opentelemetry/exporter-trace-otlp-http')
 const { HttpInstrumentation } = require('@opentelemetry/instrumentation-http');
 const { ExpressInstrumentation } = require('@opentelemetry/instrumentation-express');
 const {
-  detectResources,
-  envDetector,
-  processDetector,
   resourceFromAttributes,
 } = require('@opentelemetry/resources');
 const {

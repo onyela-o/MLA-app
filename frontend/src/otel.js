@@ -25,13 +25,13 @@ provider.register();
 registerInstrumentations({
   instrumentations: [
     new FetchInstrumentation({
-      propagateTraceHeaderCorsUrls: /.*/, // optional: propagate headers for all fetches
+      propagateTraceHeaderCorsUrls: /.*/, 
     }),
   ],
   tracerProvider: provider,
 });
 
-// Optionally export a tracer
+// could export a tracer
 //export const tracer = provider.getTracer('react-app');
 
 

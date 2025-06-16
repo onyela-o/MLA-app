@@ -33,7 +33,15 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("io.micrometer:micrometer-registry-prometheus")
    
+    // the core OpenTelemetry SDK
+    implementation 'io.opentelemetry:opentelemetry-api:1.38.0'
+    implementation 'io.opentelemetry:opentelemetry-sdk:1.38.0'
 
+    // exporter (OTLP is the default and works with most backends like Jaeger Grafana)
+    implementation 'io.opentelemetry:opentelemetry-exporter-otlp:1.38.0'
+
+    // semantic conventions (for span names, attributes)
+    implementation 'io.opentelemetry:opentelemetry-semconv:1.38.0-alpha'
 
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testImplementation("org.springframework.security:spring-security-test")

@@ -36,59 +36,102 @@ public class AuthService {
     @Autowired
     private JwtUtil jwtUtil;
 
+    @Autowired
+    private Tracer tracer;
+
     public String registerUser(User user) {
-        logger.info("Attempting to register user: {}", user.getUsername());
+        Span span = tracer.spanBuilder("registerUser").startSpan();
+        try {
+            span.setAttribute("user.username", user.getUsername());
+            logger.info("Attempting to register user: {}", user.getUsername());
         if (userRepository.existsByUsername(user.getUsername())) {
             logger.warn("User with username {} already exists", user.getUsername());
+            span.setAttribute("register.status", "duplicate_user");
             return "User already exists - please log in";
         }
         if (!isValidPassword(user.getPassword())) {
             // TODO sync with frontend
             logger.warn("User with username {} attempted to register with a weak password", user.getUsername());
+            span.setAttribute("register.status", "weak_password");
             return "Password is too weak. It must be at least 4 characters long and contain at least one digit.";
         }
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(user);
         logger.info("User registered successfully: {}", user.getUsername());
+        span.setAttribute("register.status", "success");
 
         return "User registered successfully!";
+       }
+        catch (Exception e) {
+            span.recordException(e);
+            throw e;
+        } finally {
+            span.end();
+        }
     }
+    
 
     public String authenticateUser(User user) {
-        logger.info("Attempting to authenticate user: {}", user.getUsername());
+        Span span = tracer.spanBuilder("authenticateUser").startSpan();
+        try {
+            span.setAttribute("user.username", user.getUsername());
+            logger.info("Attempting to authenticate user: {}", user.getUsername());
 
-        User existingUser = userRepository.findByUsername(user.getUsername());
-        if (existingUser != null && passwordEncoder.matches(user.getPassword(), existingUser.getPassword())) {
-            logger.info("User authenticated successfully: {}", user.getUsername());
-            return jwtUtil.generateToken(user.getUsername());
+            User existingUser = userRepository.findByUsername(user.getUsername());
+            if (existingUser != null && passwordEncoder.matches(user.getPassword(), existingUser.getPassword())) {
+                logger.info("User authenticated successfully: {}", user.getUsername());
+                span.setAttribute("auth.status", "success");
+                return jwtUtil.generateToken(user.getUsername());
+            }
+            logger.warn("Authentication failed for user: {}", user.getUsername());
+            span.setAttribute("auth.status", "failed");
+
+            return null;
+        } catch (Exception e) {
+            span.recordException(e);
+            throw e;
+        } finally {
+            span.end();
         }
-        logger.warn("Authentication failed for user: {}", user.getUsername());
-
-        return null;
     }
 
     public PasswordResetTokenResponse requestResetPasswordToken(String username) {
-        return userRepository.findOptionalByUsername(username).map(user -> {
+        Span span = tracer.spanBuilder("requestResetPasswordToken").startSpan();
+        try {
+            span.setAttribute("user.username", username);
+            return userRepository.findOptionalByUsername(username).map(user -> {
                     String token = jwtUtil.generateToken(username);
                     logger.info("Password reset token generated for user: {}", username);
+                    span.setAttribute("resetToken.status", "success");
                     return PasswordResetTokenResponse.builder()
                             .resetToken(token)
                             .build();
                 })
                 .orElseThrow(() -> {
                     logger.warn("Password reset requested for non-existent user: {}", username);
+                    span.setAttribute("resetToken.status", "user_not_found");
                     return new UserNotFoundException("User does not exist");
                 });
+                 } catch (Exception e) {
+            span.recordException(e);
+            throw e;
+        } finally {
+            span.end();
+        }
     }
 
     public void resetPassword(String token, String newPassword) throws SamePasswordException {
-        String username = jwtUtil.validateTokenAndRetrieveSubject(token); // Extract username from token
-        logger.debug("Attempting password reset for user: {} (from token)", username);
+        Span span = tracer.spanBuilder("resetPassword").startSpan();
+        try {
+            String username = jwtUtil.validateTokenAndRetrieveSubject(token); // Extract username from token
+            span.setAttribute("user.username", username);
+            logger.debug("Attempting password reset for user: {} (from token)", username);
 
-        User user = userRepository.findOptionalByUsername(username)
+            User user = userRepository.findOptionalByUsername(username)
                 .orElseThrow(() -> {
                     logger.warn("Password reset failed: User not found for username extracted from token: {}", username);
+                    span.setAttribute("reset.status", "user_not_found");
                     return new UserNotFoundException("User does not exist");
                 });
 
@@ -96,6 +139,7 @@ public class AuthService {
 
         if (passwordEncoder.matches(newPassword, user.getPassword())) {
             logger.warn("Password reset blocked for user {}: New password is the same as the old password.", user.getUsername());
+            span.setAttribute("reset.status", "same_password");
             throw new SamePasswordException("New password cannot be the same as the old password.");
         }
 
@@ -105,6 +149,16 @@ public class AuthService {
 
         userRepository.save(user);
         logger.info("Password reset successfully for user: {}", user.getUsername());
+        span.setAttribute("reset.status", "success");
+        } catch (SamePasswordException e) {
+            span.recordException(e);
+            throw e;
+        } catch (Exception e) {
+            span.recordException(e);
+            throw e;
+        } finally {
+            span.end();
+        }
 
     }
     public boolean isValidPassword(String password) {
@@ -114,4 +168,4 @@ public class AuthService {
         return matcher.matches();
     }
 
-}
+
