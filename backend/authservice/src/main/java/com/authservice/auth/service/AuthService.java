@@ -11,6 +11,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import io.opentelemetry.api.trace.Tracer;
+import io.opentelemetry.api.trace.Span;
+
+
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -167,5 +171,5 @@ public class AuthService {
         Matcher matcher = pattern.matcher(password);
         return matcher.matches();
     }
-
+}
 
