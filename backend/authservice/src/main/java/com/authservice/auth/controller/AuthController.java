@@ -8,6 +8,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -32,17 +33,24 @@ public class AuthController {
     private UserService userService;
 
     @GetMapping("/me")
-    public ResponseEntity<UserResponseDTO> getCurrentUser(@AuthenticationPrincipal Jwt jwt) {
-        String uid = jwt.getSubject(); // Firebase UID
+    public ResponseEntity<UserResponseDTO> getCurrentUser(@AuthenticationPrincipal Jwt jwt,
+                                                        @RequestHeader(value = "X-User-Signup", required = false) String signupHeader) {
+        String uid = jwt.getSubject();
+        String email = jwt.getClaimAsString("email");
 
-        User user = userService.getUserByUid(uid);
+        logger.info("[AuthController] Firebase UID: {}", uid);
+
+        boolean isSignup = "true".equalsIgnoreCase(signupHeader);
+
+        User user;
+        if (isSignup) {
+            user = userService.syncUserFromFirebase(uid, email);
+        } else {
+            user = userService.getUserByUid(uid);
+        }
 
         UserResponseDTO response = new UserResponseDTO(
-                user.getId(),
-                user.getUid(),
-                user.getEmail(),
-                user.getRole(),
-                user.isOnboardingComplete()
+            user.getId(), user.getUid(), user.getEmail(), user.getRole(), user.isOnboardingComplete()
         );
 
         return ResponseEntity.ok(response);

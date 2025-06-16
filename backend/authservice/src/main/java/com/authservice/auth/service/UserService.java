@@ -32,19 +32,16 @@ public class UserService {
      * Ensures the user exists in the database. If not, creates a new entry.
      * Called after Firebase token is verified.
      */
-    public String ensureUserExists(String uid, String email) {
+    public User syncUserFromFirebase(String uid, String email) {
+        logger.info("[UserService] syncUserFromFirebase: uid={}", uid);
         return userRepository.findByUid(uid)
-                .map(user -> {
-                    logger.info("User already exists with uid: {}", uid);
-                    return "User exists";
-                })
                 .orElseGet(() -> {
                     User newUser = new User();
                     newUser.setUid(uid);
                     newUser.setEmail(email);
                     userRepository.save(newUser);
                     logger.info("Created new user with uid: {}", uid);
-                    return "User created";
+                    return newUser;
                 });
     }
 
@@ -58,5 +55,9 @@ public class UserService {
                     logger.warn("User not found with uid: {}", uid);
                     return new UserNotFoundException("User not found with UID: " + uid);
                 });
+    }
+
+    public boolean userExists(String uid) {
+        return userRepository.findByUid(uid).isPresent();
     }
 }
