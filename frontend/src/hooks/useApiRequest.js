@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import api from "../api/api";
 
-export function useApiRequest(configBuilder) {
+export function useApiRequest(configBuilder, apiInstance = api) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -19,7 +19,7 @@ export function useApiRequest(configBuilder) {
           headers,
         } = configBuilder(...args);
 
-        const response = await api.request({
+        const response = await apiInstance.request({
           method,
           url,
           data,
@@ -36,7 +36,7 @@ export function useApiRequest(configBuilder) {
         setLoading(false);
       }
     },
-    [configBuilder]
+    [configBuilder, apiInstance]
   );
 
   return { request, loading, error };
