@@ -9,7 +9,7 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 
-import com.authservice.config.OpenTelemetryConfig;
+import com.authservice.auth.config.OpenTelemetryConfig;
 
 @SpringBootApplication
 @ComponentScan(basePackages = "com.authservice.auth.exception")
