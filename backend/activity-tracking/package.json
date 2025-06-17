@@ -5,6 +5,7 @@
     "dependencies": {
         "@opentelemetry/api": "^1.9.0",
         "@opentelemetry/exporter-trace-otlp-http": "^0.202.0",
+        "@opentelemetry/id-generator-aws-xray": "^2.0.0",
         "@opentelemetry/instrumentation-express": "^0.51.0",
         "@opentelemetry/instrumentation-http": "^0.202.0",
         "@opentelemetry/instrumentation-mongodb": "^0.51.0",
