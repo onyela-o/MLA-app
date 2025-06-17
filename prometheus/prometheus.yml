@@ -6,14 +6,14 @@ scrape_configs:
     static_configs:
       - targets: ["frontend:3000"]
 
-  - job_name: "activity-tracking"
-    static_configs:
-      - targets: ["activity-tracking:5300"]
+  #- job_name: "activity-tracking"
+  #  static_configs:
+   #   - targets: ["activity-tracking:5300"]
     #metrics_path: "/exercises/metrics"
 
-  - job_name: "analytics"
-    static_configs:
-      - targets: ["analytics:6000"]
+ # - job_name: "analytics"
+  #  static_configs:
+  #    - targets: ["analytics:6000"]
     #metrics_path: "/stats/metrics"
 
   #- job_name: "profileservice"
@@ -28,10 +28,10 @@ scrape_configs:
    # static_configs:
     #  - targets: ["ml-service:8500"]  
 
-  - job_name: "authservice"
-    static_configs:
-      - targets: ["authservice:8080"]
-    metrics_path: "/actuator/prometheus"
+ # - job_name: "authservice"
+ #   static_configs:
+ #     - targets: ["authservice:8080"]
+ #   metrics_path: "/actuator/prometheus"
     #basic_auth:
      # username: "prometheus"
      # password: "test"
