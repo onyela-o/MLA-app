@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 from pymongo.collection import Collection
 
 from analytics.db_connection import DATE_FORMAT
+from analytics.tracing import tracer
 
 # Document Keys
 USERNAME = "username"
@@ -15,22 +16,33 @@ class StatsService:
 
     def get_all_users_stats(self):
         """Get total exercise durations grouped by user and exercise type for all users."""
-        return list(self.collection.aggregate(self._build_pipeline_grouped_by_user()))
+        with tracer.start_as_current_span("stats.get_all_users_stats") as span:
+            result = list(self.collection.aggregate(self._build_pipeline_grouped_by_user()))
+            span.set_attribute("user.count", len(result))
+            return result
 
     def get_user_stats(self, username):
         """Get total exercise durations grouped by exercise type for a specific user."""
-        return list(
-            self.collection.aggregate(self._build_pipeline_grouped_by_user(username))
-        )
+        with tracer.start_as_current_span("stats.get_user_stats") as span:
+            span.set_attribute("username", username)
+            result = list(self.collection.aggregate(self._build_pipeline_grouped_by_user(username)))
+            span.set_attribute("exercise_types.count", len(result[0]["exercises"]) if result else 0)
+            return result
 
     def get_user_weekly_stats(self, username, start_str, end_str):
         """
         Get exercise stats for a user within a date range, grouped by exercise type.
         Dates must be in 'YYYY-MM-DD' format.
         """
-        start_date, end_date = self._parse_date_range(start_str, end_str)
-        pipeline = self._build_pipeline_weekly_stats(username, start_date, end_date)
-        return list(self.collection.aggregate(pipeline))
+        with tracer.start_as_current_span("stats.get_user_weekly_stats") as span:
+            span.set_attribute("username", username)
+            span.set_attribute("start", start_str)
+            span.set_attribute("end", end_str)
+            start_date, end_date = self._parse_date_range(start_str, end_str)
+            pipeline = self._build_pipeline_weekly_stats(username, start_date, end_date)
+            result = list(self.collection.aggregate(pipeline))
+            span.set_attribute("weekly.records.count", len(result))
+            return result
 
     def _build_pipeline_grouped_by_user(self, username=None):
         """

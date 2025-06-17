@@ -36,10 +36,14 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("io.micrometer:micrometer-registry-prometheus")
    
-    implementation("io.opentelemetry:opentelemetry-api:1.38.0")
-    implementation("io.opentelemetry:opentelemetry-sdk:1.38.0")
-    implementation("io.opentelemetry:opentelemetry-exporter-otlp:1.38.0")
-    implementation("io.opentelemetry:opentelemetry-sdk-trace:1.38.0")
+    implementation(platform("io.opentelemetry:opentelemetry-bom:1.33.0"))
+    implementation("io.opentelemetry:opentelemetry-api")
+    implementation("io.opentelemetry:opentelemetry-sdk")
+    implementation("io.opentelemetry:opentelemetry-sdk-trace")
+    implementation("io.opentelemetry:opentelemetry-exporter-otlp")
+    implementation("io.opentelemetry:opentelemetry-sdk-extension-autoconfigure")
+   
+
 
 
 

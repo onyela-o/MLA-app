@@ -12,7 +12,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import com.authservice.auth.config.OpenTelemetryConfig;
 
 @SpringBootApplication
-@ComponentScan(basePackages = "com.authservice.auth.exception")
+@ComponentScan(basePackages = "com.authservice.auth")
 public class AuthApplication {
 
 	public static void main(String[] args) {

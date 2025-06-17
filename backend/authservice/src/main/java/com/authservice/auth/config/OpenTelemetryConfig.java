@@ -10,6 +10,8 @@ import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
 
 import io.opentelemetry.sdk.resources.Resource;
 import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.common.AttributeKey;
+
 
 import jakarta.annotation.PostConstruct;
 
@@ -24,17 +26,26 @@ public class OpenTelemetryConfig {
 
        @Bean
         public OpenTelemetry openTelemetry() {
-            OtlpGrpcSpanExporter exporter = OtlpGrpcSpanExporter.builder()
-                .setEndpoint("http://otel-collector:4317")
-                .build();
 
-            SdkTracerProvider sdkTracerProvider = SdkTracerProvider.builder()
-                .addSpanProcessor(SimpleSpanProcessor.create(exporter))
-                .build();
+            
+        Resource serviceNameResource = Resource.create(
+            Attributes.of(AttributeKey.stringKey("service.name"), "authservice")
+        );
+            
+        OtlpGrpcSpanExporter exporter = OtlpGrpcSpanExporter.builder()
+            .setEndpoint("http://otel-collector:4317")
+            .build();
 
-            return OpenTelemetrySdk.builder()
-                .setTracerProvider(sdkTracerProvider)
-                .build();
+        SdkTracerProvider tracerProvider = SdkTracerProvider.builder()
+            .setResource(Resource.getDefault().merge(serviceNameResource))
+            .addSpanProcessor(SimpleSpanProcessor.create(exporter))
+            .build();
+
+        OpenTelemetrySdk openTelemetrySdk = OpenTelemetrySdk.builder()
+            .setTracerProvider(tracerProvider) 
+            .build();
+
+        return openTelemetrySdk;
         }
 
         @Bean

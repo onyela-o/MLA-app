@@ -1,5 +1,10 @@
 package com.authservice.auth.controller;
 
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.Tracer;
+import io.opentelemetry.api.GlobalOpenTelemetry;
+
+
 import com.authservice.auth.model.dto.PasswordResetTokenRequest;
 import com.authservice.auth.model.dto.PasswordResetTokenResponse;
 import com.authservice.auth.model.dto.ResetPasswordRequest;
@@ -33,28 +38,45 @@ import java.util.Map;
 public class AuthController {
     private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
 
+    private static final Tracer tracer = GlobalOpenTelemetry.getTracer("authservice");
+
+
     @Autowired
     private AuthService accountService;
 
     @PostMapping("/signup")
     public ResponseEntity<?> registerUser(@RequestBody User user) {
-        logger.info("Received request to register user: {}", user.getUsername());
-        String message = accountService.registerUser(user);
-        if (message.contains("already exists")) {
-            logger.warn("User with username {} already exists", user.getUsername());
-            return ResponseEntity.badRequest().body(message);
+        Span span = tracer.spanBuilder("auth.signup").startSpan();
+        try {
+            logger.info("Received request to register user: {}", user.getUsername());
+            String message = accountService.registerUser(user);
+            span.setAttribute("username", user.getUsername());
+            if (message.contains("already exists")) {
+                span.setAttribute("signup.status", "failed_existing_user");
+                return ResponseEntity.badRequest().body(message);
+            }
+            span.setAttribute("signup.status", "success");
+            return ResponseEntity.ok(message); // TODO should authenticate after to allow access to app
+        } catch (Exception e) {
+            span.recordException(e);
+            span.setAttribute("signup.status", "error");
+            throw e;
+        } finally {
+            span.end();
         }
-        logger.info("User successfully registered: {}", user.getUsername());
-        return ResponseEntity.ok(message); // TODO should authenticate after to allow access to app
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> authenticateUser(@RequestBody User user) {
-        logger.info("Received request to authenticate user: {}", user.getUsername());
-        String jwt = accountService.authenticateUser(user);
-        if (jwt != null) {
-            logger.info("User successfully authenticated: {}", user.getUsername());
-            return ResponseEntity.ok("User authenticated");
+        Span span = tracer.spanBuilder("auth.login").startSpan();
+        try {
+            span.setAttribute("username", user.getUsername());
+            logger.info("Received request to authenticate user: {}", user.getUsername());
+            String jwt = accountService.authenticateUser(user);
+            if (jwt != null) {
+                span.setAttribute("login.status", "success");
+                logger.info("User successfully authenticated: {}", user.getUsername());
+                return ResponseEntity.ok("User authenticated");
             // TODO should return ResponseEntity
             // UserResponseDTO userResponseDTO = new UserResponseDTO(user.getId(), user.getUsername());
             // return ResponseEntity.ok(Map.of(
@@ -62,8 +84,16 @@ public class AuthController {
             //         "user", userResponseDTO
             // ));
         } else {
+            span.setAttribute("login.status", "failed");
             logger.warn("Authentication failed for user: {}", user.getUsername());
             return ResponseEntity.status(401).body("Invalid credentials");
+        }
+        } catch (Exception e) {
+            span.recordException(e);
+            span.setAttribute("login.status", "error");
+            throw e;
+        } finally {
+            span.end();
         }
     }
 
