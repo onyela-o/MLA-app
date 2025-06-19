@@ -22,12 +22,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .cors(cors -> {})
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                        "/api/auth/signup",
-                        "/api/auth/login",
-                        "/api/auth/request-password-reset",
-                        "/api/auth/reset-password").permitAll()
-                .anyRequest().authenticated()
+            .anyRequest().authenticated()
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .oauth2ResourceServer(oauth2 -> 
