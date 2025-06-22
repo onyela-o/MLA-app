@@ -4,11 +4,13 @@ import { Link } from "react-router-dom";
 import Button from "../components/Button";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseSignup } from "../hooks/useFirebaseSignup";
+import { useGoogleLogin } from "../hooks/useGoogleLogin";
 
 const Signup = ({ onSignup }) => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const { signup } = useFirebaseSignup();
+  const { login: googleLogin } = useGoogleLogin();
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -29,6 +31,21 @@ const Signup = ({ onSignup }) => {
       }
     } catch (err) {
       setError("Signup failed. Please try again.");
+    }
+  };
+
+  const handleGoogleSignup = async () => {
+    setError("");
+
+    try {
+      const result = await googleLogin();
+      if (result) {
+        onSignup(result.email);
+      } else {
+        setError("Google sign up failed");
+      }
+    } catch (err) {
+      setError("Google sign up failed");
     }
   };
 
@@ -65,6 +82,16 @@ const Signup = ({ onSignup }) => {
           Sign Up
         </Button>
       </Form>
+
+      <Button
+        onClick={handleGoogleSignup}
+        fullWidth
+        size="medium"
+        variant="outline"
+        className="mt-3"
+      >
+        Continue with Google
+      </Button>
 
       <p className="mt-3 text-center">
         Already have an account? <Link to="/login">Login</Link>
