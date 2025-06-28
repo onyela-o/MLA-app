@@ -39,6 +39,9 @@ const Navbar = ({ onLogout, isMobile }) => {
       case "Profile":
         navigate("/profile");
         break;
+      case "ActivityFinder":
+        navigate("/activityfinder");
+        break;
       default:
         navigate("/");
         break;
@@ -62,6 +65,7 @@ const Navbar = ({ onLogout, isMobile }) => {
             { label: "Stats", icon: <BarChart />, route: "Statistics" },
             { label: "Journal", icon: <Book />, route: "Journal" },
             { label: "Profile", icon: <Person />, route: "Profile" },
+            { label: "Find Activities", icon: <FitnessCenter />, route: "ActivityFinder" },
             { label: "Logout", icon: <Logout />, route: "Logout" },
           ].map(({ label, icon, route }) => (
             <BottomNavigationAction
@@ -94,6 +98,7 @@ const Navbar = ({ onLogout, isMobile }) => {
           { label: "Stats", icon: <BarChart />, route: "Statistics" },
           { label: "Journal", icon: <Book />, route: "Journal" },
           { label: "Profile", icon: <Person />, route: "Profile" },
+          { label: "Find Activities", icon: <FitnessCenter />, route: "ActivityFinder" },
           { label: "Logout", icon: <Logout />, route: "Logout" },
         ].map(({ label, icon, route }) => (
           <Stack

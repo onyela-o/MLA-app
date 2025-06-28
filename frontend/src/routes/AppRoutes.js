@@ -11,6 +11,7 @@ import TrackExercise from "../pages/TrackExercise";
 import Statistics from "../pages/statistics/Statistics";
 import Journal from "../pages/journal/Journal";
 import Profile from "../pages/Profile";
+import ActivityList from "../pages/activityfinder/ActivityListPage";
 
 export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }) {
   return (
@@ -31,6 +32,7 @@ export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }
               <Route path="/statistics" element={<Statistics currentUser={currentUser} />} />
               <Route path="/journal" element={<Journal currentUser={currentUser} />} />
               <Route path="/profile" element={<Profile currentUser={currentUser} />} />
+              <Route path="/activityfinder" element={<ActivityList currentUser={currentUser} />} />
               <Route index element={<Navigate to="/trackExercise" />} />
               <Route path="*" element={<Navigate to="/trackExercise" />} />
             </Route>
