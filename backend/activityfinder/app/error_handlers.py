@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from starlette.status import (
     HTTP_422_UNPROCESSABLE_ENTITY,
     HTTP_500_INTERNAL_SERVER_ERROR,
+    HTTP_429_TOO_MANY_REQUESTS
 )
 
 logger = logging.getLogger(__name__)
@@ -16,6 +17,11 @@ async def http_exception_handler(request: Request, exc: HTTPException):
     Handles HTTPExceptions, like 404 Not Found or 403 Forbidden.
     """
     logger.warning(f"HTTP {exc.status_code} on {request.url.path}: {exc.detail}")
+    if exc.status_code == HTTP_429_TOO_MANY_REQUESTS:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"detail": "You're searching too fast. Please wait and try again."},
+        )
     return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
 
 
