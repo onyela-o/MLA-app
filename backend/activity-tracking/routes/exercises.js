@@ -12,6 +12,11 @@ router.get('/', async (req, res) => {
       res.status(400).json({ error: 'Error: ' + error.message });
     }
   });
+
+// Test endpoint
+router.get('/test', (req, res) => {
+  res.json({ message: 'Exercise tracking API is working!' });
+});
   
 // POST: Add a new exercise
 router.post('/add', async (req, res) => {

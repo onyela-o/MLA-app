@@ -1,52 +1,67 @@
-import MockAdapter from "axios-mock-adapter";
-import axios from "axios";
-import React from "react"
-import Journal from "../../pages/journal/Journal";
+import React from "react";
+import { screen } from "@testing-library/react";
 import { renderWithTheme } from "../utils/renderWithTheme";
-import { screen, waitFor } from "@testing-library/react";
+import Journal from "../../pages/journal/Journal";
+
+jest.mock("../../hooks/useFetchExercises", () => ({
+  useFetchExercises: () => ({
+    fetchExercises: jest.fn().mockResolvedValue([
+      {
+        _id: 1,
+        username: "test_user",
+        exerciseType: "Cycling",
+        duration: 60,
+        date: "2025-07-01",
+      },
+      {
+        _id: 2,
+        username: "test_user",
+        exerciseType: "Running",
+        duration: 30,
+        date: "2025-07-02",
+      }
+    ]),
+    loading: false,
+    error: null,
+  }),
+}));
+
+jest.mock("../../hooks/useUpdateExercise", () => ({
+  useUpdateExercise: () => ({
+    updateExercise: jest.fn().mockResolvedValue(true),
+    loading: false,
+    error: null,
+  }),
+}));
 
 describe("Journal component", () => {
-  const mockUser = { username: "john_doe" };
-  let mock;
-
-  beforeEach(() => {
-    mock = new MockAdapter(axios); 
-  });
-
-  afterEach(() => {
-    mock.restore();
-  });
-
   test("renders exercise data from the backend", async () => {
-    const mockExercises = [
-      {
-        _id: "1",
-        username: mockUser.username,
-        exerciseType: "Cycling",
-        description: "",
-        duration: 60,
-        date: new Date().toISOString(),
-      },
-      {
-        _id: "2",
-        username: mockUser.username,
-        exerciseType: "Running",
-        description: "",
-        duration: 30,
-        date: new Date().toISOString(),
-      },
-    ];
+    renderWithTheme(<Journal currentUser="test_user" />);
 
-    mock.onGet("/exercises").reply(200, mockExercises); 
+    expect(await screen.findByText("Cycling")).toBeInTheDocument();
+    expect(await screen.findByText("60 mins")).toBeInTheDocument();
+    expect(await screen.findByText("Running")).toBeInTheDocument();
+    expect(await screen.findByText("30 mins")).toBeInTheDocument();
+  });
 
-    renderWithTheme(<Journal currentUser={mockUser} />);
+  test("renders empty state when no data returned", async () => {
+    jest.doMock("../../hooks/useFetchExercises", () => ({
+      useFetchExercises: () => ({
+        fetchExercises: jest.fn().mockResolvedValue([]),
+        loading: false,
+        error: null,
+      }),
+    }));
 
-    await waitFor(() => {
-      expect(screen.getByText("Cycling")).toBeInTheDocument();
-      expect(screen.getByText("60 mins")).toBeInTheDocument();
-      expect(screen.getByText("Running")).toBeInTheDocument();
-      expect(screen.getByText("30 mins")).toBeInTheDocument();
-    });
+    const { default: JournalEmpty } = await import("../../pages/journal/Journal");
+
+    renderWithTheme(<JournalEmpty currentUser="test_user" />);
+
+    expect(
+      await screen.findByText(/No exercises found for this period/i)
+    ).toBeInTheDocument();
   });
 });
+
+
 
