@@ -1,5 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { ThemeProvider } from 'styled-components';
+import { theme }  from "../../../src/styles/theme";
 
 
 jest.mock('react-chartjs-2', () => ({
@@ -13,7 +15,9 @@ const mockData = [
 ];
 
 test('renders bar chart', () => {
-  render(<BarChart data={mockData} startDate="2024-01-01" endDate="2024-01-07" />);
+  render(<ThemeProvider theme={theme}>
+    <BarChart data={mockData} startDate="2024-01-01" endDate="2024-01-07" />
+    </ThemeProvider>);
   expect(screen.getByTestId('mock-bar-chart')).toBeInTheDocument();
 });
 

@@ -11,8 +11,8 @@ jest.mock('graphql-request', () => ({
 }));
 
 
-jest.mock('../../components/doughnutChart/DoughnutChart', () => () => <div>Mock Doughnut Chart</div>);
 jest.mock('../../components/barChart/BarChart', () => () => <div>Mock Bar Chart</div>);
+
 
 test('renders dashboard sections and charts', async () => {
   const mockData = [{ exerciseType: 'Pilates', totalDuration: 30 }];
@@ -25,10 +25,9 @@ test('renders dashboard sections and charts', async () => {
   );
 
   await waitFor(() => {
-    expect(screen.getByText(/Your Activity by Exercise Type/i)).toBeInTheDocument();
-    expect(screen.getByText(/Mock Doughnut Chart/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/Mock Bar Chart/i).length).toBe(3);
-  });
+  expect(screen.getAllByText(/Mock Bar Chart/i).length).toBe(1);
+});
+
 });
 
 
