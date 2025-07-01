@@ -27,17 +27,13 @@ describe("TrackExercise Component", () => {
     expect(screen.getByLabelText(/Date/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Description/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Duration/i)).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /Save activity/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Save activity/i })).toBeInTheDocument();
   });
 
   test('shows custom input when "Other" option is selected', () => {
     renderWithTheme(<TrackExercise currentUser={currentUser} />);
     fireEvent.click(screen.getByRole("button", { name: /Other/i }));
-    expect(
-      screen.getByLabelText(/Enter a custom activity type/i)
-    ).toBeInTheDocument();
+    expect(screen.getByLabelText(/Enter a custom activity type/i)).toBeInTheDocument();
   });
 
   test("submits a default exercise type", async () => {
@@ -68,9 +64,7 @@ describe("TrackExercise Component", () => {
       )
     );
 
-    expect(
-      await screen.findByText(/Activity logged successfully!/i)
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/Activity logged successfully!/i)).toBeInTheDocument();
   });
 
   test('shows an error if "Other" is selected but no custom input has been entered', async () => {

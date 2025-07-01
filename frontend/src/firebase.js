@@ -13,7 +13,7 @@ const firebaseConfig = {
   storageBucket: "mla-fitness-tracker.firebasestorage.app",
   messagingSenderId: "8540427497",
   appId: "1:8540427497:web:6556d83e9f48c150d70c78",
-  measurementId: "G-4VJY37NQT8"
+  measurementId: "G-4VJY37NQT8",
 };
 
 // Initialize Firebase

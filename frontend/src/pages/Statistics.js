@@ -44,11 +44,7 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
     setExercises(updated);
 
     const mutation = gql`
-      mutation UpdateUserExercise(
-        $username: String!
-        $exerciseType: String!
-        $newDuration: Int!
-      ) {
+      mutation UpdateUserExercise($username: String!, $exerciseType: String!, $newDuration: Int!) {
         updateUserExercise(
           username: $username
           exerciseType: $exerciseType
@@ -95,8 +91,7 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
                   value={item.totalDuration}
                   onChange={(e) => {
                     const updated = [...exercises];
-                    updated[index].totalDuration =
-                      parseInt(e.target.value, 10) || 0;
+                    updated[index].totalDuration = parseInt(e.target.value, 10) || 0;
                     setExercises(updated);
                   }}
                 />
@@ -106,11 +101,7 @@ const Statistics = ({ currentUser, onDataUpdate }) => {
             </div>
             <div>
               {item.isEditing ? (
-                <Button
-                  onClick={() =>
-                    handleSave(item.exerciseType, item.totalDuration, index)
-                  }
-                >
+                <Button onClick={() => handleSave(item.exerciseType, item.totalDuration, index)}>
                   Save
                 </Button>
               ) : (

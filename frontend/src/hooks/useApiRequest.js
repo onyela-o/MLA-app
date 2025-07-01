@@ -16,13 +16,7 @@ export function useApiRequest(configBuilder) {
       setError(null);
 
       try {
-        const {
-          method = "get",
-          url,
-          data,
-          params,
-          headers,
-        } = configBuilder(...args);
+        const { method = "get", url, data, params, headers } = configBuilder(...args);
 
         const response = await api.request({
           method,
