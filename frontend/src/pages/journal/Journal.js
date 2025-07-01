@@ -3,6 +3,8 @@ import moment from "moment";
 import SentimentDissatisfiedIcon from "@mui/icons-material/SentimentDissatisfied";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import { useMediaQuery, useTheme } from "@mui/material";
+import TextField from "@mui/material/TextField";
+import InputAdornment from "@mui/material/InputAdornment";
 
 import Button from "../../components/Button";
 import { exercises as exercisesConst } from "../../consts/exercises";
@@ -114,36 +116,74 @@ const Journal = ({ currentUser }) => {
               <Info>
                 <ExerciseTitle>{matchedExercise?.name ?? exercise.exerciseType}</ExerciseTitle>
 
-                {exercise.isEditing ? (
-                  <>
-                    <input
-                      type="number"
-                      placeholder="duration"
-                      value={isNaN(exercise.duration) ? "" : exercise.duration}
-                      onChange={(e) =>
-                        updateExerciseField(index, "duration", e.target.value === "" ? "" : parseInt(e.target.value, 10))
-                      }
-                    />
-                    <input
-                      type="text"
-                      placeholder="description"
-                      value={exercise.description || ""}
-                      onChange={(e) => updateExerciseField(index, "description", e.target.value)}
-                    />
-                    <Button size="small" onClick={() => saveExercise(index)} disabled={updateLoading}>
-                      {updateLoading ? "Saving..." : "Save"}
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Duration>{exercise.duration} mins</Duration>
-                    <div>{moment(exercise.date).format("dddd, MMM D")}</div>
-                    {exercise.description && <div>{exercise.description}</div>}
-                    <Button size="small" onClick={() => toggleEdit(index)}>
-                      Edit
-                    </Button>
-                  </>
-                )}
+                   {exercise.isEditing ? (
+                    <>
+                      <div style={{ marginBottom: "8px" }}>
+                    <TextField
+                      label="Duration"
+                        type="number"
+                        variant="outlined"
+                        size="small"
+                        value={isNaN(exercise.duration) ? "" : exercise.duration}
+                        placeholder={
+                        exercise.duration
+                        ? `${exercise.duration} minutes`
+                        : "Enter duration"
+                        }
+                        onChange={(e) =>
+                      updateExerciseField(
+                      index,
+                       "duration",
+                    e.target.value === ""
+                    ? ""
+                : parseInt(e.target.value, 10)
+                 )
+                 }
+                InputProps={{
+          endAdornment: <InputAdornment position="end">mins</InputAdornment>,
+        }}
+      />
+    </div>
+    <div style={{ marginBottom: "8px" }}>
+      <TextField
+        label="Description"
+        variant="outlined"
+        size="small"
+        value={exercise.description || ""}
+        placeholder={
+          exercise.description || "Enter description"
+        }
+        onChange={(e) =>
+          updateExerciseField(index, "description", e.target.value)
+        }
+        fullWidth
+      />
+    </div>
+    <Button
+      size="small"
+      onClick={() => saveExercise(index)}
+      disabled={updateLoading}
+    >
+      {updateLoading ? "Saving..." : "Save"}
+    </Button>
+  </>
+) : (
+  <>
+    <Duration>
+      <strong>Duration:</strong> {exercise.duration} mins
+    </Duration>
+    <div>{moment(exercise.date).format("dddd, MMM D")}</div>
+    {exercise.description && (
+      <div>
+        <strong>Description:</strong> {exercise.description}
+      </div>
+    )}
+    <Button size="small" onClick={() => toggleEdit(index)}>
+      Edit
+    </Button>
+  </>
+)}
+
               </Info>
             </Card>
           );
