@@ -3,6 +3,7 @@ import { Form } from "react-bootstrap";
 import Button from "../components/Button";
 import "bootstrap/dist/css/bootstrap.min.css";
 import IconButton from "@mui/material/IconButton";
+import Tooltip from "@mui/material/Tooltip";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useTrackExercise } from "../hooks/useTrackExercise";
@@ -95,9 +96,11 @@ const TrackExercise = ({ currentUser }) => {
         </Form.Group>
         <div style={{ marginBottom: "20px" }}>
           {exercises.map(({ id, name, icon: Icon }) => (
+             <Tooltip title={name} arrow key={id}>
             <IconButton key={id} onClick={() => handleSelect(id)} title={name}>
               <Icon />
             </IconButton>
+            </Tooltip>
           ))}
           {state.exerciseType === "other" && (
             <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
