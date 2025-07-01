@@ -20,6 +20,7 @@ import {
   ExerciseTitle,
   Duration,
   NoData,
+  FormField,
 } from "./Journal.styles";
 
 import { useFetchExercises } from "../../hooks/useFetchExercises";
@@ -114,76 +115,77 @@ const Journal = ({ currentUser }) => {
                 {IconComponent && <IconComponent fontSize="large" />}
               </IconWrapper>
               <Info>
-                <ExerciseTitle>{matchedExercise?.name ?? exercise.exerciseType}</ExerciseTitle>
-
-                   {exercise.isEditing ? (
-                    <>
-                      <div style={{ marginBottom: "8px" }}>
-                    <TextField
-                      label="Duration"
+                {exercise.isEditing ? (
+                  <>
+                    <FormField>
+                      <TextField
+                        label="Duration"
                         type="number"
+                        fullWidth
                         variant="outlined"
                         size="small"
                         value={isNaN(exercise.duration) ? "" : exercise.duration}
                         placeholder={
-                        exercise.duration
-                        ? `${exercise.duration} minutes`
-                        : "Enter duration"
+                          exercise.duration
+                            ? `${exercise.duration} minutes`
+                            : "Enter duration"
                         }
                         onChange={(e) =>
-                      updateExerciseField(
-                      index,
-                       "duration",
-                    e.target.value === ""
-                    ? ""
-                : parseInt(e.target.value, 10)
-                 )
-                 }
-                InputProps={{
-          endAdornment: <InputAdornment position="end">mins</InputAdornment>,
-        }}
-      />
-    </div>
-    <div style={{ marginBottom: "8px" }}>
-      <TextField
-        label="Description"
-        variant="outlined"
-        size="small"
-        value={exercise.description || ""}
-        placeholder={
-          exercise.description || "Enter description"
-        }
-        onChange={(e) =>
-          updateExerciseField(index, "description", e.target.value)
-        }
-        fullWidth
-      />
-    </div>
-    <Button
-      size="small"
-      onClick={() => saveExercise(index)}
-      disabled={updateLoading}
-    >
-      {updateLoading ? "Saving..." : "Save"}
-    </Button>
-  </>
-) : (
-  <>
-    <Duration>
-      <strong>Duration:</strong> {exercise.duration} mins
-    </Duration>
-    <div>{moment(exercise.date).format("dddd, MMM D")}</div>
-    {exercise.description && (
-      <div>
-        <strong>Description:</strong> {exercise.description}
-      </div>
-    )}
-    <Button size="small" onClick={() => toggleEdit(index)}>
-      Edit
-    </Button>
-  </>
-)}
-
+                          updateExerciseField(
+                            index,
+                            "duration",
+                            e.target.value === ""
+                              ? ""
+                              : parseInt(e.target.value, 10)
+                          )
+                        }
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">mins</InputAdornment>
+                          ),
+                        }}
+                      />
+                    </FormField>
+                    <FormField>
+                      <TextField
+                        label="Description"
+                        fullWidth
+                        variant="outlined"
+                        size="small"
+                        value={exercise.description || ""}
+                        placeholder={
+                          exercise.description || "Enter description"
+                        }
+                        onChange={(e) =>
+                          updateExerciseField(index, "description", e.target.value)
+                        }
+                      />
+                    </FormField>
+                    <Button
+                      size="small"
+                      onClick={() => saveExercise(index)}
+                      disabled={updateLoading}
+                    >
+                      {updateLoading ? "Saving..." : "Save"}
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <ExerciseTitle>{matchedExercise?.name ?? exercise.exerciseType}</ExerciseTitle>
+                    <Duration>
+                      <strong>Duration:</strong> {exercise.duration} mins
+                    </Duration>
+                    <div>{moment(exercise.date).format("dddd, MMM D")}</div>
+                    {exercise.description && (
+                      <div>
+                        <strong>Description:</strong> {exercise.description}
+                      </div>
+                    )}
+                    <Button size="small" onClick={() => toggleEdit(index)}>
+                      Edit
+                    </Button>
+                  </>
+                )}
               </Info>
             </Card>
           );
