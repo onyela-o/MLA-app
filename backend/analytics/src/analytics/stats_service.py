@@ -162,3 +162,24 @@ class StatsService:
         "exerciseType": exercise_type,
         "totalDuration": summary[0]["totalDuration"] if summary else 0
     }
+
+    def delete_user_single_exercise(self, username: str, exercise_type: str) -> dict:
+        collection = self.collection
+
+        print(f"Deleting exercise for: username={username}, exercise_type={exercise_type}")
+
+        result = collection.delete_one(
+            {
+                "username": {"$regex": f"^{username}$", "$options": "i"},
+                "exerciseType": {"$regex": f"^{exercise_type}$", "$options": "i"}
+            }
+        )
+
+        if result.deleted_count == 0:
+            print("No matching document found to delete.")
+            return {"exerciseType": exercise_type, "totalDuration": 0}
+
+        print(f"Deleted {result.deleted_count} document(s).")
+
+        # Return a summary of the deleted exercise
+        return {"exerciseType": exercise_type, "totalDuration": 0}

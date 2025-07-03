@@ -117,3 +117,18 @@ class Mutation:
         return ExerciseSummary.from_pydantic(
             ExerciseSummaryModel(**updated_summary)
         )
+    
+    @strawberry.mutation
+    def delete_user_single_exercise(
+        self, username: str, exercise_id: str
+    ) -> bool:
+        """Delete a single exercise entry for a user by its ID."""
+        username = username.lower()
+        exercise_id = exercise_id.lower()
+
+        logger.info(f"Deleting exercise {exercise_id} for user {username}")
+
+        stats_service = StatsService(ExerciseDB.get_exercises_collection())
+        return stats_service.delete_single_exercise(username, exercise_id
+    )
+        
