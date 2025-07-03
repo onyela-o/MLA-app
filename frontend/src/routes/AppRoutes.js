@@ -9,14 +9,18 @@ import Statistics from "../pages/Statistics";
 import Journal from "../pages/journal/Journal";
 import Profile from "../pages/Profile";
 
-export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }) {
+export default function AppRoutes({
+  isLoggedIn,
+  currentUser,
+  onLogout,
+}) {
   return (
     <Routes>
       {!isLoggedIn ? (
         <>
           <Route element={<PublicLayout />}>
-            <Route path="/login" element={<Login onLogin={onLogin} />} />
-            <Route path="/signup" element={<Signup onSignup={onLogin} />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
           </Route>
           <Route path="*" element={<Navigate to="/login" />} />
         </>

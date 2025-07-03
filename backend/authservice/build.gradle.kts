@@ -29,7 +29,8 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-security")
 	implementation("org.springframework.boot:spring-boot-starter-web")
 	implementation("org.springframework.boot:spring-boot-starter-validation")
-	implementation("com.auth0:java-jwt:4.5.0")
+    implementation ("com.google.firebase:firebase-admin:9.5.0")
+    implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
 
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testImplementation("org.springframework.security:spring-security-test")
@@ -41,10 +42,6 @@ dependencies {
 	compileOnly("org.projectlombok:lombok:1.18.38")
 	annotationProcessor("org.projectlombok:lombok:1.18.38")
 
-}
-
-springBoot {
-    mainClass.set("com.authservice.auth.AuthApplication")
 }
 
 springBoot {

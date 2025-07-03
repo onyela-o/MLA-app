@@ -1,12 +1,7 @@
 import { useState, useCallback } from "react";
-import axios from "axios";
-import config from "../config/config";
+import api from "../api/api";
 
-const api = axios.create({
-  baseURL: config.apiUrl,
-});
-
-export function useApiRequest(configBuilder) {
+export function useApiRequest(configBuilder, apiInstance = api) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -18,7 +13,7 @@ export function useApiRequest(configBuilder) {
       try {
         const { method = "get", url, data, params, headers } = configBuilder(...args);
 
-        const response = await api.request({
+        const response = await apiInstance.request({
           method,
           url,
           data,
@@ -35,7 +30,7 @@ export function useApiRequest(configBuilder) {
         setLoading(false);
       }
     },
-    [configBuilder]
+    [configBuilder, apiInstance]
   );
 
   return { request, loading, error };
