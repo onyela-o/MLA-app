@@ -38,13 +38,9 @@ describe("Statistics component", () => {
     renderWithTheme(<Statistics currentUser={mockUser} />);
 
     expect(await screen.findByText("Running")).toBeInTheDocument();
-    expect(
-      await screen.findByText("Total Duration: 45 min")
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Total Duration: 45 min")).toBeInTheDocument();
     expect(await screen.findByText("Swimming")).toBeInTheDocument();
-    expect(
-      await screen.findByText("Total Duration: 30 min")
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Total Duration: 30 min")).toBeInTheDocument();
   });
 
   test("shows a message when no data is returned", async () => {

@@ -56,9 +56,7 @@ describe("Journal component", () => {
 
     renderWithTheme(<Journal currentUser={mockUser} />);
 
-    expect(
-      await screen.findByText("No exercises found for this period.")
-    ).toBeInTheDocument();
+    expect(await screen.findByText("No exercises found for this period.")).toBeInTheDocument();
   });
 
   test("deals with issues from GraphQL", async () => {
@@ -66,9 +64,7 @@ describe("Journal component", () => {
 
     renderWithTheme(<Journal currentUser={mockUser} />);
 
-    expect(
-      await screen.findByText("No exercises found for this period.")
-    ).toBeInTheDocument();
+    expect(await screen.findByText("No exercises found for this period.")).toBeInTheDocument();
   });
 
   test("navigates to the previous week when the user clicks the button", async () => {
@@ -80,10 +76,7 @@ describe("Journal component", () => {
 
     fireEvent.click(previousButton);
 
-    const newStart = moment()
-      .startOf("week")
-      .subtract(1, "weeks")
-      .format(startDate);
+    const newStart = moment().startOf("week").subtract(1, "weeks").format(startDate);
     const newEnd = moment().endOf("week").subtract(1, "weeks").format(endDate);
 
     const expectedText = formatDateRange(newStart, newEnd);

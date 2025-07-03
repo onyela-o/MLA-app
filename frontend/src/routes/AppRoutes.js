@@ -27,22 +27,10 @@ export default function AppRoutes({
       ) : (
         <>
           <Route element={<MainLayout onLogout={onLogout} />}>
-            <Route
-              path="/trackExercise"
-              element={<TrackExercise currentUser={currentUser} />}
-            />
-            <Route
-              path="/statistics"
-              element={<Statistics currentUser={currentUser} />}
-            />
-            <Route
-              path="/journal"
-              element={<Journal currentUser={currentUser} />}
-            />
-            <Route
-              path="/profile"
-              element={<Profile currentUser={currentUser} />}
-            />
+            <Route path="/trackExercise" element={<TrackExercise currentUser={currentUser} />} />
+            <Route path="/statistics" element={<Statistics currentUser={currentUser} />} />
+            <Route path="/journal" element={<Journal currentUser={currentUser} />} />
+            <Route path="/profile" element={<Profile currentUser={currentUser} />} />
             <Route path="/" element={<Navigate to="/trackExercise" />} />
           </Route>
           <Route path="*" element={<Navigate to="/" />} />
