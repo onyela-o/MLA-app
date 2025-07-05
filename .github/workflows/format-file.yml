@@ -1,0 +1,33 @@
+name: Prettier Check
+
+on:
+  pull_request:
+
+jobs:
+  Frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install frontend deps
+        working-directory: frontend
+        run: npm ci
+      - name: Prettier check frontend
+        working-directory: frontend
+        run: npm run format
+
+  Backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install backend deps
+        working-directory: backend/activity-tracking
+        run: npm ci
+      - name: Prettier check backend
+        working-directory: backend/activity-tracking
+        run: npm run format

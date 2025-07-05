@@ -1,34 +1,39 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const Exercise = require('../models/exercise.model');
-
+const Exercise = require("../models/exercise.model");
 
 // GET: Retrieve all exercises
-router.get('/', async (req, res) => {
-    try {
-      const exercises = await Exercise.find();
-      res.json(exercises);
-    } catch (error) {
-      res.status(400).json({ error: 'Error: ' + error.message });
-    }
-  });
+router.get("/", async (req, res) => {
+  try {
+    const exercises = await Exercise.find();
+    res.json(exercises);
+  } catch (error) {
+    res.status(400).json({ error: "Error: " + error.message });
+  }
+});
 
 // Test endpoint
-router.get('/test', (req, res) => {
-  res.json({ message: 'Exercise tracking API is working!' });
+router.get("/test", (req, res) => {
+  res.json({ message: "Exercise tracking API is working!" });
 });
-  
+
 // POST: Add a new exercise
-router.post('/add', async (req, res) => {
+router.post("/add", async (req, res) => {
   const { username, exerciseType, duration, date } = req.body;
 
   if (
-    typeof username !== 'string' || username.trim() === '' ||
-    typeof exerciseType !== 'string' || exerciseType.trim() === '' ||
-    duration === undefined || duration === null || isNaN(duration) || Number(duration) <= 0 ||
-    !date || isNaN(new Date(date).getTime())
+    typeof username !== "string" ||
+    username.trim() === "" ||
+    typeof exerciseType !== "string" ||
+    exerciseType.trim() === "" ||
+    duration === undefined ||
+    duration === null ||
+    isNaN(duration) ||
+    Number(duration) <= 0 ||
+    !date ||
+    isNaN(new Date(date).getTime())
   ) {
-    return res.status(400).json({ error: 'Missing or invalid required fields' });
+    return res.status(400).json({ error: "Missing or invalid required fields" });
   }
 
   try {
@@ -41,38 +46,37 @@ router.post('/add', async (req, res) => {
     });
 
     await newExercise.save();
-    return res.json({ message: 'Exercise added!' });
+    return res.json({ message: "Exercise added!" });
   } catch (error) {
-    return res.status(400).json({ error: 'Error: ' + error.message });
+    return res.status(400).json({ error: "Error: " + error.message });
   }
 });
 
-
 // GET: Retrieve an exercise by ID
-router.get('/:id', async (req, res) => {
+router.get("/:id", async (req, res) => {
   try {
     const exercise = await Exercise.findById(req.params.id);
     if (!exercise) {
-      res.status(404).json({ error: 'Exercise not found' });
+      res.status(404).json({ error: "Exercise not found" });
       return;
     }
     res.json(exercise);
   } catch (error) {
-    res.status(400).json({ error: 'Error: ' + error.message });
+    res.status(400).json({ error: "Error: " + error.message });
   }
 });
 
 // DELETE: Delete an exercise by ID
-router.delete('/:id', async (req, res) => {
+router.delete("/:id", async (req, res) => {
   try {
     const deletedExercise = await Exercise.findByIdAndDelete(req.params.id);
     if (!deletedExercise) {
-      res.status(404).json({ error: 'Exercise not found' });
+      res.status(404).json({ error: "Exercise not found" });
       return;
     }
-    res.json({ message: 'Exercise deleted.' });
+    res.json({ message: "Exercise deleted." });
   } catch (error) {
-    res.status(400).json({ error: 'Error: ' + error.message });
+    res.status(400).json({ error: "Error: " + error.message });
   }
 });
 
@@ -96,6 +100,7 @@ router.put('/update/:id', async (req, res) => {
     if (!exercise) {
       return res.status(404).json({ error: 'Exercise not found' });
     }
+
 
     exercise.username = username;
     exercise.exerciseType = exerciseType;

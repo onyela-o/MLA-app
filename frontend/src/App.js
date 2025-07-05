@@ -8,9 +8,15 @@ import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
 import { ThemeProvider as StyledThemeProvider } from "styled-components";
 import { muiTheme } from "./styles/muiTheme";
 
+import { auth } from "./firebase";
+import { useAuthState } from "./hooks/useAuthState";
+
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [currentUser, setCurrentUser] = useState("");
+  // Firebase controls auth state
+  const { user, loading } = useAuthState();
+
+  // TODO: add a component to display while Firebase is checking
+  if (loading) return null; 
 
   return (
     <MuiThemeProvider theme={muiTheme}>
@@ -18,16 +24,10 @@ function App() {
         <GlobalStyle />
         <Router>
           <AppRoutes
-            isLoggedIn={isLoggedIn}
-            currentUser={currentUser}
-            onLogin={(username) => {
-              setIsLoggedIn(true);
-              setCurrentUser(username);
-            }}
-            onLogout={() => {
-              setIsLoggedIn(false);
-              setCurrentUser("");
-            }}
+            isLoggedIn={!!user}
+            currentUser={user?.email || ""}
+            onLogin={() => {}} 
+            onLogout={() => auth.signOut()}
           />
         </Router>
       </StyledThemeProvider>
