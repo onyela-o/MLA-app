@@ -28,7 +28,11 @@ const TrackExercise = ({ currentUser }) => {
       return;
     }
 
-    if (!state.duration || isNaN(state.duration) || Number(state.duration) <= 0) {
+    if (
+      !state.duration ||
+      isNaN(state.duration) ||
+      Number(state.duration) <= 0
+    ) {
       setMessage("A valid duration is required");
       setTimeout(() => setMessage(""), 3000);
       return;
@@ -36,7 +40,10 @@ const TrackExercise = ({ currentUser }) => {
 
     const dataToSubmit = {
       username: currentUser,
-      exerciseType: state.exerciseType === "Other" ? customExerciseType.trim() : state.exerciseType,
+      exerciseType:
+        state.exerciseType === "Other"
+          ? customExerciseType.trim()
+          : state.exerciseType,
       description: state.description.trim(),
       duration: Number(state.duration),
       date: state.date.toISOString(),
@@ -99,7 +106,8 @@ const TrackExercise = ({ currentUser }) => {
                 value={customExerciseType}
                 onChange={(e) => {
                   const input = e.target.value;
-                  const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
+                  const capitalized =
+                    input.charAt(0).toUpperCase() + input.slice(1);
                   setCustomExerciseType(capitalized);
                 }}
                 required
@@ -114,7 +122,9 @@ const TrackExercise = ({ currentUser }) => {
             rows={3}
             required
             value={state.description}
-            onChange={(e) => setState({ ...state, description: e.target.value })}
+            onChange={(e) =>
+              setState({ ...state, description: e.target.value })
+            }
           />
         </Form.Group>
         <Form.Group controlId="duration" style={{ marginBottom: "40px" }}>

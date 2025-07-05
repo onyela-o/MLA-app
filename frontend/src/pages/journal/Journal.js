@@ -31,8 +31,16 @@ const Journal = ({ currentUser }) => {
 
   const fetchExercises = async () => {
     const query = gql`
-      query GetWeeklyStats($username: String!, $startDate: String!, $endDate: String!) {
-        weeklyUserStats(username: $username, startDate: $startDate, endDate: $endDate) {
+      query GetWeeklyStats(
+        $username: String!
+        $startDate: String!
+        $endDate: String!
+      ) {
+        weeklyUserStats(
+          username: $username
+          startDate: $startDate
+          endDate: $endDate
+        ) {
           exerciseType
           totalDuration
         }
@@ -58,7 +66,9 @@ const Journal = ({ currentUser }) => {
   }, [currentUser, startDate, endDate]);
 
   const goToPreviousWeek = () => {
-    setStartDate(moment(startDate).subtract(1, "weeks").startOf("week").toDate());
+    setStartDate(
+      moment(startDate).subtract(1, "weeks").startOf("week").toDate()
+    );
     setEndDate(moment(endDate).subtract(1, "weeks").endOf("week").toDate());
   };
 
@@ -72,7 +82,12 @@ const Journal = ({ currentUser }) => {
       <Header>Weekly Exercise Journal</Header>
 
       <DateNav>
-        <Button outlined size="small" onClick={goToPreviousWeek} aria-label="Previous week">
+        <Button
+          outlined
+          size="small"
+          onClick={goToPreviousWeek}
+          aria-label="Previous week"
+        >
           {isMobile ? "←" : "← Previous"}
         </Button>
 
@@ -88,15 +103,20 @@ const Journal = ({ currentUser }) => {
       {exercises.length > 0 ? (
         exercises.map((exercise, index) => {
           const matchedExercise = exercisesConst.find(
-            (ex) => ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
+            (ex) =>
+              ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
           );
           const IconComponent = matchedExercise?.icon;
 
           return (
             <Card key={index} index={index}>
-              <IconWrapper>{IconComponent && <IconComponent fontSize="large" />}</IconWrapper>
+              <IconWrapper>
+                {IconComponent && <IconComponent fontSize="large" />}
+              </IconWrapper>
               <Info>
-                <ExerciseTitle>{matchedExercise?.name ?? exercise.exerciseType}</ExerciseTitle>
+                <ExerciseTitle>
+                  {matchedExercise?.name ?? exercise.exerciseType}
+                </ExerciseTitle>
                 <Duration>{exercise.totalDuration} mins</Duration>
               </Info>
             </Card>
@@ -104,7 +124,9 @@ const Journal = ({ currentUser }) => {
         })
       ) : (
         <NoData>
-          <SentimentDissatisfiedIcon style={{ fontSize: "2rem", marginBottom: "0.5rem" }} />
+          <SentimentDissatisfiedIcon
+            style={{ fontSize: "2rem", marginBottom: "0.5rem" }}
+          />
           <div>No exercises found for this period.</div>
         </NoData>
       )}
