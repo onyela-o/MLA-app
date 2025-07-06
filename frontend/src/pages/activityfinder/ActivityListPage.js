@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useActivityData } from "../../hooks/useActivityData";
 import ActivityCard from "../../components/activityfinder/ActivityCard";
 import ActivityFilters from "../../components/activityfinder/ActivityFilters";
@@ -15,6 +15,10 @@ const ActivityListPage = () => {
     handleNextPage,
     handlePreviousPage,
   } = useActivityData();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [pagination.skip]);
 
   return (
     <div className="activity-page-container">
@@ -33,13 +37,9 @@ const ActivityListPage = () => {
 
       {/* Activities List */}
       <section>
-        {activities.length > 0 ? (
-          activities.map((activity) => (
-            <ActivityCard key={activity.id} activity={activity} />
-          ))
-        ) : (
-          !loading && <p>No activities found. Try adjusting your filters.</p>
-        )}
+        {activities.length > 0
+          ? activities.map((activity) => <ActivityCard key={activity.id} activity={activity} />)
+          : !loading && <p>No activities found. Try adjusting your filters.</p>}
       </section>
 
       <PaginationControls

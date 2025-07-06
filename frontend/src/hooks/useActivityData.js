@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchActivities } from "../api/activityfinder";
+import { fetchActivities } from "../api/activityFinderApi";
 
 export const useActivityData = () => {
   const [activities, setActivities] = useState([]);
