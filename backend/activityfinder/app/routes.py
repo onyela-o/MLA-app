@@ -14,7 +14,12 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/activities", tags=["activities"])
 
 
-@router.post("/", response_model=ActivityOut, status_code=201)
+@router.post(
+    "/",
+    response_model=ActivityOut,
+    status_code=201,
+    dependencies=[Depends(RateLimiter(times=5, seconds=60))],
+)
 def create_activity(activity: ActivityCreate, db: Session = Depends(get_db)):
     """
     Create a new activity and save it to the database.
@@ -26,6 +31,7 @@ def create_activity(activity: ActivityCreate, db: Session = Depends(get_db)):
     created = service.create_activity(db, activity)
     logger.info("Activity created successfully: %s", created)
     return created
+
 
 @router.get(
     "/",
@@ -49,17 +55,30 @@ def list_activities(
     """
     logger.info(
         "GET /activities/ - Filters: category=%s, day=%s, query=%s, skip=%d, limit=%d",
-        category, day, query, skip, limit
+        category,
+        day,
+        query,
+        skip,
+        limit,
     )
     results = service.search_activities(db, category, day, query)
     paginated = results[skip : skip + limit]
     logger.info(
         "Found %d total activities, returning %d results (skip=%d, limit=%d)",
-        len(results), len(paginated), skip, limit
+        len(results),
+        len(paginated),
+        skip,
+        limit,
     )
     return ActivityResponse(total=len(results), items=paginated)
 
-@router.get("/{activity_id}", response_model=ActivityOut, status_code=200)
+
+@router.get(
+    "/{activity_id}",
+    response_model=ActivityOut,
+    status_code=200,
+    dependencies=[Depends(RateLimiter(times=5, seconds=60))],
+)
 def get_activity(activity_id: int, db: Session = Depends(get_db)):
     """
     Retrieve a single activity by its ID.
