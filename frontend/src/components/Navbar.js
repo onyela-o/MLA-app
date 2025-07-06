@@ -8,7 +8,13 @@ import {
   BottomNavigationAction,
   Box,
 } from "@mui/material";
-import { FitnessCenter, BarChart, Book, Person, Logout } from "@mui/icons-material";
+import {
+  FitnessCenter,
+  BarChart,
+  Book,
+  Person,
+  Logout,
+} from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "styled-components";
 

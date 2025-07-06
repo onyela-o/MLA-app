@@ -11,7 +11,13 @@ export function useApiRequest(configBuilder, apiInstance = api) {
       setError(null);
 
       try {
-        const { method = "get", url, data, params, headers } = configBuilder(...args);
+        const {
+          method = "get",
+          url,
+          data,
+          params,
+          headers,
+        } = configBuilder(...args);
 
         const response = await apiInstance.request({
           method,

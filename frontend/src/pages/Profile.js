@@ -79,12 +79,19 @@ const Profile = ({ currentUser }) => {
               sx={{ width: 100, height: 100, margin: "auto", mb: 2 }}
             />
           ) : (
-            <Avatar sx={{ width: 100, height: 100, margin: "auto", mb: 2 }}>N/A</Avatar>
+            <Avatar sx={{ width: 100, height: 100, margin: "auto", mb: 2 }}>
+              N/A
+            </Avatar>
           )}
           {editing && (
             <Button variant="contained" component="label">
               Upload New Picture
-              <input type="file" accept="image/*" hidden onChange={handleFileChange} />
+              <input
+                type="file"
+                accept="image/*"
+                hidden
+                onChange={handleFileChange}
+              />
             </Button>
           )}
         </div>
@@ -127,7 +134,9 @@ const Profile = ({ currentUser }) => {
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {selected.map((id) => {
                       const option = exercises.find((opt) => opt.id === id);
-                      return option ? <Chip key={id} label={option.name} /> : null;
+                      return option ? (
+                        <Chip key={id} label={option.name} />
+                      ) : null;
                     })}
                   </div>
                 )}
