@@ -12,6 +12,7 @@ import Profile from "../pages/Profile";
 export default function AppRoutes({
   isLoggedIn,
   currentUser,
+  onLogin,
   onLogout,
 }) {
   return (
@@ -19,8 +20,8 @@ export default function AppRoutes({
       {!isLoggedIn ? (
         <>
           <Route element={<PublicLayout />}>
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
+            <Route path="/login" element={<Login onLogin={onLogin} />} />
+            <Route path="/signup" element={<Signup onSignup={onLogin} />} />
           </Route>
           <Route path="*" element={<Navigate to="/login" />} />
         </>
