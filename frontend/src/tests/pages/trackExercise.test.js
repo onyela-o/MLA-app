@@ -35,7 +35,6 @@ describe("TrackExercise Component", () => {
 
   test('shows custom input when "Other" option is selected', () => {
   renderWithTheme(<TrackExercise currentUser={currentUser} />);
-  screen.debug()
   fireEvent.click(screen.getByRole("button", { name: /Other/i }));
 
   expect(

@@ -44,14 +44,40 @@ describe("Journal component", () => {
     expect(await screen.findByText("30 mins")).toBeInTheDocument();
   });
 
-  test("renders empty state when no data returned", async () => {
-    jest.doMock("../../hooks/useFetchExercises", () => ({
-      useFetchExercises: () => ({
-        fetchExercises: jest.fn().mockResolvedValue([]),
-        loading: false,
-        error: null,
-      }),
-    }));
+  test("renders message when there is not any data", async () => {
+    request.mockResolvedValueOnce({ weeklyUserStats: [] });
+
+    renderWithTheme(<Journal currentUser={mockUser} />);
+
+    expect(
+      await screen.findByText("No exercises found for this period.")
+    ).toBeInTheDocument();
+  });
+
+  test("deals with issues from GraphQL", async () => {
+    request.mockRejectedValueOnce(new Error("GraphQL error"));
+
+    renderWithTheme(<Journal currentUser={mockUser} />);
+
+    expect(
+      await screen.findByText("No exercises found for this period.")
+    ).toBeInTheDocument();
+  });
+
+  test("navigates to the previous week when the user clicks the button", async () => {
+    request.mockResolvedValue({ weeklyUserStats: [] });
+
+    renderWithTheme(<Journal currentUser={mockUser} />);
+
+    const previousButton = screen.getByText("← Previous");
+
+    fireEvent.click(previousButton);
+
+    const newStart = moment()
+      .startOf("week")
+      .subtract(1, "weeks")
+      .format(startDate);
+    const newEnd = moment().endOf("week").subtract(1, "weeks").format(endDate);
 
     const { default: JournalEmpty } = await import("../../pages/journal/Journal");
 

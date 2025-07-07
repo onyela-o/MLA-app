@@ -22,12 +22,6 @@ const Statistics = ({ currentUser }) => {
     fetchStatistics();
   }, [currentUser]);
 
-
-  useEffect(() => {
-    if (!currentUser)  return; 
-    fetchStatistics();
-  }, [currentUser]);
-
   return (
     <div className="stats-container">
       <h4>Well done, {currentUser}! This is your overall effort:</h4>
