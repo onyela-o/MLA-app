@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { createUserWithEmailAndPassword, onAuthStateChanged} from "firebase/auth";
+import { createUserWithEmailAndPassword, onAuthStateChanged } from "firebase/auth";
 import { auth } from "../firebase";
-import api from "../api/api";
+import { createAuthenticatedApi } from "../api/createAuthenticatedApi";
 
-export function useFirebaseSignup(){
+export function useFirebaseSignup() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -14,9 +14,8 @@ export function useFirebaseSignup(){
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
 
       const idToken = await auth.currentUser?.getIdToken(true);
-      console.log("ID Token acquired:", idToken.slice(0, 20) + "...");
 
-      await api.get("/me", {
+      await createAuthenticatedApi.get("/me", {
         headers: {
           "X-User-Signup": "true",
         },
@@ -26,12 +25,12 @@ export function useFirebaseSignup(){
         token: idToken,
         email: userCredential.user.email,
       };
-    } catch (err){
+    } catch (err) {
       setError(err);
-      console.error("Firebase signup failed:", err)
+      console.error("Firebase signup failed:", err);
       return null;
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   };
 
