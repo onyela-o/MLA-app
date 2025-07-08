@@ -1,14 +1,15 @@
 import { useApiRequest } from "../hooks/useApiRequest";
-import exerciseApi from "../api/exerciseApi";
+import activityTrackingApi from "../api/activityTrackingApi";
 
 export function useTrackExercise() {
-  const { request, loading, error } = useApiRequest((payload) => ({
-    method: "post",
-    url: "/add",
-    data: payload,
-  }),
-  exerciseApi
-);
+  const { request, loading, error } = useApiRequest(
+    (payload) => ({
+      method: "post",
+      url: "/add",
+      data: payload,
+    }),
+    activityTrackingApi
+  );
 
   return {
     trackExercise: request,

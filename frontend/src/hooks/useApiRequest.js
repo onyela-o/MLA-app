@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
-import api from "../api/api";
+import { createAuthenticatedApi } from "../api/createAuthenticatedApi";
 
-export function useApiRequest(configBuilder, apiInstance = api) {
+export function useApiRequest(configBuilder, apiInstance = createAuthenticatedApi) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -26,6 +26,8 @@ export function useApiRequest(configBuilder, apiInstance = api) {
           headers,
         } = config;
 
+        const { method = "get", url, data, params, headers } = configBuilder(...args);
+        
         const response = await apiInstance.request({
           method,
           url,
