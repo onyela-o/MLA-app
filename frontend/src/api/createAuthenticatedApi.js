@@ -28,6 +28,7 @@ export const createAuthenticatedApi = (baseURL) => {
 
       try {
         const token = await user.getIdToken();
+        config.headers = config.headers || {};
         config.headers.Authorization = `Bearer ${token}`;
         console.log("[API] Authorization header attached");
       } catch (tokenError) {
