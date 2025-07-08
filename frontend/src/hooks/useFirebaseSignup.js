@@ -30,8 +30,11 @@ export function useFirebaseSignup() {
         },
       });
 
-      console.log("[Signup] Backend response:", response.data);
-
+      if (response.status === 200) {
+        console.log("[Signup] Backend user registration confirmed.");
+      } else {
+        console.warn("[Signup] Unexpected backend response status:", response.status);
+      }
       return {
         token: idToken,
         email: userCredential.user.email,

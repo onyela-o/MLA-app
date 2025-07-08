@@ -26,8 +26,11 @@ export function useFirebaseLogin() {
       const api = createAuthenticatedApi("/auth");
       const response = await api.get("/me");
 
-      console.log("[Login] Backend responded:", response.data);
-
+      if (response.status === 200) {
+        console.log("[Login] Backend login confirmed.");
+      } else {
+        console.warn("[Login] Unexpected backend status during login:", response.status);
+      }
       return {
         token: idToken,
         email: userCredential.user.email,
