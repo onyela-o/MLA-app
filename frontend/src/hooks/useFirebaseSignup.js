@@ -14,7 +14,7 @@ export function useFirebaseSignup() {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
 
       const idToken = await auth.currentUser?.getIdToken(true);
-      console.log("ID Token acquired:", idToken.slice(0, 20) + "...");
+      console.log("ID Token acquired");
 
       await createAuthenticatedApi.get("/me", {
         headers: {
