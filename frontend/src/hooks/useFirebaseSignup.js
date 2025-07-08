@@ -10,16 +10,27 @@ export function useFirebaseSignup() {
   const signup = async ({ email, password }) => {
     setLoading(true);
     setError(null);
+
     try {
+      console.log("[Signup] Creating Firebase user...");
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
 
-      const idToken = await auth.currentUser?.getIdToken(true);
+      if (!auth.currentUser) {
+        throw new Error("[Signup] User not found after authentication");
+      }
 
-      await createAuthenticatedApi.get("/me", {
+      const idToken = await auth.currentUser?.getIdToken(true);
+      console.log("[Signup] Firebase ID token acquired");
+
+      console.log("[Signup] Calling backend to register user...");
+      const api = createAuthenticatedApi("/auth");
+      const response = await api.get("/me", {
         headers: {
           "X-User-Signup": "true",
         },
       });
+
+      console.log("[Signup] Backend response:", response.data);
 
       return {
         token: idToken,
@@ -27,7 +38,7 @@ export function useFirebaseSignup() {
       };
     } catch (err) {
       setError(err);
-      console.error("Firebase signup failed:", err);
+      console.error("[Signup] Error during signup process:", err);
       return null;
     } finally {
       setLoading(false);

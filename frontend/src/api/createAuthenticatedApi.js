@@ -19,17 +19,25 @@ export const createAuthenticatedApi = (baseURL) => {
 
   api.interceptors.request.use(
     async (config) => {
-      const token = await auth.currentUser?.getIdToken();
-      if (token) {
+      const user = auth.currentUser;
+
+      if (!user) {
+        console.warn("[API] No authenticated user. Cannot attach token.");
+        return config;
+      }
+
+      try {
+        const token = await user.getIdToken();
         config.headers.Authorization = `Bearer ${token}`;
         console.log("[API] Authorization header attached");
-      } else {
-        console.warn("[API] No token found. Are you logged in?");
+      } catch (tokenError) {
+        console.error("[API] Failed to get ID token:", tokenError);
       }
+
       return config;
     },
     (error) => {
-      console.error(`[API] Interceptor error for ${baseURL}:`, error);
+      console.error(`[API] Request interceptor error for ${baseURL}:`, error);
       return Promise.reject(error);
     }
   );
