@@ -8,6 +8,7 @@ import TrackExercise from "../pages/TrackExercise";
 import Statistics from "../pages/Statistics";
 import Journal from "../pages/journal/Journal";
 import Profile from "../pages/Profile";
+import Layout from "../components/Layout";
 
 export default function AppRoutes({
   isLoggedIn,
@@ -30,19 +31,19 @@ export default function AppRoutes({
           <Route element={<MainLayout onLogout={onLogout} />}>
             <Route
               path="/trackExercise"
-              element={<TrackExercise currentUser={currentUser} />}
+              element={<Layout><TrackExercise currentUser={currentUser} /></Layout>}
             />
             <Route
               path="/statistics"
-              element={<Statistics currentUser={currentUser} />}
+              element={<Layout><Statistics currentUser={currentUser} /></Layout>}
             />
             <Route
               path="/journal"
-              element={<Journal currentUser={currentUser} />}
+              element={<Layout><Journal currentUser={currentUser} /></Layout>}
             />
             <Route
               path="/profile"
-              element={<Profile currentUser={currentUser} />}
+              element={<Layout><Profile currentUser={currentUser} /></Layout>}
             />
             <Route path="/" element={<Navigate to="/trackExercise" />} />
           </Route>

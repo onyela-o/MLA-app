@@ -10,6 +10,7 @@ import { muiTheme } from "./styles/muiTheme";
 
 import { auth } from "./firebase";
 import { useAuthState } from "./hooks/useAuthState";
+import Layout from "./components/Layout";
 
 function App() {
   // Firebase controls auth state
@@ -23,12 +24,14 @@ function App() {
       <StyledThemeProvider theme={theme}>
         <GlobalStyle />
         <Router>
+          <Layout>
           <AppRoutes
             isLoggedIn={!!user}
             currentUser={user?.email || ""}
             onLogin={() => {}} 
             onLogout={() => auth.signOut()}
           />
+          </Layout>
         </Router>
       </StyledThemeProvider>
     </MuiThemeProvider>
