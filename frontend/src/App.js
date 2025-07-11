@@ -10,7 +10,7 @@ import { muiTheme } from "./styles/muiTheme";
 
 import { auth } from "./firebase";
 import { useAuthState } from "./hooks/useAuthState";
-import Layout from "./components/Layout";
+import Layout from "./components/Layout/Layout";
 
 function App() {
   // Firebase controls auth state

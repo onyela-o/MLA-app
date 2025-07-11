@@ -1,10 +1,8 @@
-// Layout.styles.js
-
 import styled from "styled-components";
 
 export const FloatingContainer = styled.div`
   position: fixed;
-  top: 16px;
+  top: 80px;
   right: 16px;
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(4px);
@@ -17,7 +15,7 @@ export const FloatingContainer = styled.div`
 `;
 
 export const ZoomButton = styled.button`
-  background: #b57edc; /* lilac */
+  background: #b57edc;
   color: #fff;
   border: none;
   padding: 6px 12px;
@@ -27,7 +25,7 @@ export const ZoomButton = styled.button`
   transition: background 0.2s ease;
 
   &:hover {
-    background: #a261c9; /* slightly darker lilac on hover */
+    background: #a261c9; 
   }
 `;
 

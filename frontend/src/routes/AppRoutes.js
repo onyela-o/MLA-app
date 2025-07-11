@@ -8,7 +8,7 @@ import TrackExercise from "../pages/TrackExercise";
 import Statistics from "../pages/Statistics";
 import Journal from "../pages/journal/Journal";
 import Profile from "../pages/Profile";
-import Layout from "../components/Layout";
+import Layout from "../components/Layout/Layout";
 
 export default function AppRoutes({
   isLoggedIn,
