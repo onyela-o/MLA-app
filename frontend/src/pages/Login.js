@@ -3,23 +3,22 @@ import { Form, Alert } from "react-bootstrap";
 import Button from "../components/Button";
 import { Link } from "react-router-dom";
 import AuthFormLayout from "../components/AuthFormLayout";
-import { useLogin } from "../hooks/useLogin";
+import { useFirebaseLogin } from "../hooks/useFirebaseLogin";
 
 const Login = ({ onLogin }) => {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const { login } = useLogin();
+  const { login } = useFirebaseLogin();
 
   const handleLogin = async (e) => {
     e.preventDefault();
 
     try {
-      const data = await login({ username, password });
-
-      if (data) {
-        onLogin(username);
+      const result = await login({ email, password });
+      if (result) {
+        onLogin(result.email);
       } else {
         setError("Invalid credentials");
       }
@@ -33,13 +32,13 @@ const Login = ({ onLogin }) => {
       {error && <Alert variant="danger">{error}</Alert>}
 
       <Form onSubmit={handleLogin}>
-        <Form.Group controlId="formUsername" className="mb-3">
-          <Form.Label>Username</Form.Label>
+        <Form.Group controlId="formEmail" className="mb-3">
+          <Form.Label>Email</Form.Label>
           <Form.Control
-            type="text"
-            placeholder="Enter username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            type="email"
+            placeholder="Enter email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
           />
         </Form.Group>
