@@ -2,10 +2,10 @@ import React, { useState } from "react";
 import { Form, Alert } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import Button from "../components/Button";
+import { GoogleAuthButton } from "../components/GoogleAuthButton";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseSignup } from "../hooks/useFirebaseSignup";
-import { GoogleAuthButton } from "../components/GoogleAuthButton";
-import { useHandleGoogleLogin } from "../hooks/useHandleGoogleLogin";
+import { useHandleGoogleAuth } from "../hooksuseHandleGoogleAuth";
 
 const Signup = ({ onSignup }) => {
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -35,7 +35,7 @@ const Signup = ({ onSignup }) => {
     }
   };
 
-  const handleGoogleLogin = useHandleGoogleLogin({ onSignup, setError });
+  const handleGoogleSignup = useHandleGoogleAuth({ mode: "signup", onSuccess: onSignup, setError });
 
   return (
     <AuthFormLayout title="Sign Up">
@@ -71,7 +71,7 @@ const Signup = ({ onSignup }) => {
         </Button>
       </Form>
 
-      <GoogleAuthButton onClick={handleGoogleLogin} />
+      <GoogleAuthButton onClick={handleGoogleSignup} />
 
       <p className="mt-3 text-center">
         Already have an account? <Link to="/login">Login</Link>

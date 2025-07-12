@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Form, Alert } from "react-bootstrap";
 import Button from "../components/Button";
+import { GoogleAuthButton } from "../components/GoogleAuthButton";
 import { Link } from "react-router-dom";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseLogin } from "../hooks/useFirebaseLogin";
-import { GoogleAuthButton } from "../components/GoogleAuthButton";
-import { useHandleGoogleLogin } from "../hooks/useHandleGoogleLogin";
+import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";
 
 const Login = ({ onLogin }) => {
   const [email, setEmail] = useState("");
@@ -29,7 +29,7 @@ const Login = ({ onLogin }) => {
     }
   };
 
-  const handleGoogleLogin = useHandleGoogleLogin({ onLogin, setError });
+  const handleGoogleLogin = useHandleGoogleAuth({ mode: "login", onSuccess: onLogin, setError });
 
   return (
     <AuthFormLayout title="Login">

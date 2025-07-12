@@ -1,33 +1,32 @@
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../firebase";
-import api from "../api/api";
+import { createAuthenticatedApi } from "../api/createAuthenticatedApi";
 
 export function useGoogleLogin() {
   const login = async () => {
     const provider = new GoogleAuthProvider();
+    const api = createAuthenticatedApi("/auth"); // create authenticated axios instance
 
     try {
+      console.log("[GoogleLogin] Starting sign-in with popup...");
       const result = await signInWithPopup(auth, provider);
-      const idToken = await result.user.getIdToken();
 
-      const isNewUser = result._tokenResponse?.isNewUser;
-      console.log("Google user:", result.user.email, "| New user:", isNewUser);
+      const idToken = await result.user.getIdToken(true);
+      console.log("[GoogleLogin] Firebase ID token acquired");
 
-      if (isNewUser) {
-        await api.get("/me", {
-          headers: {
-            "X-User-Signup": "true",
-          },
-        });
+      const response = await api.get("/me");
+      if (response.status === 200) {
+        console.log("[GoogleLogin] Backend login confirmed");
+      } else {
+        console.warn("[GoogleLogin] Unexpected backend response status:", response.status);
       }
 
       return {
         token: idToken,
         email: result.user.email,
-        isNewUser,
       };
     } catch (err) {
-      console.error("Google sign-in failed:", err);
+      console.error("[GoogleLogin] Error:", err);
       return null;
     }
   };
