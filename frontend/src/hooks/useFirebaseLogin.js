@@ -19,7 +19,9 @@ export function useFirebaseLogin() {
         throw new Error("[Login] User not found after authentication");
       }
 
-      const idToken = await userCredential.user.getIdToken();
+      // Refresh the ID token to ensure we get the latest token after login/signup.
+      // Avoids stale tokens and ensures backend gets a fresh, valid token.
+      const idToken = await auth.currentUser?.getIdToken(true);
       console.log("[Login] Firebase ID token acquired");
 
       console.log("[Login] Calling backend to validate token...");
