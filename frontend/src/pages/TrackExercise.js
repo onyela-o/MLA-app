@@ -22,7 +22,7 @@ const TrackExercise = ({ currentUser }) => {
   const onSubmit = async (e) => {
     e.preventDefault();
 
-    if (state.exerciseType === "Other" && customExerciseType.trim() === "") {
+    if (state.exerciseType.toLowerCase() === "other" && customExerciseType.trim() === "") {
       setMessage("Please enter a custom activity name.");
       setTimeout(() => setMessage(""), 3000);
       return;
@@ -41,7 +41,7 @@ const TrackExercise = ({ currentUser }) => {
     const dataToSubmit = {
       username: currentUser,
       exerciseType:
-        state.exerciseType === "Other"
+        state.exerciseType.toLowerCase() === "other"
           ? customExerciseType.trim()
           : state.exerciseType,
       description: state.description.trim(),
@@ -70,11 +70,12 @@ const TrackExercise = ({ currentUser }) => {
   };
 
   const handleSelect = (exerciseId) => {
+    const normalised = exerciseId.trim().toLowerCase();
     setState((prev) => ({
       ...prev,
-      exerciseType: exerciseId,
+      exerciseType: normalised,
     }));
-    if (exerciseId !== "other") {
+    if (normalised !== "other") {
       setCustomExerciseType("");
     }
   };
@@ -98,11 +99,13 @@ const TrackExercise = ({ currentUser }) => {
               <Icon />
             </IconButton>
           ))}
-          {state.exerciseType === "Other" && (
+          {state.exerciseType === "other" && (
             <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
-              <Form.Label>Enter a custom activity type:</Form.Label>
+              <Form.Label htmlFor="customType">Enter a custom activity type:</Form.Label>
               <Form.Control
                 type="text"
+                id="customType"
+                placeholder="e.g. dance"
                 value={customExerciseType}
                 onChange={(e) => {
                   const input = e.target.value;
@@ -140,7 +143,12 @@ const TrackExercise = ({ currentUser }) => {
           Save activity
         </Button>
       </Form>
-      {message && <p style={{ color: "green" }}>{message}</p>}
+      {message && (
+      <p data-testid="feedback-message" style={{ color: "green" }}>
+    {message}
+  </p>
+)}
+
     </div>
   );
 };
