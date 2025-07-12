@@ -199,37 +199,38 @@ const TrackExercise = ({ currentUser }) => {
             }
           />
         </Form.Group>
-
-        <Form.Group
-          controlId="duration"
-          style={{ marginBottom: "40px" }}
-        >
+            <Form.Group
+              controlId="duration"
+              style={{ marginBottom: "40px" }}
+            >
           <Form.Label>Duration (in minutes):</Form.Label>
-          <Form.Control
-            type="number"
-            required
-            value={state.duration}
-            onChange={(e) =>
-              setState({ ...state, duration: e.target.value })
-            }
-          />
-          <VoiceRecognition
-            onResult={(text) => {
-              const numericValue = parseInt(text);
-              if (!isNaN(numericValue)) {
-                setState((prev) => ({
-                  ...prev,
-                  duration: numericValue,
-                }));
-              } else {
-                alert(
-                  "Could not recognize a numeric duration from your speech."
-                );
-              }
-            }}
-          />
-        </Form.Group>
-
+            <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+        <Form.Control
+          type="number"
+          required
+          value={state.duration}
+          onChange={(e) =>
+            setState({ ...state, duration: e.target.value })
+          }
+          style={{ flex: "1" }}
+        />
+        <VoiceRecognition
+          onResult={(text) => {
+          const numericValue = parseInt(text);
+          if (!isNaN(numericValue)) {
+            setState((prev) => ({
+              ...prev,
+              duration: numericValue,
+            }));
+          } else {
+            alert(
+              "Could not recognize a numeric duration from your speech."
+            );
+          }
+        }}
+      />
+    </div>
+    </Form.Group>
         <Button outlined type="submit">
           Save activity
         </Button>
