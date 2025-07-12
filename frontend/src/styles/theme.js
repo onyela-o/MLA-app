@@ -10,6 +10,12 @@ export const theme = {
     coral: "#FCB3AD",
     peach: "#FDEBC9",
     lavender: "#DED2F9",
+    text: '#333333',
+    chartBar: '#c99db1',
+    chartPalette: [
+      '#fb3486', '#f571ac', '#95849c', '#537bc4', '#c99db1',
+      '#fa0573', '#bdf2ee', '#58595b', '#8549ba',
+    ],
   },
   fonts: {
     base: "'Merriweather', serif",
