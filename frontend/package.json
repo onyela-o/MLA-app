@@ -44,6 +44,7 @@
   "jest": {
     "testEnvironment": "jsdom",
     "testEnvironmentOptions": {},
+    "setupFiles": ["<rootDir>/jest.setup.js"],
     "setupFilesAfterEnv": [
       "<rootDir>/src/setupTests.js"
     ],
