@@ -5,7 +5,7 @@ import Button from "../components/Button";
 import { GoogleAuthButton } from "../components/GoogleAuthButton";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseSignup } from "../hooks/useFirebaseSignup";
-import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";\
+import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";
 
 const Signup = ({ onSignup }) => {
   const [formData, setFormData] = useState({ email: "", password: "" });
