@@ -13,9 +13,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
- * This handles all the Custom Exceptions e.g. - When a user does not exist -
- * Same password as new password - JWT Handling - Request body has missing
- * fields
+ * This handles all the Custom Exceptions
+ * e.g. - When a user does not exist
+ *      - Same password as new password
+ *      - JWT Handling
+ *      - Request body has missing fields
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -31,7 +33,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(UserNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleUserNotFound(UserNotFoundException ex) {
-        logger.warn("User not found: {}", ex.getMessage());
+        logger.warn("User not found: {}", ex.getMessage()); // Or logger.info(...)
         ErrorResponse errorResponse = new ErrorResponse(ex.getMessage());
         return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
     }
@@ -48,13 +50,6 @@ public class GlobalExceptionHandler {
         logger.warn("Validation error(s): {}", allErrors);
         ErrorResponse errorResponse = new ErrorResponse(allErrors);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
-    }
-
-    @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity<ErrorResponse> handleIllegalState(IllegalStateException ex) {
-        logger.warn("Illegal state: {}", ex.getMessage());
-        ErrorResponse errorResponse = new ErrorResponse(ex.getMessage());
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponse);
     }
 
     @ExceptionHandler(Exception.class)

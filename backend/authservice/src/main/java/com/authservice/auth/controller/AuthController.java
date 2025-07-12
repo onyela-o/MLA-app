@@ -19,8 +19,8 @@ import com.authservice.auth.service.UserService;
 /**
  * Controller for authenticated user operations.
  * <p>
- * Exposes endpoints like {@code /me} to fetch the current user's profile based
- * on the verified Firebase token.
+ * Exposes endpoints like {@code /me} to fetch the current user's profile
+ * based on the verified Firebase token.
  */
 @RestController
 @CrossOrigin(origins = "*", allowedHeaders = "*")
@@ -34,7 +34,7 @@ public class AuthController {
 
     @GetMapping("/me")
     public ResponseEntity<UserResponseDTO> getCurrentUser(@AuthenticationPrincipal Jwt jwt,
-            @RequestHeader(value = "X-User-Signup", required = false) String signupHeader) {
+                                                        @RequestHeader(value = "X-User-Signup", required = false) String signupHeader) {
         String uid = jwt.getSubject();
         String email = jwt.getClaimAsString("email");
 
@@ -45,14 +45,12 @@ public class AuthController {
         User user;
         if (isSignup) {
             user = userService.syncUserFromFirebase(uid, email);
-            logger.info("[AuthController] User synced for signup: uid={}", uid);
         } else {
             user = userService.getUserByUid(uid);
-            logger.info("[AuthController] User retrieved for login: uid={}", uid);
         }
 
         UserResponseDTO response = new UserResponseDTO(
-                user.getId(), user.getUid(), user.getEmail(), user.getRole(), user.isOnboardingComplete()
+            user.getId(), user.getUid(), user.getEmail(), user.getRole(), user.isOnboardingComplete()
         );
 
         return ResponseEntity.ok(response);
