@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Button from "../components/Button";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseSignup } from "../hooks/useFirebaseSignup";
+import VoiceRecognition from "../components/VoiceRecognition";
 
 const Signup = ({ onSignup }) => {
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -32,6 +33,16 @@ const Signup = ({ onSignup }) => {
     }
   };
 
+  const cleanEmailSpeech = (text) => {
+    return text
+    .toLowerCase()
+    .replace(/\s+at\s+/g, "@")
+    .replace(/\s+dot\s+/g, ".")
+    .replace(/\s+/g, "")
+    .trim();
+  }
+
+
   return (
     <AuthFormLayout title="Sign Up">
       {error && <Alert variant="danger">{error}</Alert>}
@@ -39,26 +50,47 @@ const Signup = ({ onSignup }) => {
       <Form onSubmit={handleSignup}>
         <Form.Group controlId="formEmail" className="mb-3">
           <Form.Label>Email</Form.Label>
-          <Form.Control
-            type="email"
-            placeholder="Enter email"
-            name="email"
-            value={formData.email}
-            onChange={handleInputChange}
-            required
-          />
+          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            <Form.Control
+              type="email"
+              placeholder="Enter email"
+              name="email"
+              value={formData.email}
+              onChange={handleInputChange}
+              required
+            />
+            <VoiceRecognition
+              onResult={(text) => {
+                const cleanedText = cleanEmailSpeech(text);
+                setFormData((prev) => ({
+                  ...prev,
+                  email: cleanedText,
+                }));
+              }}
+            />
+          </div>
         </Form.Group>
 
         <Form.Group controlId="formPassword" className="mb-3">
           <Form.Label>Password</Form.Label>
-          <Form.Control
-            type="password"
-            placeholder="Password"
-            name="password"
-            value={formData.password}
-            onChange={handleInputChange}
-            required
-          />
+          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            <Form.Control
+              type="password"
+              placeholder="Password"
+              name="password"
+              value={formData.password}
+              onChange={handleInputChange}
+              required
+            />
+            <VoiceRecognition
+              onResult={(text) => {
+                setFormData((prev) => ({
+                  ...prev,
+                  password: text,
+                }));
+              }}
+            />
+          </div>
         </Form.Group>
 
         <Button type="submit" fullWidth size="medium">
@@ -74,3 +106,4 @@ const Signup = ({ onSignup }) => {
 };
 
 export default Signup;
+
