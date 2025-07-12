@@ -105,7 +105,8 @@ const Journal = ({ currentUser }) => {
       {exercises.length > 0 ? (
         exercises.map((exercise, index) => {
           const matchedExercise = exercisesConst.find(
-            (ex) => ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
+            (ex) =>
+              ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
           );
           const IconComponent = matchedExercise?.icon;
 
@@ -203,9 +204,3 @@ const Journal = ({ currentUser }) => {
 };
 
 export default Journal;
-
-
-
-
-
-

@@ -11,7 +11,20 @@ export function useApiRequest(configBuilder, apiInstance = createAuthenticatedAp
       setError(null);
 
       try {
-        const { method = "get", url, data, params, headers } = configBuilder(...args);
+        const config = configBuilder(...args);
+
+        if (typeof config.customRequest === "function") {
+          const result = await config.customRequest();
+          return result;
+        }
+
+        const {
+          method = "get",
+          url,
+          data,
+          params,
+          headers,
+        } = config;
 
         const response = await apiInstance.request({
           method,
@@ -35,4 +48,5 @@ export function useApiRequest(configBuilder, apiInstance = createAuthenticatedAp
 
   return { request, loading, error };
 }
+
 
