@@ -145,6 +145,43 @@ const TrackExercise = ({ currentUser }) => {
               <Icon />
             </IconButton>
           ))}
+           <VoiceRecognition
+  onResult={(text) => {
+    if (!text || !text.trim()) {
+      alert("No speech detected.");
+      return;
+    }
+
+    console.log("Heard exercise type:", text);
+
+    const spoken = text.trim().toLowerCase();
+
+    // Check if spoken matches any exercise
+    const matched = exercises.find((ex) =>
+      ex.name.toLowerCase() === spoken
+    );
+
+    if (matched) {
+      setState((prev) => ({
+        ...prev,
+        exerciseType: matched.id,
+      }));
+      setCustomExerciseType("");
+      setMessage(`Selected exercise: ${matched.name}`);
+      setTimeout(() => setMessage(""), 3000);
+    } else if (spoken === "other") {
+      setState((prev) => ({
+        ...prev,
+        exerciseType: "other",
+      }));
+      setMessage(`Selected: Other`);
+      setTimeout(() => setMessage(""), 3000);
+    } else {
+      alert(`No matching exercise found for "${text}".`);
+    }
+  }}
+/>
+
           {state.exerciseType === "other" && (
             <Form.Group
               controlId="customType"
