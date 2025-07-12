@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { createAuthenticatedApi } from "../api/createAuthenticatedApi";
 
-export function useApiRequest(configBuilder, apiInstance = createAuthenticatedApi) {
+export function useApiRequest(configBuilder, apiInstance = createAuthenticatedApi()) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -48,5 +48,6 @@ export function useApiRequest(configBuilder, apiInstance = createAuthenticatedAp
 
   return { request, loading, error };
 }
+
 
 
