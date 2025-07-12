@@ -8,12 +8,13 @@ const mockTrackExercise = jest.fn();
 
 jest.mock("../../hooks/useTrackExercise", () => ({
   __esModule: true,
-  default: () => ({
+  useTrackExercise: () => ({
     trackExercise: mockTrackExercise,
     loading: false,
     error: null,
   }),
 }));
+
 
 describe("TrackExercise Component", () => {
   const currentUser = "testUser";
@@ -33,12 +34,15 @@ describe("TrackExercise Component", () => {
   });
 
   test('shows custom input when "Other" option is selected', () => {
-    renderWithTheme(<TrackExercise currentUser={currentUser} />);
-    fireEvent.click(screen.getByRole("button", { name: /Other/i }));
-    expect(
-      screen.getByLabelText(/Enter a custom activity type/i)
-    ).toBeInTheDocument();
-  });
+  renderWithTheme(<TrackExercise currentUser={currentUser} />);
+  screen.debug()
+  fireEvent.click(screen.getByRole("button", { name: /Other/i }));
+
+  expect(
+    screen.getByLabelText(/Enter a custom activity type/i)
+  ).toBeInTheDocument();
+});
+
 
   test("submits a default exercise type", async () => {
     mockTrackExercise.mockResolvedValueOnce({
@@ -47,7 +51,7 @@ describe("TrackExercise Component", () => {
 
     renderWithTheme(<TrackExercise currentUser={currentUser} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /Running/i }));
+    fireEvent.click(screen.getByRole("button", { name: /running/i }));
     fireEvent.change(screen.getByLabelText(/Description/i), {
       target: { value: "Jogging in park" },
     });
@@ -61,7 +65,7 @@ describe("TrackExercise Component", () => {
       expect(mockTrackExercise).toHaveBeenCalledWith(
         expect.objectContaining({
           username: currentUser,
-          exerciseType: "Running",
+          exerciseType: "running",
           description: "Jogging in park",
           duration: 30,
         })
@@ -73,18 +77,28 @@ describe("TrackExercise Component", () => {
     ).toBeInTheDocument();
   });
 
-  test('shows an error if "Other" is selected but no custom input has been entered', async () => {
-    renderWithTheme(<TrackExercise currentUser={currentUser} />);
-    fireEvent.click(screen.getByRole("button", { name: /Other/i }));
-    fireEvent.change(screen.getByLabelText(/Description/i), {
-      target: { value: "Something fun" },
-    });
-    fireEvent.change(screen.getByLabelText(/Duration/i), {
-      target: { value: "20" },
-    });
+ test('shows an error if "Other" is selected but no custom input has been entered', async () => {
+  renderWithTheme(<TrackExercise currentUser={currentUser} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /Save activity/i }));
-
-    await screen.findByText(/Please enter a custom activity name./i);
+  fireEvent.click(screen.getByTitle("Other"));
+  await waitFor(() =>
+    expect(screen.getByLabelText(/Description/i)).toBeInTheDocument()
+  );
+  fireEvent.change(screen.getByLabelText(/Description/i), {
+    target: { value: "Brilliant jazz class" },
   });
+  fireEvent.change(screen.getByLabelText(/Duration/i), {
+    target: { value: "20" },
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: /Save activity/i }));
+
+  await waitFor(() => {
+    expect(screen.getByTestId("feedback-message")).toHaveTextContent(
+      /Please enter a custom activity name/i
+    );
+  });
+});
+
+
 });
