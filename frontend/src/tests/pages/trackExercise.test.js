@@ -81,8 +81,11 @@ describe("TrackExercise Component", () => {
   renderWithTheme(<TrackExercise currentUser={currentUser} />);
 
   fireEvent.click(screen.getByTitle("Other"));
+  await waitFor(() =>
+    expect(screen.getByLabelText(/Description/i)).toBeInTheDocument()
+  );
   fireEvent.change(screen.getByLabelText(/Description/i), {
-    target: { value: "Something fun" },
+    target: { value: "Brilliant jazz class" },
   });
   fireEvent.change(screen.getByLabelText(/Duration/i), {
     target: { value: "20" },

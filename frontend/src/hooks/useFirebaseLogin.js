@@ -1,0 +1,48 @@
+import { useState } from "react";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../firebase";
+import { createAuthenticatedApi } from "../api/createAuthenticatedApi";
+
+export function useFirebaseLogin() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const login = async ({ email, password }) => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      console.log("[Login] Signing in user with Firebase...");
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+
+      if (!auth.currentUser) {
+        throw new Error("[Login] User not found after authentication");
+      }
+
+      const idToken = await userCredential.user.getIdToken();
+      console.log("[Login] Firebase ID token acquired");
+
+      console.log("[Login] Calling backend to validate token...");
+      const api = createAuthenticatedApi("/auth");
+      const response = await api.get("/me");
+
+      if (response.status === 200) {
+        console.log("[Login] Backend login confirmed.");
+      } else {
+        console.warn("[Login] Unexpected backend status during login:", response.status);
+      }
+      return {
+        token: idToken,
+        email: userCredential.user.email,
+      };
+    } catch (err) {
+      setError(err);
+      console.error("[Login] Login failed:", err);
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return { login, loading, error };
+}

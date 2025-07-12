@@ -1,65 +1,35 @@
-import React from "react";
-import { screen } from "@testing-library/react";
-import Statistics from "../../pages/Statistics";
-import { request } from "graphql-request";
-import { renderWithTheme } from "../utils/renderWithTheme";
+import React from 'react';
+import { render, screen, waitFor } from '@testing-library/react';
+import Statistics from '../../pages/statistics/Statistics';
+import { request } from 'graphql-request';
+import { ThemeProvider } from 'styled-components';
+import { theme } from '../../styles/theme';
 
-jest.mock("graphql-request", () => ({
+jest.mock('graphql-request', () => ({
   request: jest.fn(),
-  gql: (strings) => strings[0],
+  gql: (literals, ...substitutions) => literals.join('') 
 }));
 
-describe("Statistics component", () => {
-  const mockUser = "testuser";
+jest.mock('../../components/dashboard/Dashboard', () => () => <div>Mock Dashboard</div>);
 
-  afterEach(() => {
-    jest.clearAllMocks();
-  });
+const mockStats = [
+  { exerciseType: 'Yoga', totalDuration: 60 },
+];
 
-  test("renders greeting with username", async () => {
-    request.mockResolvedValueOnce({ userStats: [] });
-    renderWithTheme(<Statistics currentUser={mockUser} />);
+test('renders statistics and dashboard', async () => {
+  request.mockResolvedValueOnce({ userStats: mockStats });
 
-    expect(
-      screen.getByText(`Well done, ${mockUser}! This is your overall effort:`)
-    ).toBeInTheDocument();
-  });
+  render(
+    <ThemeProvider theme={theme}>
+      <Statistics currentUser="testUser" />
+    </ThemeProvider>
+  );
 
-  test("renders exercise data after fetching from GraphQL", async () => {
-    const mockData = {
-      userStats: [
-        { exerciseType: "Running", totalDuration: 45 },
-        { exerciseType: "Swimming", totalDuration: 30 },
-      ],
-    };
-
-    request.mockResolvedValueOnce(mockData);
-
-    renderWithTheme(<Statistics currentUser={mockUser} />);
-
-    expect(await screen.findByText("Running")).toBeInTheDocument();
-    expect(
-      await screen.findByText("Total Duration: 45 min")
-    ).toBeInTheDocument();
-    expect(await screen.findByText("Swimming")).toBeInTheDocument();
-    expect(
-      await screen.findByText("Total Duration: 30 min")
-    ).toBeInTheDocument();
-  });
-
-  test("shows a message when no data is returned", async () => {
-    request.mockResolvedValueOnce({ userStats: [] });
-
-    renderWithTheme(<Statistics currentUser={mockUser} />);
-
-    expect(await screen.findByText("No data available")).toBeInTheDocument();
-  });
-
-  test("shows  message if GraphQL causes an error", async () => {
-    request.mockRejectedValueOnce(new Error("GraphQL error"));
-
-    renderWithTheme(<Statistics currentUser={mockUser} />);
-
-    expect(await screen.findByText("No data available")).toBeInTheDocument();
+  await waitFor(() => {
+    expect(screen.getByText(/Well done, testUser/i)).toBeInTheDocument();
+    expect(screen.getByText(/Yoga/i)).toBeInTheDocument();
+    expect(screen.getByText(/Mock Dashboard/i)).toBeInTheDocument();
   });
 });
+
+

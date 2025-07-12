@@ -1,11 +1,13 @@
 package com.authservice.auth.model.entity;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 @Data
 @NoArgsConstructor
@@ -14,9 +16,16 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class User {
 
     @Id
-    private String id;
-    @NotNull(message = "Username is required")
-    private String username;
+    private String id; // MongoDB document ID
+
     @NotNull
-    private String password;
+    private String uid; // Firebase UID
+
+    @Email
+    @NotNull
+    private String email; // Firebase email
+
+    private String role = "user"; // Default role: "user" or "admin", etc.
+
+    private boolean onboardingComplete = false; // Track if the user has completed onboarding/tutorial
 }

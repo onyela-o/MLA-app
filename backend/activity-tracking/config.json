@@ -1,9 +1,8 @@
 {
   "mongoUri": "mongodb://root:cfgmla23@mongodb:27017",
   "mongoDb": "activity",
-   "test": {
+  "test": {
     "mongoUri": "mongodb://localhost:27017",
     "mongoDb": "activity-test"
   }
 }
-  
