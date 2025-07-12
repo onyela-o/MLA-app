@@ -4,6 +4,17 @@ import Button from "../components/Button";
 import { Link } from "react-router-dom";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseLogin } from "../hooks/useFirebaseLogin";
+import VoiceRecognition from "../components/VoiceRecognition";
+import { cleanEmailVoiceToText } from "../helpers/cleanEmailSpeech";
+
+function cleanEmailSpeech(text) {
+  return text
+    .toLowerCase()
+    .replace(/\s+at\s+/g, "@")
+    .replace(/\s+dot\s+/g, ".")
+    .replace(/\s+/g, "")
+    .trim();
+}
 
 const Login = ({ onLogin }) => {
   const [email, setEmail] = useState("");
@@ -34,24 +45,39 @@ const Login = ({ onLogin }) => {
       <Form onSubmit={handleLogin}>
         <Form.Group controlId="formEmail" className="mb-3">
           <Form.Label>Email</Form.Label>
-          <Form.Control
-            type="email"
-            placeholder="Enter email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            <Form.Control
+              type="email"
+              placeholder="Enter email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            <VoiceRecognition
+              onResult={(text) => {
+                const cleaned = cleanEmailVoiceToText(text);
+                setEmail(cleaned);
+              }}
+            />
+          </div>
         </Form.Group>
 
         <Form.Group controlId="formPassword" className="mb-3">
           <Form.Label>Password</Form.Label>
-          <Form.Control
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            <Form.Control
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            <VoiceRecognition
+              onResult={(text) => {
+                setPassword(text);
+              }}
+            />
+          </div>
         </Form.Group>
 
         <Button type="submit" fullWidth size="medium">
@@ -67,3 +93,4 @@ const Login = ({ onLogin }) => {
 };
 
 export default Login;
+

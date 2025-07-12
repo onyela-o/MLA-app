@@ -5,6 +5,7 @@ import Button from "../components/Button";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseSignup } from "../hooks/useFirebaseSignup";
 import VoiceRecognition from "../components/VoiceRecognition";
+import { cleanEmailVoiceToText } from "../helpers/cleanEmailSpeech";
 
 const Signup = ({ onSignup }) => {
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -33,16 +34,6 @@ const Signup = ({ onSignup }) => {
     }
   };
 
-  const cleanEmailSpeech = (text) => {
-    return text
-    .toLowerCase()
-    .replace(/\s+at\s+/g, "@")
-    .replace(/\s+dot\s+/g, ".")
-    .replace(/\s+/g, "")
-    .trim();
-  }
-
-
   return (
     <AuthFormLayout title="Sign Up">
       {error && <Alert variant="danger">{error}</Alert>}
@@ -61,7 +52,7 @@ const Signup = ({ onSignup }) => {
             />
             <VoiceRecognition
               onResult={(text) => {
-                const cleanedText = cleanEmailSpeech(text);
+                const cleanedText = cleanEmailVoiceToText(text);
                 setFormData((prev) => ({
                   ...prev,
                   email: cleanedText,
