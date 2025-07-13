@@ -1,11 +1,11 @@
 import { useApiRequest } from "./useApiRequest";
 import activityTrackingApi from "../api/activityTrackingApi";
 
-export function useFitBit() {
+export function useConnectFitBit() {
   const { request, response, loading, error } = useApiRequest(
     (payload) => ({
       method: "get",
-      url: "/fitbit/test",
+      url: "/fitbit/connect",
       data: payload,
     }),
     activityTrackingApi
