@@ -8,6 +8,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useTrackExercise } from "../hooks/useTrackExercise";
 import { exercises } from "../consts/exercises";
+import { PageContainer } from "../components/PageContainer";
 
 const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
@@ -80,8 +81,8 @@ const TrackExercise = ({ currentUser }) => {
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "auto" }}>
-      <h3 style={{ marginBottom: "30px" }}>Track exercise</h3>
+    <PageContainer>
+      <h3>Track exercise</h3>
       <Form onSubmit={onSubmit} style={{ maxWidth: "400px", margin: "auto" }}>
         <Form.Group controlId="formDate" className="form-margin">
           <Form.Label>Date:</Form.Label>
@@ -101,6 +102,23 @@ const TrackExercise = ({ currentUser }) => {
               </IconButton>
             </Tooltip>
           ))}
+          {state.exerciseType === "other" && (
+            <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
+              <Form.Label htmlFor="customType">Enter a custom activity type:</Form.Label>
+              <Form.Control
+                type="text"
+                id="customType"
+                placeholder="e.g. dance"
+                value={customExerciseType}
+                onChange={(e) => {
+                  const input = e.target.value;
+                  const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
+                  setCustomExerciseType(capitalized);
+                }}
+                required
+              />
+            </Form.Group>
+          )}
         </div>
 
         {state.exerciseType === "other" && (
@@ -146,13 +164,12 @@ const TrackExercise = ({ currentUser }) => {
           Save activity
         </Button>
       </Form>
-
       {message && (
         <p data-testid="feedback-message" style={{ color: "green" }}>
           {message}
         </p>
       )}
-    </div>
+    </PageContainer>
   );
 };
 
