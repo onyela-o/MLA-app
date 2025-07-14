@@ -8,11 +8,9 @@ import { ThemeProvider as StyledThemeProvider } from "styled-components";
 import { muiTheme } from "./styles/muiTheme";
 
 import { auth } from "./firebase";
-import { useValidatedAuth } from "./hooks/useValidatedAuth";
 
 function App() {
-  const { user, loading } = useValidatedAuth();
-
+  const { user, loading } = useAuthState();
   if (loading) return <div style={{ textAlign: "center", marginTop: "4rem" }}>Loading...</div>;
 
   return (
