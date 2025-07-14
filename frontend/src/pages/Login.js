@@ -13,6 +13,7 @@ const Login = ({ onLogin }) => {
   const [error, setError] = useState("");
 
   const { login } = useFirebaseLogin();
+  const googleAuthHandler = useHandleGoogleAuth({ mode: "login", onSuccess: onLogin, setError });
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -29,7 +30,12 @@ const Login = ({ onLogin }) => {
     }
   };
 
-  const handleGoogleLogin = useHandleGoogleAuth({ mode: "login", onSuccess: onLogin, setError });
+  const handleGoogleLogin = async () => {
+    const result = await googleAuthHandler();
+    if (result) {
+      onLogin(result.email);
+    }
+  };
 
   return (
     <AuthFormLayout title="Login">

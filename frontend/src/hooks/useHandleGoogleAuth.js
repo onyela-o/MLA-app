@@ -12,12 +12,14 @@ export function useHandleGoogleAuth({ mode = "login", onSuccess, setError }) {
       const result = mode === "signup" ? await signup() : await login();
 
       if (result?.email) {
-        onSuccess(result.email);
+        return result;
       } else {
         setError?.("Google authentication failed");
+        return null;
       }
     } catch {
       setError?.("Google authentication failed");
+      return null;
     }
   };
 

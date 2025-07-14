@@ -21,16 +21,18 @@ export function useGoogleSignup() {
 
       if (response.status === 200) {
         console.log("[GoogleSignup] Backend user registration confirmed");
+        return {
+          token: idToken,
+          email: result.user.email,
+        };
       } else {
         console.warn("[GoogleSignup] Unexpected backend response status:", response.status);
+        await auth.signOut();
+        return null;
       }
-
-      return {
-        token: idToken,
-        email: result.user.email,
-      };
     } catch (err) {
       console.error("[GoogleSignup] Error:", err);
+      await auth.signOut();
       return null;
     }
   };

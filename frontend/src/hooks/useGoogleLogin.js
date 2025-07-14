@@ -17,16 +17,22 @@ export function useGoogleLogin() {
       const response = await api.get("/me");
       if (response.status === 200) {
         console.log("[GoogleLogin] Backend login confirmed");
+        return {
+          token: idToken,
+          email: result.user.email,
+        };
       } else {
         console.warn("[GoogleLogin] Unexpected backend response status:", response.status);
+        await auth.signOut();
+        return null;
       }
-
-      return {
-        token: idToken,
-        email: result.user.email,
-      };
     } catch (err) {
-      console.error("[GoogleLogin] Error:", err);
+      if (err.response) {
+        console.warn("[GoogleLogin] Backend responded with error status:", err.response.status);
+      } else {
+        console.error("[GoogleLogin] Error:", err.message);
+      }
+      await auth.signOut();
       return null;
     }
   };

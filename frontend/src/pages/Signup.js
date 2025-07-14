@@ -12,6 +12,7 @@ const Signup = ({ onSignup }) => {
   const [error, setError] = useState("");
 
   const { signup } = useFirebaseSignup();
+  const googleAuthHandler = useHandleGoogleAuth({ mode: "signup", onSuccess: onSignup, setError });
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -35,7 +36,12 @@ const Signup = ({ onSignup }) => {
     }
   };
 
-  const handleGoogleSignup = useHandleGoogleAuth({ mode: "signup", onSuccess: onSignup, setError });
+  const handleGoogleSignup = async () => {
+    const result = await googleAuthHandler();
+    if (!result) {
+      return;
+    }
+  };
 
   return (
     <AuthFormLayout title="Sign Up">

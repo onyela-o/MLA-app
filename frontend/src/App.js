@@ -10,13 +10,12 @@ import { muiTheme } from "./styles/muiTheme";
 
 import { auth } from "./firebase";
 import { useAuthState } from "./hooks/useAuthState";
+import { useValidatedAuth } from "./hooks/useValidatedAuth";
 
 function App() {
-  // Firebase controls auth state
-  const { user, loading } = useAuthState();
+  const { user, loading } = useValidatedAuth();
 
-  // TODO: add a component to display while Firebase is checking
-  if (loading) return null; 
+  if (loading) return <div style={{ textAlign: "center", marginTop: "4rem" }}>Loading...</div>;
 
   return (
     <MuiThemeProvider theme={muiTheme}>
@@ -26,7 +25,7 @@ function App() {
           <AppRoutes
             isLoggedIn={!!user}
             currentUser={user?.email || ""}
-            onLogin={() => {}} 
+            onLogin={() => {}}
             onLogout={() => auth.signOut()}
           />
         </Router>
