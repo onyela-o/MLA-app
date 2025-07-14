@@ -14,6 +14,10 @@ export const FloatingContainer = styled.div`
   z-index: 9999;
 `;
 
+export const ContrastContainer = styled(FloatingContainer)`
+  top: 140px;
+`;
+
 export const ZoomButton = styled.button`
   background: #b57edc;
   color: #fff;
@@ -25,11 +29,20 @@ export const ZoomButton = styled.button`
   transition: background 0.2s ease;
 
   &:hover {
-    background: #a261c9; 
+    background: #a261c9;
   }
 `;
 
 export const ZoomText = styled.span`
   font-size: 0.9rem;
   color: #333;
+`;
+
+export const ToggleButton = styled.button`
+  background-color: ${({ theme }) => theme.colors.primary};
+  color: ${({ theme }) => theme.colors.background};
+  border: none;
+  border-radius: 3px;
+  padding: ${({ theme }) => `${theme.spacing.xs} ${theme.spacing.md}`};
+  cursor: pointer;
 `;
