@@ -8,6 +8,7 @@ import { ThemeProvider as StyledThemeProvider } from "styled-components";
 import { muiTheme } from "./styles/muiTheme";
 
 import { auth } from "./firebase";
+import { useAuthState } from "./hooks/useAuthState";
 
 function App() {
   const { user, loading } = useAuthState();
