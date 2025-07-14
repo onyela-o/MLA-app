@@ -89,18 +89,95 @@ router.get("/sleep", async (req, res) => {
   const { user_id } = req.query;
   const accessToken = req.headers.authorization?.split(" ")[1];
 
+  const today = new Date();
+  today.setHours(0, 0, 0, 0); // reset time to midnight start of today
+
+  // Get yesterday date as the end of the range
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+
+  // Get 7 days before yesterday as afterDate
+  const sevenDaysBeforeYesterday = new Date(yesterday);
+  sevenDaysBeforeYesterday.setDate(yesterday.getDate() - 7);
+
+  const afterDate = sevenDaysBeforeYesterday.toISOString().slice(0, 10);
+
   try {
-    const fitbitRes = await axios.get(
-      `https://api.fitbit.com/1.2/user/${user_id}/sleep/list.json?afterDate=2020-05-01&sort=asc&offset=0&limit=1`,
+    const sleepResponse = await axios.get(
+      `https://api.fitbit.com/1.2/user/${user_id}/sleep/list.json`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+        params: {
+          afterDate,
+          sort: "asc",
+          offset: 0,
+          limit: 7,
+        },
+      }
+    );
+    res.json(sleepResponse.data.sleep);
+  } catch (err) {
+    console.error("Fitbit sleep fetch failed:", err.response?.data || err.message);
+    res.status(err.response?.status || 500).json({ error: err.message });
+  }
+});
+
+router.get("/goals", async (req, res) => {
+  const { user_id } = req.query;
+  const accessToken = req.headers.authorization?.split(" ")[1];
+  try {
+    const goalsResponse = await axios.get(
+      `https://api.fitbit.com/1/user/-/activities/goals/daily.json`,
       {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
       }
     );
-    res.json(fitbitRes.data);
+    res.json(goalsResponse.data);
   } catch (err) {
-    console.error("Fitbit sleep fetch failed:", err.response?.data || err.message);
+    console.error("Fitbit goals fetch failed:", err.response?.data || err.message);
+    res.status(err.response?.status || 500).json({ error: err.message });
+  }
+});
+
+router.get("/weekly-activity", async (req, res) => {
+  const accessToken = req.headers.authorization?.split(" ")[1];
+
+  // Calculate dates for last 7 days
+  const today = new Date();
+  const endDate = today.toISOString().slice(0, 10); // YYYY-MM-DD for today
+
+  const startDateObj = new Date(today);
+  startDateObj.setDate(today.getDate() - 6); // last 7 days includes today + 6 days before
+  const startDate = startDateObj.toISOString().slice(0, 10);
+
+  try {
+    const [stepsRes, floorsRes] = await Promise.all([
+      axios.get(
+        `https://api.fitbit.com/1/user/-/activities/steps/date/${startDate}/${endDate}.json`,
+        {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        }
+      ),
+      axios.get(
+        `https://api.fitbit.com/1/user/-/activities/floors/date/${startDate}/${endDate}.json`,
+        {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        }
+      ),
+    ]);
+
+    res.json({
+      steps: stepsRes.data["activities-steps"],
+      floors: floorsRes.data["activities-floors"],
+      startDate,
+      endDate,
+    });
+  } catch (err) {
+    console.error("Error fetching weekly activity:", err.response?.data || err.message);
     res.status(err.response?.status || 500).json({ error: err.message });
   }
 });

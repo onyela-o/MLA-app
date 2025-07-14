@@ -10,6 +10,10 @@ const FitBit = ({ currentUser }) => {
   const navigate = useNavigate();
   const [status, setStatus] = useState("awaiting_connection");
 
+  const [sleepData, setSleepData] = useState(null);
+  const [goalsData, setGoalsData] = useState(null);
+  const [activityData, setActivityData] = useState(null);
+
   const calledOnce = useRef(false); // 🔒 prevents duplicate token exchange
 
   const handleConnect = () => {
@@ -41,8 +45,35 @@ const FitBit = ({ currentUser }) => {
               headers: { Authorization: `Bearer ${access_token}` },
             });
             console.log("Sleep data response:", sleepResponse.data);
+            setSleepData(sleepResponse.data);
+            console.log("STATE SLEEP", sleepData);
           } catch (err) {
             console.error("Failed to fetch sleep data:", err.response?.data || err.message);
+          }
+
+          try {
+            const goalsResponse = await axios.get(`/exercises/fitbit/goals?user_id=${user_id}`, {
+              headers: { Authorization: `Bearer ${access_token}` },
+            });
+            console.log("Goal data response:", goalsResponse.data);
+            setGoalsData(goalsResponse.data);
+            console.log("STATE GOALS", goalsData);
+          } catch (err) {
+            console.error("Failed to fetch goal data:", err.response?.data || err.message);
+          }
+
+          try {
+            const weeklyActivityResponse = await axios.get(
+              `/exercises/fitbit/weekly-activity?user_id=${user_id}`,
+              {
+                headers: { Authorization: `Bearer ${access_token}` },
+              }
+            );
+            console.log("Weekly activity data response:", weeklyActivityResponse.data);
+            setActivityData(weeklyActivityResponse.data);
+            console.log("STATE ACTIVITY", activityData);
+          } catch (err) {
+            console.error("Failed to fetch activity data:", err.response?.data || err.message);
           }
 
           // Clean up query params from URL
@@ -57,7 +88,7 @@ const FitBit = ({ currentUser }) => {
 
   return (
     <PageContainer>
-      <Header>FitBit</Header>
+      <Header>Weekly FitBit Data</Header>
 
       {status === "connected" && <p>✅ Fitbit connected successfully!</p>}
       {status === "connecting" && <p>🔄 Connecting to Fitbit...</p>}
