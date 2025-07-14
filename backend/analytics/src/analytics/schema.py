@@ -95,25 +95,10 @@ class Query:
             for stat in stats
         ]
 
-@strawberry.type
-class Mutation:
-    @strawberry.mutation
-    def update_user_exercise(
-        self, username: str, exercise_type: str, new_duration: int
-    ) -> ExerciseSummary:
-        """Update the total duration for a specific exercise type for a user  ."""
-        username = username.lower()
-        exercise_type = exercise_type.lower()
-        
-        print("Updating:", username, exercise_type, new_duration)
 
-        stats_service = StatsService(ExerciseDB.get_exercises_collection())
 
-     
-        updated_summary = stats_service.update_exercise_duration(
-            username, exercise_type, new_duration
-        )
 
-        return ExerciseSummary.from_pydantic(
-            ExerciseSummaryModel(**updated_summary)
-        )
+
+
+
+
