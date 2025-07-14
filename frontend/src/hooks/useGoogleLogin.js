@@ -24,16 +24,17 @@ export function useGoogleLogin() {
       } else {
         console.warn("[GoogleLogin] Unexpected backend response status:", response.status);
         await auth.signOut();
-        return null;
+        return { error: "Your account isn't registered. Please sign-up first." };
       }
     } catch (err) {
-      if (err.response) {
+      await auth.signOut();
+      if (err.response?.status == 404) {
         console.warn("[GoogleLogin] Backend responded with error status:", err.response.status);
+        return { error: "Your account isn't registered. Please sign-up first." };
       } else {
         console.error("[GoogleLogin] Error:", err.message);
+        return { error: "Google authentication failed" };
       }
-      await auth.signOut();
-      return null;
     }
   };
 

@@ -14,7 +14,7 @@ export function useHandleGoogleAuth({ mode = "login", onSuccess, setError }) {
       if (result?.email) {
         return result;
       } else {
-        setError?.("Google authentication failed");
+        setError?.(result?.error || "Google authentication failed");
         return null;
       }
     } catch {

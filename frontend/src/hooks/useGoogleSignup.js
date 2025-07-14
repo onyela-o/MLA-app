@@ -28,12 +28,12 @@ export function useGoogleSignup() {
       } else {
         console.warn("[GoogleSignup] Unexpected backend response status:", response.status);
         await auth.signOut();
-        return null;
+        return { error: "Failed to register your account. Please try again." };
       }
     } catch (err) {
       console.error("[GoogleSignup] Error:", err);
       await auth.signOut();
-      return null;
+      return { error: "Google sign-up failed. Please try again." };
     }
   };
 
