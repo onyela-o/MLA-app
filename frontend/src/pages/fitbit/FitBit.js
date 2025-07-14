@@ -1,0 +1,103 @@
+import React, { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Header } from "../../components/Header";
+import { PageContainer } from "../../components/PageContainer";
+import Button from "../../components/Button";
+import axios from "axios";
+import DailyGoals from "./DailyGoals";
+import TodayTotal from "./TodayTotal";
+import WeeklyAverage from "./WeeklyAverage";
+import { Box } from "@mui/material";
+
+const FitBit = ({ currentUser }) => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [status, setStatus] = useState("awaiting_connection");
+
+  const [sleepData, setSleepData] = useState(null);
+  const [goalsData, setGoalsData] = useState(null);
+  const [activityData, setActivityData] = useState(null);
+
+  const calledOnce = useRef(false); // 🔒 prevents duplicate token exchange
+
+  const handleConnect = () => {
+    window.location.href = "/exercises/fitbit/connect";
+  };
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const code = params.get("code");
+    const state = params.get("state");
+
+    if (code && state && !calledOnce.current) {
+      calledOnce.current = true;
+      setStatus("connecting");
+
+      axios
+        .post("/exercises/fitbit/token", { code, state })
+        .then(async (res) => {
+          const { access_token, user_id } = res.data;
+
+          try {
+            const [sleepRes, goalsRes, activityRes] = await Promise.all([
+              axios.get(`/exercises/fitbit/sleep?user_id=${user_id}`, {
+                headers: { Authorization: `Bearer ${access_token}` },
+              }),
+              axios.get(`/exercises/fitbit/goals?user_id=${user_id}`, {
+                headers: { Authorization: `Bearer ${access_token}` },
+              }),
+              axios.get(`/exercises/fitbit/weekly-activity?user_id=${user_id}`, {
+                headers: { Authorization: `Bearer ${access_token}` },
+              }),
+            ]);
+
+            setSleepData(sleepRes.data);
+            setGoalsData(goalsRes.data);
+            setActivityData(activityRes.data);
+            setStatus("connected");
+          } catch (err) {
+            console.error("❌ Error fetching Fitbit data:", err.response?.data || err.message);
+            setStatus("error");
+          }
+        })
+        .catch((err) => {
+          console.error("❌ Fitbit token exchange failed:", err);
+          setStatus("error");
+        });
+    }
+  }, [location.search]);
+
+  // ✅ Clean URL after all data is loaded
+  useEffect(() => {
+    if (sleepData && goalsData && activityData) {
+      navigate("/fitbit", { replace: true });
+    }
+  }, [sleepData, goalsData, activityData, navigate]);
+
+  return (
+    <PageContainer>
+      <Header>Weekly FitBit Data</Header>
+
+      {status === "connected" && <p>✅ Fitbit connected successfully!</p>}
+      {status === "connecting" && <p>🔄 Connecting to Fitbit...</p>}
+      {status === "error" && <p>❌ Something went wrong. Please try again.</p>}
+      {status === "awaiting_connection" && (
+        <Button onClick={handleConnect}>Get the latest data from your FitBit Account</Button>
+      )}
+      <Box
+        sx={{
+          display: "flex",
+          gap: 2, // space between cards
+          flexWrap: "wrap", // allows wrapping on small screens
+          justifyContent: "start", // aligns left, or use center
+        }}
+      >
+        {goalsData && <DailyGoals goals={goalsData.goals} />}
+        {activityData && <TodayTotal goals={activityData.goals} />}
+        {activityData && <WeeklyAverage goals={activityData.goals} />}
+      </Box>
+    </PageContainer>
+  );
+};
+
+export default FitBit;

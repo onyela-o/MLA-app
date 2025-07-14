@@ -11,7 +11,7 @@ import TrackExercise from "../pages/TrackExercise";
 import Statistics from "../pages/statistics/Statistics";
 import Journal from "../pages/journal/Journal";
 import Profile from "../pages/Profile";
-import FitBit from "../pages/FitBit";
+import FitBit from "../pages/fitbit/FitBit";
 
 export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }) {
   return (
