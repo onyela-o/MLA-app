@@ -38,8 +38,8 @@ const Signup = ({ onSignup }) => {
 
   const handleGoogleSignup = async () => {
     const result = await googleAuthHandler();
-    if (!result) {
-      return;
+    if (result) {
+      onSignup(result.email);
     }
   };
 
