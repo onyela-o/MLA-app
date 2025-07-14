@@ -23,7 +23,7 @@ export const defaultTheme = {
       "#8549ba",
     ],
   },
-  fonts: { base: "'Merriweather', serif" },
+  fonts: { base: "'Lexend', 'Arial', sans-serif" },
   spacing: { xs: "4px", sm: "10px", md: "20px", lg: "40px" },
   borderRadius: "5px",
 };
