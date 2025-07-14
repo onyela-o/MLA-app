@@ -3,6 +3,7 @@ import { Form } from "react-bootstrap";
 import Button from "../components/Button";
 import "bootstrap/dist/css/bootstrap.min.css";
 import IconButton from "@mui/material/IconButton";
+import Tooltip from "@mui/material/Tooltip";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useTrackExercise } from "../hooks/useTrackExercise";
@@ -22,7 +23,10 @@ const TrackExercise = ({ currentUser }) => {
   const onSubmit = async (e) => {
     e.preventDefault();
 
-    if (state.exerciseType.toLowerCase() === "other" && customExerciseType.trim() === "") {
+    if (
+      state.exerciseType.toLowerCase() === "other" &&
+      customExerciseType.trim() === ""
+    ) {
       setMessage("Please enter a custom activity name.");
       setTimeout(() => setMessage(""), 3000);
       return;
@@ -48,6 +52,8 @@ const TrackExercise = ({ currentUser }) => {
       duration: Number(state.duration),
       date: state.date.toISOString(),
     };
+
+    console.log(dataToSubmit);
 
     if (!dataToSubmit.exerciseType) {
       alert("Missing exercise type!");
@@ -93,31 +99,38 @@ const TrackExercise = ({ currentUser }) => {
             dateFormat="yyyy/MM/dd"
           />
         </Form.Group>
+
         <div style={{ marginBottom: "20px" }}>
           {exercises.map(({ id, name, icon: Icon }) => (
-            <IconButton key={id} onClick={() => handleSelect(id)} title={name}>
-              <Icon />
-            </IconButton>
+            <Tooltip key={id} title={name}>
+              <IconButton onClick={() => handleSelect(id)}>
+                <Icon />
+              </IconButton>
+            </Tooltip>
           ))}
-          {state.exerciseType === "other" && (
-            <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
-              <Form.Label htmlFor="customType">Enter a custom activity type:</Form.Label>
-              <Form.Control
-                type="text"
-                id="customType"
-                placeholder="e.g. dance"
-                value={customExerciseType}
-                onChange={(e) => {
-                  const input = e.target.value;
-                  const capitalized =
-                    input.charAt(0).toUpperCase() + input.slice(1);
-                  setCustomExerciseType(capitalized);
-                }}
-                required
-              />
-            </Form.Group>
-          )}
         </div>
+
+        {state.exerciseType === "other" && (
+          <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
+            <Form.Label htmlFor="customType">
+              Enter a custom activity type:
+            </Form.Label>
+            <Form.Control
+              type="text"
+              id="customType"
+              placeholder="e.g. dance"
+              value={customExerciseType}
+              onChange={(e) => {
+                const input = e.target.value;
+                const capitalized =
+                  input.charAt(0).toUpperCase() + input.slice(1);
+                setCustomExerciseType(capitalized);
+              }}
+              required
+            />
+          </Form.Group>
+        )}
+
         <Form.Group controlId="description" style={{ marginBottom: "20px" }}>
           <Form.Label>Description:</Form.Label>
           <Form.Control
@@ -130,25 +143,29 @@ const TrackExercise = ({ currentUser }) => {
             }
           />
         </Form.Group>
+
         <Form.Group controlId="duration" style={{ marginBottom: "40px" }}>
           <Form.Label>Duration (in minutes):</Form.Label>
           <Form.Control
             type="number"
             required
             value={state.duration}
-            onChange={(e) => setState({ ...state, duration: e.target.value })}
+            onChange={(e) =>
+              setState({ ...state, duration: e.target.value })
+            }
           />
         </Form.Group>
+
         <Button outlined type="submit">
           Save activity
         </Button>
       </Form>
-      {message && (
-      <p data-testid="feedback-message" style={{ color: "green" }}>
-    {message}
-  </p>
-)}
 
+      {message && (
+        <p data-testid="feedback-message" style={{ color: "green" }}>
+          {message}
+        </p>
+      )}
     </div>
   );
 };

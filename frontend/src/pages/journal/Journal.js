@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from "react";
 import moment from "moment";
-import { request, gql } from "graphql-request";
 import SentimentDissatisfiedIcon from "@mui/icons-material/SentimentDissatisfied";
-import config from "../../config/config";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import { useMediaQuery, useTheme } from "@mui/material";
+import TextField from "@mui/material/TextField";
+import InputAdornment from "@mui/material/InputAdornment";
+
 import Button from "../../components/Button";
 import { exercises as exercisesConst } from "../../consts/exercises";
-import { useMediaQuery, useTheme } from "@mui/material";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import { formatDateRange } from "../../consts/dateFormats";
 import {
   JournalContainer,
   DateNav,
@@ -18,63 +20,63 @@ import {
   ExerciseTitle,
   Duration,
   NoData,
+  FormField,
 } from "./Journal.styles";
-import { formatDateRange } from "../../consts/dateFormats";
+
+import { useFetchExercises } from "../../hooks/useFetchExercises";
+import { useUpdateExercise } from "../../hooks/useUpdateExercise";
 
 const Journal = ({ currentUser }) => {
-  const [startDate, setStartDate] = useState(moment().startOf("week").toDate());
-  const [endDate, setEndDate] = useState(moment().endOf("week").toDate());
+  const [startDate, setStartDate] = useState(moment().startOf("isoWeek").toDate());
+  const [endDate, setEndDate] = useState(moment().endOf("isoWeek").toDate());
   const [exercises, setExercises] = useState([]);
+
+  const { fetchExercises, loading: fetchLoading, error: fetchError } = useFetchExercises();
+  const { updateExercise, loading: updateLoading, error: updateError } = useUpdateExercise();
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const fetchExercises = async () => {
-    const query = gql`
-      query GetWeeklyStats(
-        $username: String!
-        $startDate: String!
-        $endDate: String!
-      ) {
-        weeklyUserStats(
-          username: $username
-          startDate: $startDate
-          endDate: $endDate
-        ) {
-          exerciseType
-          totalDuration
-        }
-      }
-    `;
-
-    try {
-      const variables = {
-        username: currentUser,
-        startDate: moment(startDate).format("YYYY-MM-DD"),
-        endDate: moment(endDate).format("YYYY-MM-DD"),
-      };
-
-      const data = await request(`${config.apiUrl}/stats/`, query, variables);
-      setExercises(data.weeklyUserStats);
-    } catch (error) {
-      setExercises([]);
-    }
-  };
-
   useEffect(() => {
-    fetchExercises();
+    const getExercises = async () => {
+      if (currentUser) {
+        const data = await fetchExercises(currentUser, startDate, endDate);
+        setExercises(data);
+      }
+    };
+
+    getExercises();
   }, [currentUser, startDate, endDate]);
 
   const goToPreviousWeek = () => {
-    setStartDate(
-      moment(startDate).subtract(1, "weeks").startOf("week").toDate()
-    );
-    setEndDate(moment(endDate).subtract(1, "weeks").endOf("week").toDate());
+    setStartDate(moment(startDate).subtract(1, "weeks").startOf("isoWeek").toDate());
+    setEndDate(moment(endDate).subtract(1, "weeks").endOf("isoWeek").toDate());
   };
 
   const goToNextWeek = () => {
-    setStartDate(moment(startDate).add(1, "weeks").startOf("week").toDate());
-    setEndDate(moment(endDate).add(1, "weeks").endOf("week").toDate());
+    setStartDate(moment(startDate).add(1, "weeks").startOf("isoWeek").toDate());
+    setEndDate(moment(endDate).add(1, "weeks").endOf("isoWeek").toDate());
+  };
+
+  const toggleEdit = (index) => {
+    const updated = [...exercises];
+    updated[index].isEditing = !updated[index].isEditing;
+    setExercises(updated);
+  };
+
+  const updateExerciseField = (index, field, value) => {
+    const updated = [...exercises];
+    updated[index][field] = value;
+    setExercises(updated);
+  };
+
+  const saveExercise = async (index) => {
+    const ex = exercises[index];
+    const success = await updateExercise(ex);
+
+    if (success) {
+      toggleEdit(index);
+    }
   };
 
   return (
@@ -82,12 +84,7 @@ const Journal = ({ currentUser }) => {
       <Header>Weekly Exercise Journal</Header>
 
       <DateNav>
-        <Button
-          outlined
-          size="small"
-          onClick={goToPreviousWeek}
-          aria-label="Previous week"
-        >
+        <Button outlined size="small" onClick={goToPreviousWeek}>
           {isMobile ? "←" : "← Previous"}
         </Button>
 
@@ -96,10 +93,15 @@ const Journal = ({ currentUser }) => {
           {formatDateRange(startDate, endDate)}
         </DateText>
 
-        <Button size="small" onClick={goToNextWeek} aria-label="Next week">
+        <Button size="small" onClick={goToNextWeek}>
           {isMobile ? "→" : "Next →"}
         </Button>
       </DateNav>
+
+      {fetchLoading && <p>Loading exercises...</p>}
+      {fetchError && <p style={{ color: "red" }}>Failed to fetch: {fetchError.message}</p>}
+      {updateError && <p style={{ color: "red" }}>Failed to update: {updateError.message}</p>}
+
       {exercises.length > 0 ? (
         exercises.map((exercise, index) => {
           const matchedExercise = exercisesConst.find(
@@ -109,26 +111,93 @@ const Journal = ({ currentUser }) => {
           const IconComponent = matchedExercise?.icon;
 
           return (
-            <Card key={index} index={index}>
+            <Card key={`${exercise._id}-${exercise.date}-${index}`} index={index}>
               <IconWrapper>
                 {IconComponent && <IconComponent fontSize="large" />}
               </IconWrapper>
               <Info>
-                <ExerciseTitle>
-                  {matchedExercise?.name ?? exercise.exerciseType}
-                </ExerciseTitle>
-                <Duration>{exercise.totalDuration} mins</Duration>
+                {exercise.isEditing ? (
+                  <>
+                    <FormField>
+                      <TextField
+                        label="Duration"
+                        type="number"
+                        fullWidth
+                        variant="outlined"
+                        size="small"
+                        value={isNaN(exercise.duration) ? "" : exercise.duration}
+                        placeholder={
+                          exercise.duration
+                            ? `${exercise.duration} minutes`
+                            : "Enter duration"
+                        }
+                        onChange={(e) =>
+                          updateExerciseField(
+                            index,
+                            "duration",
+                            e.target.value === ""
+                              ? ""
+                              : parseInt(e.target.value, 10)
+                          )
+                        }
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">mins</InputAdornment>
+                          ),
+                        }}
+                      />
+                    </FormField>
+                    <FormField>
+                      <TextField
+                        label="Description"
+                        fullWidth
+                        variant="outlined"
+                        size="small"
+                        value={exercise.description || ""}
+                        placeholder={
+                          exercise.description || "Enter description"
+                        }
+                        onChange={(e) =>
+                          updateExerciseField(index, "description", e.target.value)
+                        }
+                      />
+                    </FormField>
+                    <Button
+                      size="small"
+                      onClick={() => saveExercise(index)}
+                      disabled={updateLoading}
+                    >
+                      {updateLoading ? "Saving..." : "Save"}
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <ExerciseTitle>{matchedExercise?.name ?? exercise.exerciseType}</ExerciseTitle>
+                    <Duration>
+                      <strong>Duration:</strong> {exercise.duration} mins
+                    </Duration>
+                    <div>{moment(exercise.date).format("dddd, MMM D")}</div>
+                    {exercise.description && (
+                      <div>
+                        <strong>Description:</strong> {exercise.description}
+                      </div>
+                    )}
+                    <Button size="small" onClick={() => toggleEdit(index)}>
+                      Edit
+                    </Button>
+                  </>
+                )}
               </Info>
             </Card>
           );
         })
       ) : (
-        <NoData>
-          <SentimentDissatisfiedIcon
-            style={{ fontSize: "2rem", marginBottom: "0.5rem" }}
-          />
-          <div>No exercises found for this period.</div>
-        </NoData>
+        !fetchLoading && (
+          <NoData>
+            <SentimentDissatisfiedIcon style={{ fontSize: "2rem", marginBottom: "0.5rem" }} />
+            <div>No exercises found for this period.</div>
+          </NoData>
+        )
       )}
     </JournalContainer>
   );

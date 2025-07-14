@@ -15,6 +15,41 @@ import Profile from "../pages/Profile";
 export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }) {
   return (
     <Routes>
+      {!isLoggedIn ? (
+        <>
+          <Route element={<PublicLayout />}>
+            <Route path="/login" element={<Login onLogin={onLogin} />} />
+            <Route path="/signup" element={<Signup onSignup={onLogin} />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/login" />} />
+        </>
+      ) : (
+        <>
+          <Route element={<MainLayout onLogout={onLogout} />}>
+            <Route
+              path="/trackExercise"
+              element={<Layout><TrackExercise currentUser={currentUser} /></Layout>}
+            />
+            <Route
+              path="/statistics"
+              element={<Layout><Statistics currentUser={currentUser} /></Layout>}
+            />
+            <Route
+              path="/journal"
+              element={
+              <Journal currentUser={currentUser} />}
+              />
+              element={<Layout><Journal currentUser={currentUser} /></Layout>}
+            />
+            <Route
+              path="/profile"
+              element={<Layout><Profile currentUser={currentUser} /></Layout>}
+            />
+            <Route path="/" element={<Navigate to="/trackExercise" />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" />} />
+        </>
+      )}
       <Route element={<Layout />}>
         {!isLoggedIn ? (
           <>
