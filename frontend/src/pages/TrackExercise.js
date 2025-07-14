@@ -23,20 +23,13 @@ const TrackExercise = ({ currentUser }) => {
   const onSubmit = async (e) => {
     e.preventDefault();
 
-    if (
-      state.exerciseType.toLowerCase() === "other" &&
-      customExerciseType.trim() === ""
-    ) {
+    if (state.exerciseType.toLowerCase() === "other" && customExerciseType.trim() === "") {
       setMessage("Please enter a custom activity name.");
       setTimeout(() => setMessage(""), 3000);
       return;
     }
 
-    if (
-      !state.duration ||
-      isNaN(state.duration) ||
-      Number(state.duration) <= 0
-    ) {
+    if (!state.duration || isNaN(state.duration) || Number(state.duration) <= 0) {
       setMessage("A valid duration is required");
       setTimeout(() => setMessage(""), 3000);
       return;
@@ -87,8 +80,8 @@ const TrackExercise = ({ currentUser }) => {
   };
 
   return (
-    <div>
-      <h3>Track exercise</h3>
+    <div style={{ maxWidth: "400px", margin: "auto" }}>
+      <h3 style={{ marginBottom: "30px" }}>Track exercise</h3>
       <Form onSubmit={onSubmit} style={{ maxWidth: "400px", margin: "auto" }}>
         <Form.Group controlId="formDate" className="form-margin">
           <Form.Label>Date:</Form.Label>
@@ -112,9 +105,7 @@ const TrackExercise = ({ currentUser }) => {
 
         {state.exerciseType === "other" && (
           <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
-            <Form.Label htmlFor="customType">
-              Enter a custom activity type:
-            </Form.Label>
+            <Form.Label htmlFor="customType">Enter a custom activity type:</Form.Label>
             <Form.Control
               type="text"
               id="customType"
@@ -122,8 +113,7 @@ const TrackExercise = ({ currentUser }) => {
               value={customExerciseType}
               onChange={(e) => {
                 const input = e.target.value;
-                const capitalized =
-                  input.charAt(0).toUpperCase() + input.slice(1);
+                const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
                 setCustomExerciseType(capitalized);
               }}
               required
@@ -138,9 +128,7 @@ const TrackExercise = ({ currentUser }) => {
             rows={3}
             required
             value={state.description}
-            onChange={(e) =>
-              setState({ ...state, description: e.target.value })
-            }
+            onChange={(e) => setState({ ...state, description: e.target.value })}
           />
         </Form.Group>
 
@@ -150,9 +138,7 @@ const TrackExercise = ({ currentUser }) => {
             type="number"
             required
             value={state.duration}
-            onChange={(e) =>
-              setState({ ...state, duration: e.target.value })
-            }
+            onChange={(e) => setState({ ...state, duration: e.target.value })}
           />
         </Form.Group>
 

@@ -1,18 +1,18 @@
 import { createTheme } from "@mui/material/styles";
 
-export const makeMuiTheme = (colors) =>
+export const makeMuiTheme = (theme) =>
   createTheme({
     palette: {
       primary: {
-        main: colors.primary,
-        contrastText: colors.text,
+        main: theme.colors.primary,
+        contrastText: theme.colors.text,
       },
       background: {
-        default: colors.background,
-        paper: colors.surface,
+        default: theme.colors.background,
+        paper: theme.colors.surface,
       },
     },
     typography: {
-      fontFamily: colors.fonts?.base,
+      fontFamily: theme.fonts?.base || "'Lexend', 'Arial', sans-serif'",
     },
   });
