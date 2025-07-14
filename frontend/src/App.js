@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { BrowserRouter as Router } from "react-router-dom";
 import AppRoutes from "./routes/AppRoutes";
 import { GlobalStyle } from "./styles/GlobalStyle";
@@ -9,7 +8,6 @@ import { ThemeProvider as StyledThemeProvider } from "styled-components";
 import { muiTheme } from "./styles/muiTheme";
 
 import { auth } from "./firebase";
-import { useAuthState } from "./hooks/useAuthState";
 import { useValidatedAuth } from "./hooks/useValidatedAuth";
 
 function App() {
