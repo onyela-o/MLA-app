@@ -30,16 +30,22 @@ export function useFirebaseLogin() {
 
       if (response.status === 200) {
         console.log("[Login] Backend login confirmed.");
+        return {
+          token: idToken,
+          email: userCredential.user.email,
+        };
       } else {
         console.warn("[Login] Unexpected backend status during login:", response.status);
+        await auth.signOut();
+        return null;
       }
-      return {
-        token: idToken,
-        email: userCredential.user.email,
-      };
     } catch (err) {
-      setError(err);
-      console.error("[Login] Login failed:", err);
+      if (err.response) {
+        console.warn("[GoogleLogin] Backend responded with error status:", err.response.status);
+      } else {
+        console.error("[GoogleLogin] Error:", err.message);
+      }
+      await auth.signOut();
       return null;
     } finally {
       setLoading(false);
