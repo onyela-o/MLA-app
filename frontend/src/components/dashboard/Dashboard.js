@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useDateRangeStats } from '../../hooks/useDateRangeStats';
+import React, { useState } from "react";
+import { useDateRangeStats } from "../../hooks/useDateRangeStats";
 import {
   Chart,
   ArcElement,
@@ -8,8 +8,8 @@ import {
   LinearScale,
   Tooltip,
   Legend,
-} from 'chart.js';
-import moment from 'moment';
+} from "chart.js";
+import moment from "moment";
 
 import {
   DashboardContainer,
@@ -19,29 +19,29 @@ import {
   ChartWrapper,
   LoadingMessage,
   ErrorMessage,
-} from './Dashboard.styles';
+} from "./Dashboard.styles";
 
-import DoughnutChart from '../doughnutChart/DoughnutChart';
-import BarChart from '../barChart/BarChart';
+import DoughnutChart from "../doughnutChart/DoughnutChart";
+import BarChart from "../barChart/BarChart";
 
-import { Button, ButtonGroup } from '@mui/material';
+import { Button, ButtonGroup } from "@mui/material";
 
 Chart.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
 const Dashboard = ({ currentUser }) => {
-  const [selectedPeriod, setSelectedPeriod] = useState('thisWeek');
+  const [selectedPeriod, setSelectedPeriod] = useState("thisWeek");
   const { stats, loading, error, dateRange } = useDateRangeStats(currentUser, selectedPeriod);
 
   const getPeriodLabel = () => {
-    if (selectedPeriod === 'overall') return 'All-time stats';
-    return `${moment(dateRange.start).format('D MMMM')} to ${moment(dateRange.end).format('D MMMM')}`;
+    if (selectedPeriod === "overall") return "All-time stats";
+    return `${moment(dateRange.start).format("D MMMM")} to ${moment(dateRange.end).format("D MMMM")}`;
   };
 
   const periods = [
-    { key: 'thisWeek', label: 'This Week' },
-    { key: 'lastWeek', label: 'Last Week' },
-    { key: 'thisMonth', label: 'This Month' },
-    { key: 'overall', label: 'Overall' },
+    { key: "thisWeek", label: "This Week" },
+    { key: "lastWeek", label: "Last Week" },
+    { key: "thisMonth", label: "This Month" },
+    { key: "overall", label: "Overall" },
   ];
 
   if (loading) return <LoadingMessage>Loading...</LoadingMessage>;
@@ -57,7 +57,7 @@ const Dashboard = ({ currentUser }) => {
             <Button
               key={key}
               onClick={() => setSelectedPeriod(key)}
-              variant={selectedPeriod === key ? 'contained' : 'outlined'}
+              variant={selectedPeriod === key ? "contained" : "outlined"}
             >
               {label}
             </Button>
@@ -68,14 +68,10 @@ const Dashboard = ({ currentUser }) => {
 
         {stats.length > 0 ? (
           <ChartWrapper>
-            {selectedPeriod === 'overall' ? (
+            {selectedPeriod === "overall" ? (
               <DoughnutChart data={stats} width={500} height={500} />
             ) : (
-              <BarChart
-                data={stats}
-                startDate={dateRange.start}
-                endDate={dateRange.end}
-              />
+              <BarChart data={stats} startDate={dateRange.start} endDate={dateRange.end} />
             )}
           </ChartWrapper>
         ) : (
@@ -87,10 +83,3 @@ const Dashboard = ({ currentUser }) => {
 };
 
 export default Dashboard;
-
-
-
-
-
-
-

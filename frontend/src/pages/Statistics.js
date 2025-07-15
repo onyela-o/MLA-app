@@ -35,7 +35,9 @@ const Statistics = ({ currentUser }) => {
       {exercises.length > 0 ? (
         exercises.map((item, index) => (
           <div key={index} className="exercise-data">
-            <div><strong>{item.exerciseType}</strong></div>
+            <div>
+              <strong>{item.exerciseType}</strong>
+            </div>
             <div>Total Duration: {item.totalDuration} min</div>
           </div>
         ))
@@ -47,5 +49,3 @@ const Statistics = ({ currentUser }) => {
 };
 
 export default Statistics;
-
-

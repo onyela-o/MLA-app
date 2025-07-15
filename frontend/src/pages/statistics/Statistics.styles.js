@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const StatsContainer = styled.div`
   max-width: 700px;
@@ -7,12 +7,11 @@ export const StatsContainer = styled.div`
 `;
 
 export const SectionTitle = styled.h4`
-  margin-top: ${({ theme }) => theme.spacing.lg};  
+  margin-top: ${({ theme }) => theme.spacing.lg};
   margin-bottom: ${({ theme }) => theme.spacing.md};
   font-size: 1.3rem;
   color: ${({ theme }) => theme.colors.textDark};
   text-align: center;
-  
 `;
 
 export const ExerciseCard = styled.div`

@@ -1,6 +1,6 @@
 import React from "react";
+import { renderWithTheme} from "../utils/renderWithTheme"
 import { screen } from "@testing-library/react";
-import { renderWithTheme } from "../utils/renderWithTheme";
 
 jest.mock("../../hooks/useFetchExercises", () => ({
   useFetchExercises: () => ({
@@ -48,10 +48,3 @@ describe("Journal component", () => {
     expect(await screen.findByText("30 mins")).toBeInTheDocument();
   });
 });
-
-
-
-
-
-
-

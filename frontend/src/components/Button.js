@@ -19,13 +19,11 @@ const Button = styled(({ outlined, type, size = "medium", ...rest }) => (
     box-shadow: none;
 
     color: ${({ outlined, theme }) => (outlined ? theme.colors.text : "#fff")};
-    background-color: ${({ outlined, theme }) =>
-      outlined ? "transparent" : theme.colors.text};
+    background-color: ${({ outlined, theme }) => (outlined ? "transparent" : theme.colors.text)};
     border: 1px solid ${({ theme }) => theme.colors.text};
 
     &:hover {
-      background-color: ${({ outlined, theme }) =>
-        outlined ? theme.colors.text : "#333"};
+      background-color: ${({ outlined, theme }) => (outlined ? theme.colors.text : "#333")};
       color: #fff;
       border-color: ${({ theme }) => theme.colors.text};
     }

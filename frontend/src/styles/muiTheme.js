@@ -1,18 +1,16 @@
+
+
+import React from "react";
 import { createTheme } from "@mui/material/styles";
 
-export const makeMuiTheme = (theme) =>
-  createTheme({
-    palette: {
-      primary: {
-        main: theme.colors.primary,
-        contrastText: theme.colors.text,
-      },
-      background: {
-        default: theme.colors.background,
-        paper: theme.colors.surface,
-      },
-    },
-    typography: {
-      fontFamily: theme.fonts?.base || "'Lexend', 'Arial', sans-serif'",
-    },
-  });
+export const muiTheme = createTheme({
+  palette: {
+    mode: "light",
+  },
+  typography: {
+    fontFamily: "Roboto, sans-serif",
+  },
+});
+
+
+

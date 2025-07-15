@@ -9,8 +9,7 @@ const VoiceRecognition = ({ onResult }) => {
   const [isSupported, setIsSupported] = useState(true);
 
   useEffect(() => {
-    const SpeechRecognition =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
       console.warn("Speech recognition not supported in this browser.");
@@ -69,7 +68,3 @@ const VoiceRecognition = ({ onResult }) => {
 };
 
 export default VoiceRecognition;
-
-
-
-

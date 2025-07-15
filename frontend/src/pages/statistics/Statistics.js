@@ -34,17 +34,13 @@ const Statistics = ({ currentUser }) => {
   return (
     <>
       <StatsContainer>
-        <SectionTitle>
-          Well done, {currentUser}! This is your overall effort:
-        </SectionTitle>
+        <SectionTitle>Well done, {currentUser}! This is your overall effort:</SectionTitle>
 
         {exercises.length > 0 ? (
           exercises.map((item, index) => (
             <ExerciseCard key={index} index={index}>
               <ExerciseLabel>{item.exerciseType}</ExerciseLabel>
-              <Duration>
-                Total Duration: {item.totalDuration} min
-              </Duration>
+              <Duration>Total Duration: {item.totalDuration} min</Duration>
             </ExerciseCard>
           ))
         ) : (
@@ -60,4 +56,3 @@ const Statistics = ({ currentUser }) => {
 };
 
 export default Statistics;
-

@@ -3,7 +3,7 @@ import { useApiRequest } from "./useApiRequest";
 
 export function useFetchExercises() {
   const { request, loading, error } = useApiRequest(() => ({
-    url: "/exercises", 
+    url: "/exercises",
   }));
 
   const fetchExercises = useCallback(
@@ -35,6 +35,3 @@ export function useFetchExercises() {
     error,
   };
 }
-
-
-

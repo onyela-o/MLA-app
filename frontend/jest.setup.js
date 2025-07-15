@@ -1,15 +1,12 @@
+import { TextDecoder, TextEncoder } from "util";
 
-
-import { TextDecoder, TextEncoder } from 'util';
-
-if (typeof global.TextDecoder === 'undefined') {
+if (typeof global.TextDecoder === "undefined") {
   global.TextDecoder = TextDecoder;
 }
 
-if (typeof global.TextEncoder === 'undefined') {
+if (typeof global.TextEncoder === "undefined") {
   global.TextEncoder = TextEncoder;
 }
-
 
 jest.mock("firebase/app", () => ({
   initializeApp: jest.fn(() => ({})),
