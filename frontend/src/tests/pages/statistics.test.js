@@ -1,35 +1,59 @@
-import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
-import Statistics from '../../pages/statistics/Statistics';
-import { request } from 'graphql-request';
-import { ThemeProvider } from 'styled-components';
-import { theme } from '../../styles/theme';
 
-jest.mock('graphql-request', () => ({
-  request: jest.fn(),
-  gql: (literals, ...substitutions) => literals.join('') 
-}));
 
-jest.mock('../../components/dashboard/Dashboard', () => () => <div>Mock Dashboard</div>);
+import React from "react";
+import { renderWithTheme } from "../utils/renderWithTheme";
+import { screen, waitFor } from "@testing-library/react";
+import Statistics from "../../pages/statistics/Statistics";
+import * as userStatsHook from "../../hooks/useUserStats";
 
-const mockStats = [
-  { exerciseType: 'Yoga', totalDuration: 60 },
-];
+describe("Statistics page", () => {
+  beforeEach(() => {
+    jest.restoreAllMocks();
+  });
 
-test('renders statistics and dashboard', async () => {
-  request.mockResolvedValueOnce({ userStats: mockStats });
+  test("renders user statistics", async () => {
+    jest.spyOn(userStatsHook, "useUserStats").mockReturnValue({
+      fetchUserStats: jest.fn().mockResolvedValue({
+        userStats: [
+          { exerciseType: "Running", totalDuration: 60 },
+          { exerciseType: "Cycling", totalDuration: 45 },
+        ],
+      }),
+      loading: false,
+      error: null,
+    });
 
-  render(
-    <ThemeProvider theme={theme}>
-      <Statistics currentUser="testUser" />
-    </ThemeProvider>
-  );
+    renderWithTheme(<Statistics currentUser="test_user" />);
 
-  await waitFor(() => {
-    expect(screen.getByText(/Well done, testUser/i)).toBeInTheDocument();
-    expect(screen.getByText(/Yoga/i)).toBeInTheDocument();
-    expect(screen.getByText(/Mock Dashboard/i)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText(/Running/i)).toBeInTheDocument();
+      expect(screen.getByText(/60/i)).toBeInTheDocument();
+      expect(screen.getByText(/Cycling/i)).toBeInTheDocument();
+      expect(screen.getByText(/45/i)).toBeInTheDocument();
+    });
+  });
+
+  test("renders no data message when user has no stats", async () => {
+    jest.spyOn(userStatsHook, "useUserStats").mockReturnValue({
+      fetchUserStats: jest.fn().mockResolvedValue({ userStats: [] }),
+      loading: false,
+      error: null,
+    });
+
+    renderWithTheme(<Statistics currentUser="test_user" />);
+
+    expect(
+      await screen.findByText(/No data available/i)
+    ).toBeInTheDocument();
   });
 });
+
+
+
+
+
+
+
+
 
 

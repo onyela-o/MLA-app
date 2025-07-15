@@ -7,12 +7,17 @@ const MainLayout = ({ onLogout }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
+  const navHeight = isMobile ? 56 : 64;
+
   return (
     <>
       <Navbar onLogout={onLogout} isMobile={isMobile} />
       <main
         style={{
-          padding: isMobile ? "20px 20px 80px" : "40px",
+          paddingTop: isMobile ? 20 : navHeight + 20,
+          paddingBottom: isMobile ? navHeight + 20 : 80,
+          paddingLeft: 20,
+          paddingRight: 20,
           maxWidth: "900px",
           margin: "0 auto",
         }}
