@@ -7,6 +7,7 @@ import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
 
 import Button from "../../components/Button";
+import VoiceRecognition from "../../components/VoiceRecognition";
 import { exercises as exercisesConst } from "../../consts/exercises";
 import { formatDateRange } from "../../consts/dateFormats";
 import {
@@ -79,6 +80,24 @@ const Journal = ({ currentUser }) => {
     }
   };
 
+  const handleVoiceInput = (index, field, text) => {
+    if (!text || !text.trim()) {
+      alert("No speech detected.");
+      return;
+    }
+
+    if (field === "duration") {
+      const match = text.match(/\d+/);
+      if (match) {
+        updateExerciseField(index, "duration", parseInt(match[0], 10));
+      } else {
+        alert(`Could not extract a number from "${text}".`);
+      }
+    } else if (field === "description") {
+      updateExerciseField(index, "description", text.trim());
+    }
+  };
+
   return (
     <JournalContainer>
       <Header>Weekly Exercise Journal</Header>
@@ -105,63 +124,78 @@ const Journal = ({ currentUser }) => {
       {exercises.length > 0 ? (
         exercises.map((exercise, index) => {
           const matchedExercise = exercisesConst.find(
-            (ex) =>
-              ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
+            (ex) => ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
           );
           const IconComponent = matchedExercise?.icon;
 
           return (
             <Card key={`${exercise._id}-${exercise.date}-${index}`} index={index}>
-              <IconWrapper>
-                {IconComponent && <IconComponent fontSize="large" />}
-              </IconWrapper>
+              <IconWrapper>{IconComponent && <IconComponent fontSize="large" />}</IconWrapper>
               <Info>
                 {exercise.isEditing ? (
                   <>
+                    {/* Duration Field */}
                     <FormField>
-                      <TextField
-                        label="Duration"
-                        type="number"
-                        fullWidth
-                        variant="outlined"
-                        size="small"
-                        value={isNaN(exercise.duration) ? "" : exercise.duration}
-                        placeholder={
-                          exercise.duration
-                            ? `${exercise.duration} minutes`
-                            : "Enter duration"
-                        }
-                        onChange={(e) =>
-                          updateExerciseField(
-                            index,
-                            "duration",
-                            e.target.value === ""
-                              ? ""
-                              : parseInt(e.target.value, 10)
-                          )
-                        }
-                        InputProps={{
-                          endAdornment: (
-                            <InputAdornment position="end">mins</InputAdornment>
-                          ),
+                      <div
+                        style={{
+                          display: "flex",
+                          gap: "8px",
+                          alignItems: "center",
                         }}
-                      />
+                      >
+                        <TextField
+                          label="Duration"
+                          type="number"
+                          fullWidth
+                          variant="outlined"
+                          size="small"
+                          value={isNaN(exercise.duration) ? "" : exercise.duration}
+                          placeholder={
+                            exercise.duration ? `${exercise.duration} minutes` : "Enter duration"
+                          }
+                          onChange={(e) =>
+                            updateExerciseField(
+                              index,
+                              "duration",
+                              e.target.value === "" ? "" : parseInt(e.target.value, 10)
+                            )
+                          }
+                          InputProps={{
+                            endAdornment: <InputAdornment position="end">mins</InputAdornment>,
+                          }}
+                        />
+                        <VoiceRecognition
+                          onResult={(text) => handleVoiceInput(index, "duration", text)}
+                        />
+                      </div>
                     </FormField>
+
+                    {/* Description Field */}
                     <FormField>
-                      <TextField
-                        label="Description"
-                        fullWidth
-                        variant="outlined"
-                        size="small"
-                        value={exercise.description || ""}
-                        placeholder={
-                          exercise.description || "Enter description"
-                        }
-                        onChange={(e) =>
-                          updateExerciseField(index, "description", e.target.value)
-                        }
-                      />
+                      <div
+                        style={{
+                          display: "flex",
+                          gap: "8px",
+                          alignItems: "center",
+                        }}
+                      >
+                        <TextField
+                          label="Description"
+                          fullWidth
+                          variant="outlined"
+                          size="small"
+                          value={exercise.description || ""}
+                          placeholder={exercise.description || "Enter description"}
+                          onChange={(e) =>
+                            updateExerciseField(index, "description", e.target.value)
+                          }
+                        />
+                        <VoiceRecognition
+                          onResult={(text) => handleVoiceInput(index, "description", text)}
+                        />
+                      </div>
                     </FormField>
+
                     <Button
                       size="small"
                       onClick={() => saveExercise(index)}
@@ -191,14 +225,17 @@ const Journal = ({ currentUser }) => {
             </Card>
           );
         })
-      ) : (
-        !fetchLoading && (
-          <NoData>
-            <SentimentDissatisfiedIcon style={{ fontSize: "2rem", marginBottom: "0.5rem" }} />
-            <div>No exercises found for this period.</div>
-          </NoData>
-        )
-      )}
+      ) : !fetchLoading ? (
+        <NoData>
+          <SentimentDissatisfiedIcon
+            style={{
+              fontSize: "2rem",
+              marginBottom: "0.5rem",
+            }}
+          />
+          <div>No exercises found for this period.</div>
+        </NoData>
+      ) : null}
     </JournalContainer>
   );
 };

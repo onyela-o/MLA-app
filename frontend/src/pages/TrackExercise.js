@@ -17,17 +17,15 @@ const TrackExercise = ({ currentUser }) => {
     duration: 0,
     date: new Date(),
   });
-  const [message, setMessage] = useState("");
+
   const [customExerciseType, setCustomExerciseType] = useState("");
+  const [message, setMessage] = useState("");
   const { trackExercise } = useTrackExercise();
 
   const onSubmit = async (e) => {
     e.preventDefault();
 
-    if (
-      state.exerciseType.toLowerCase() === "other" &&
-      customExerciseType.trim() === ""
-    ) {
+    if (state.exerciseType.toLowerCase() === "other" && customExerciseType.trim() === "") {
       setMessage("Please enter a custom activity name.");
       setTimeout(() => setMessage(""), 3000);
       return;
@@ -83,99 +81,147 @@ const TrackExercise = ({ currentUser }) => {
     }
   };
 
+  const handleVoiceInput = (field, text) => {
+    if (!text || !text.trim()) {
+      alert("No speech detected.");
+      return;
+    }
+
+    if (field === "date") {
+      const cleaned = text.replace(/(\d+)(st|nd|rd|th)/gi, "$1");
+      const parsedDate = new Date(cleaned);
+      if (!isNaN(parsedDate)) {
+        setState((prev) => ({
+          ...prev,
+          date: parsedDate,
+        }));
+        setMessage(`Date set to ${parsedDate.toDateString()}`);
+        setTimeout(() => setMessage(""), 3000);
+      } else {
+        alert(`Could not parse date from "${text}".`);
+      }
+    } else if (field === "exerciseType") {
+      const normalized = text.trim().toLowerCase();
+
+      // Attempt to match to known exercise IDs or names
+      const match = exercises.find(
+        (ex) => ex.id.toLowerCase() === normalized || ex.name.toLowerCase() === normalized
+      );
+
+      if (match) {
+        handleSelect(match.id);
+        setMessage(`Exercise type set to "${match.name}".`);
+        setTimeout(() => setMessage(""), 3000);
+      } else if (normalized === "other") {
+        handleSelect("other");
+        setMessage(`Exercise type set to "Other".`);
+        setTimeout(() => setMessage(""), 3000);
+      } else {
+        alert(`Unrecognized exercise type: "${text}". Try saying e.g. "Running" or "Cycling".`);
+      }
+    } else if (field === "description") {
+      setState((prev) => ({
+        ...prev,
+        description: text,
+      }));
+      setMessage("Description set via voice.");
+      setTimeout(() => setMessage(""), 3000);
+    } else if (field === "duration") {
+      const match = text.match(/\d+/);
+      if (match) {
+        setState((prev) => ({
+          ...prev,
+          duration: Number(match[0]),
+        }));
+        setMessage(`Duration set to ${match[0]} minutes.`);
+        setTimeout(() => setMessage(""), 3000);
+      } else {
+        alert(`Could not extract a number from "${text}".`);
+      }
+    } else if (field === "customExerciseType") {
+      const capitalized = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+      setCustomExerciseType(capitalized);
+      setMessage(`Custom activity set to "${capitalized}".`);
+      setTimeout(() => setMessage(""), 3000);
+    }
+  };
+
   return (
     <div style={{ maxWidth: "400px", margin: "auto" }}>
       <h3 style={{ marginBottom: "30px" }}>Track exercise</h3>
       <Form onSubmit={onSubmit} style={{ maxWidth: "400px", margin: "auto" }}>
         <Form.Group controlId="formDate" className="form-margin">
           <Form.Label>Date:</Form.Label>
-          <div
-            style={{ display: "flex", gap: "8px", alignItems: "center" }}
-          >
+          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
             <DatePicker
               id="formDate"
               selected={state.date}
-              onChange={(date) =>
-                setState({ ...state, date })
-              }
+              onChange={(date) => setState({ ...state, date })}
               dateFormat="yyyy/MM/dd"
             />
-            <VoiceRecognition
-              onResult={(text) => {
-              if (!text || !text.trim()) {
-                alert("No speech detected.");
-              return;
-             }
+            <VoiceRecognition onResult={(text) => handleVoiceInput("date", text)} />
+          </div>
+        </Form.Group>
 
-            const cleaned = text.replace(
-              /(\d+)(st|nd|rd|th)/gi,
-            "$1"
-            );
-
-       const parsedDate = new Date(cleaned);
-        if (!isNaN(parsedDate)) {
-      setState((prev) => ({
-        ...prev,
-        date: parsedDate,
-      }));
-      setMessage(
-        `Date set to ${parsedDate.toDateString()}`
-      );
-      setTimeout(() => setMessage(""), 3000);
-    } else {
-      alert(`Could not parse date from "${text}".`);
-    }
-    }}
-  />
-  </div>
-    </Form.Group>
-        <div style={{ marginBottom: "20px" }}>
-          {exercises.map(({ id, name, icon: Icon }) => (
-            <Tooltip key={id} title={name}>
-              <IconButton onClick={() => handleSelect(id)}>
-                <Icon />
-              </IconButton>
-            </Tooltip>
-          ))}
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "20px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+            {exercises.map(({ id, name, icon: Icon }) => (
+              <Tooltip key={id} title={name}>
+                <IconButton onClick={() => handleSelect(id)}>
+                  <Icon />
+                </IconButton>
+              </Tooltip>
+            ))}
+          </div>
+          <VoiceRecognition onResult={(text) => handleVoiceInput("exerciseType", text)} />
         </div>
 
         {state.exerciseType === "other" && (
           <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
             <Form.Label htmlFor="customType">Enter a custom activity type:</Form.Label>
-            <Form.Control
-              type="text"
-              id="customType"
-              placeholder="e.g. dance"
-              value={customExerciseType}
-              onChange={(e) => {
-                const input = e.target.value;
-                const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
-                setCustomExerciseType(capitalized);
-              }}
-              required
-            />
+            <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+              <Form.Control
+                type="text"
+                id="customType"
+                placeholder="e.g. dance"
+                value={customExerciseType}
+                onChange={(e) => {
+                  const input = e.target.value;
+                  const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
+                  setCustomExerciseType(capitalized);
+                }}
+                required
+              />
+              <VoiceRecognition onResult={(text) => handleVoiceInput("customExerciseType", text)} />
+            </div>
           </Form.Group>
         )}
 
         <Form.Group controlId="description" style={{ marginBottom: "20px" }}>
           <Form.Label>Description:</Form.Label>
-          <Form.Control
-            as="textarea"
-            rows={3}
-            required
-            value={state.description}
-            onChange={(e) => setState({ ...state, description: e.target.value })}
-          />
+          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            <Form.Control
+              as="textarea"
+              rows={3}
+              required
+              value={state.description}
+              onChange={(e) => setState({ ...state, description: e.target.value })}
+            />
+            <VoiceRecognition onResult={(text) => handleVoiceInput("description", text)} />
+          </div>
         </Form.Group>
 
         <Form.Group controlId="duration" style={{ marginBottom: "40px" }}>
           <Form.Label>Duration (in minutes):</Form.Label>
-          <Form.Control
-            type="number"
-            required
-            value={state.duration}
-            onChange={(e) => setState({ ...state, duration: e.target.value })}
-          />
+          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            <Form.Control
+              type="number"
+              required
+              value={state.duration}
+              onChange={(e) => setState({ ...state, duration: e.target.value })}
+            />
+            <VoiceRecognition onResult={(text) => handleVoiceInput("duration", text)} />
+          </div>
         </Form.Group>
 
         <Button outlined type="submit">
@@ -193,5 +239,3 @@ const TrackExercise = ({ currentUser }) => {
 };
 
 export default TrackExercise;
-
-
