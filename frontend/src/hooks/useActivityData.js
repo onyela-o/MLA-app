@@ -20,7 +20,8 @@ export const useActivityData = () => {
     try {
       // Includes filters in the search URL object
       const params = { ...filters, skip: pagination.skip, limit: pagination.limit };
-      const data = await api.get("/", { params });
+      const response = await api.get("/", { params });
+      const data = response.data;
       setActivities(data.items || []);
       // Pagination values are the same as before but the total value is updated by the fetched data
       setPagination((prev) => ({ ...prev, total: data.total }));
