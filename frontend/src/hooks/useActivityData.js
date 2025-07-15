@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchActivities } from "../api/activityFinderApi";
+import activityFinderApi from "../api/activityFinderApi";
 
 export const useActivityData = () => {
   const [activities, setActivities] = useState([]);
@@ -12,13 +12,15 @@ export const useActivityData = () => {
     total: 0,
   });
 
+  const api = activityFinderApi;
+
   const loadActivities = async () => {
     setLoading(true);
     setError("");
     try {
       // Includes filters in the search URL object
       const params = { ...filters, skip: pagination.skip, limit: pagination.limit };
-      const data = await fetchActivities(params);
+      const data = await api.get("/", { params });
       setActivities(data.items || []);
       // Pagination values are the same as before but the total value is updated by the fetched data
       setPagination((prev) => ({ ...prev, total: data.total }));
