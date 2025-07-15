@@ -4,7 +4,7 @@ from pymongo.collection import Collection
 
 from analytics.db_connection import DATE_FORMAT
 
-# Document Keys
+
 USERNAME = "username"
 EXERCISE_TYPE = "exerciseType"
 
@@ -109,56 +109,12 @@ class StatsService:
             return start_date, end_date
         except ValueError as e:
             raise ValueError("Invalid date format") from e
+
+
+   
+
+
+    
         
         
-    def update_exercise_duration(self, username: str, exercise_type: str, new_duration: int) -> dict:
-        collection = self.collection
-
-        print(f"Searching for: username={username}, exercise_type={exercise_type}")
-
-        latest_entry = collection.find_one(
-            {
-                "username": {"$regex": f"^{username}$", "$options": "i"},
-                "exerciseType": {"$regex": f"^{exercise_type}$", "$options": "i"}
-            },
-            sort=[("date", -1)]
-        )
-
-        if not latest_entry:
-            print("No matching document found.")
-            return {"exerciseType": exercise_type, "totalDuration": 0}
-
-        print("Found latest entry:", latest_entry)
-
-      
-        collection.update_one(
-            {"_id": latest_entry["_id"]},
-            {"$set": {"duration": int(new_duration)}}
-        )
-
-        updated_document = collection.find_one({"_id": latest_entry["_id"]})
-        print("After update:", updated_document)
-
-        # Aggregation pipeline again
-        pipeline = [
-            {
-                "$match": {
-                "username": {"$regex": f"^{username}$", "$options": "i"},
-                "exerciseType": {"$regex": f"^{exercise_type}$", "$options": "i"}
-            }
-        },
-        {
-            "$group": {
-                "_id": "$exercise_type",
-                "totalDuration": {"$sum": "$duration"},
-            }
-          }
-        ]
-
-        summary = list(collection.aggregate(pipeline))
-        print("Aggregation:", summary)
-
-        return {
-        "exerciseType": exercise_type,
-        "totalDuration": summary[0]["totalDuration"] if summary else 0
-    }
+   

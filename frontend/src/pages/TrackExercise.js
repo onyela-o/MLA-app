@@ -3,11 +3,11 @@ import { Form } from "react-bootstrap";
 import Button from "../components/Button";
 import "bootstrap/dist/css/bootstrap.min.css";
 import IconButton from "@mui/material/IconButton";
+import Tooltip from "@mui/material/Tooltip";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useTrackExercise } from "../hooks/useTrackExercise";
 import { exercises } from "../consts/exercises";
-import VoiceInput from "../components/VoiceInput";
 
 const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
@@ -29,11 +29,7 @@ const TrackExercise = ({ currentUser }) => {
       return;
     }
 
-    if (
-      !state.duration ||
-      isNaN(state.duration) ||
-      Number(state.duration) <= 0
-    ) {
+    if (!state.duration || isNaN(state.duration) || Number(state.duration) <= 0) {
       setMessage("A valid duration is required");
       setTimeout(() => setMessage(""), 3000);
       return;
@@ -50,13 +46,12 @@ const TrackExercise = ({ currentUser }) => {
       date: state.date.toISOString(),
     };
 
-    console.log(dataToSubmit)
+    console.log(dataToSubmit);
 
     if (!dataToSubmit.exerciseType) {
       alert("Missing exercise type!");
       return;
     }
-    console.log(dataToSubmit)
 
     const response = await trackExercise(dataToSubmit);
 
@@ -85,8 +80,8 @@ const TrackExercise = ({ currentUser }) => {
   };
 
   return (
-    <div>
-      <h3>Track exercise</h3>
+    <div style={{ maxWidth: "400px", margin: "auto" }}>
+      <h3 style={{ marginBottom: "30px" }}>Track exercise</h3>
       <Form onSubmit={onSubmit} style={{ maxWidth: "400px", margin: "auto" }}>
         <Form.Group controlId="formDate" className="form-margin">
           <Form.Label>Date:</Form.Label>
@@ -100,79 +95,50 @@ const TrackExercise = ({ currentUser }) => {
 
         <div style={{ marginBottom: "20px" }}>
           {exercises.map(({ id, name, icon: Icon }) => (
-            <IconButton
-              key={id}
-              onClick={() => handleSelect(id)}
-              title={name}
-            >
-              <Icon />
-            </IconButton>
+            <Tooltip key={id} title={name}>
+              <IconButton onClick={() => handleSelect(id)}>
+                <Icon />
+              </IconButton>
+            </Tooltip>
           ))}
-          {state.exerciseType === "other" && (
-            <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
-              <Form.Label htmlFor="customType">Enter a custom activity type:</Form.Label>
-              <Form.Control
-                type="text"
-                id="customType"
-                placeholder="e.g. dance"
-                value={customExerciseType}
-                onChange={(e) => {
-                  const input = e.target.value;
-                  const capitalized =
-                    input.charAt(0).toUpperCase() + input.slice(1);
-                  setCustomExerciseType(capitalized);
-                }}
-                required
-              />
-            </Form.Group>
-          )}
         </div>
 
-        <Form.Group controlId="description" style={{ marginBottom: "20px" }}>
-          <Form.Label>
-            Description:
-            <VoiceInput
-              onResult={(speech) =>
-                setState((prev) => ({
-                  ...prev,
-                  description: speech,
-                }))
-              }
+        {state.exerciseType === "other" && (
+          <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
+            <Form.Label htmlFor="customType">Enter a custom activity type:</Form.Label>
+            <Form.Control
+              type="text"
+              id="customType"
+              placeholder="e.g. dance"
+              value={customExerciseType}
+              onChange={(e) => {
+                const input = e.target.value;
+                const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
+                setCustomExerciseType(capitalized);
+              }}
+              required
             />
-          </Form.Label>
+          </Form.Group>
+        )}
+
+        <Form.Group controlId="description" style={{ marginBottom: "20px" }}>
+          <Form.Label>Description:</Form.Label>
           <Form.Control
             as="textarea"
             rows={3}
             required
             value={state.description}
-            onChange={(e) =>
-              setState({ ...state, description: e.target.value })
-            }
+            onChange={(e) => setState({ ...state, description: e.target.value })}
           />
         </Form.Group>
 
         <Form.Group controlId="duration" style={{ marginBottom: "40px" }}>
-          <Form.Label>
-            Duration (in minutes):
-            <VoiceInput
-              onResult={(speech) => {
-                const match = speech.match(/\d+/);
-                if (match) {
-                  setState((prev) => ({
-                    ...prev,
-                    duration: Number(match[0]),
-                  }));
-                }
-              }}
-            />
-          </Form.Label>
+          <Form.Label>Duration (in minutes):</Form.Label>
           <Form.Control
             type="number"
             required
             value={state.duration}
-            onChange={(e) =>
-              setState({ ...state, duration: e.target.value })
-            }
+            onChange={(e) => setState({ ...state, duration: e.target.value })}
           />
         </Form.Group>
 
@@ -180,12 +146,12 @@ const TrackExercise = ({ currentUser }) => {
           Save activity
         </Button>
       </Form>
-      {message && (
-      <p data-testid="feedback-message" style={{ color: "green" }}>
-    {message}
-  </p>
-)}
 
+      {message && (
+        <p data-testid="feedback-message" style={{ color: "green" }}>
+          {message}
+        </p>
+      )}
     </div>
   );
 };
