@@ -31,8 +31,7 @@ router.get("/connect", (req, res) => {
   const state = crypto.randomBytes(16).toString("hex");
   verifierStore[state] = codeVerifier;
 
-  const scope =
-    "activity irregular_rhythm_notifications location profile respiratory_rate settings sleep social temperature";
+  const scope = "activity profile settings sleep";
   const authUrl = `https://www.fitbit.com/oauth2/authorize?${querystring.stringify({
     response_type: "code",
     client_id: process.env.CLIENT_ID,

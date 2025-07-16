@@ -7,7 +7,8 @@ import axios from "axios";
 import DailyGoals from "./DailyGoals";
 import TodayTotal from "./TodayTotal";
 import WeeklyAverage from "./WeeklyAverage";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import SleepSummary from "./SleepSummary";
 
 const FitBit = ({ currentUser }) => {
   const location = useLocation();
@@ -37,6 +38,8 @@ const FitBit = ({ currentUser }) => {
         .post("/exercises/fitbit/token", { code, state })
         .then(async (res) => {
           const { access_token, user_id } = res.data;
+          console.log("Access Token:", access_token);
+          console.log("User ID:", user_id);
 
           try {
             const [sleepRes, goalsRes, activityRes] = await Promise.all([
@@ -76,26 +79,39 @@ const FitBit = ({ currentUser }) => {
 
   return (
     <PageContainer>
-      <Header>Weekly FitBit Data</Header>
-
-      {status === "connected" && <p>✅ Fitbit connected successfully!</p>}
+      {(status === "awaiting_connection" || status === "connecting") && (
+        <Header>Weekly FitBit Data</Header>
+      )}
       {status === "connecting" && <p>🔄 Connecting to Fitbit...</p>}
       {status === "error" && <p>❌ Something went wrong. Please try again.</p>}
       {status === "awaiting_connection" && (
         <Button onClick={handleConnect}>Get the latest data from your FitBit Account</Button>
       )}
-      <Box
-        sx={{
-          display: "flex",
-          gap: 2, // space between cards
-          flexWrap: "wrap", // allows wrapping on small screens
-          justifyContent: "start", // aligns left, or use center
-        }}
-      >
-        {goalsData && <DailyGoals goals={goalsData.goals} />}
-        {activityData && <TodayTotal goals={activityData.goals} />}
-        {activityData && <WeeklyAverage goals={activityData.goals} />}
-      </Box>
+
+      {status === "connected" && (
+        <Box
+          sx={{
+            display: "flex",
+            gap: 2, // space between cards
+            flexWrap: "wrap", // allows wrapping on small screens
+            justifyContent: "start", // aligns left, or use center
+          }}
+        >
+          <Box sx={{ mt: 4 }}>
+            <Typography variant="h5" gutterBottom sx={{ mb: 2 }}>
+              🏃 Activity Summary
+            </Typography>
+
+            <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+              {goalsData && <DailyGoals goals={goalsData.goals} />}
+              {activityData && <TodayTotal goals={activityData.goals} />}
+              {activityData && <WeeklyAverage goals={activityData.goals} />}
+            </Box>
+          </Box>
+
+          {sleepData && <SleepSummary sleepData={sleepData} />}
+        </Box>
+      )}
     </PageContainer>
   );
 };

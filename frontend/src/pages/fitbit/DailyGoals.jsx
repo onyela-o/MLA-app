@@ -6,7 +6,6 @@ import Box from "@mui/material/Box";
 
 const DailyGoals = ({ goals }) => {
   if (!goals) return null;
-
   const { activeMinutes, floors, steps } = goals;
 
   return (
