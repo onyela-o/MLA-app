@@ -10,15 +10,6 @@ import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 import { cleanEmailVoiceToText } from "../helpers/cleanEmailSpeech";
 import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";
 
-function cleanEmailSpeech(text) {
-  return text
-    .toLowerCase()
-    .replace(/\s+at\s+/g, "@")
-    .replace(/\s+dot\s+/g, ".")
-    .replace(/\s+/g, "")
-    .trim();
-}
-
 
 const Login = ({ onLogin }) => {
   const [email, setEmail] = useState("");
