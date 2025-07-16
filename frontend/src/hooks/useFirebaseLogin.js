@@ -19,7 +19,9 @@ export function useFirebaseLogin() {
         throw new Error("[Login] User not found after authentication");
       }
 
-      const idToken = await userCredential.user.getIdToken();
+      // Refresh the ID token to ensure we get the latest token after login/signup.
+      // Avoids stale tokens and ensures backend gets a fresh, valid token.
+      const idToken = await auth.currentUser?.getIdToken(true);
       console.log("[Login] Firebase ID token acquired");
 
       console.log("[Login] Calling backend to validate token...");
@@ -28,16 +30,22 @@ export function useFirebaseLogin() {
 
       if (response.status === 200) {
         console.log("[Login] Backend login confirmed.");
+        return {
+          token: idToken,
+          email: userCredential.user.email,
+        };
       } else {
         console.warn("[Login] Unexpected backend status during login:", response.status);
+        await auth.signOut();
+        return null;
       }
-      return {
-        token: idToken,
-        email: userCredential.user.email,
-      };
     } catch (err) {
-      setError(err);
-      console.error("[Login] Login failed:", err);
+      if (err.response) {
+        console.warn("[GoogleLogin] Backend responded with error status:", err.response.status);
+      } else {
+        console.error("[GoogleLogin] Error:", err.message);
+      }
+      await auth.signOut();
       return null;
     } finally {
       setLoading(false);

@@ -2,15 +2,19 @@ import React, { useState } from "react";
 import { Form, Alert } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import Button from "../components/Button";
+import { GoogleAuthButton } from "../components/GoogleAuthButton";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseSignup } from "../hooks/useFirebaseSignup";
 import VoiceRecognition from "../components/VoiceRecognition";
 import { cleanEmailVoiceToText } from "../helpers/cleanEmailSpeech";
+import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";
 
 const Signup = ({ onSignup }) => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
+
   const { signup } = useFirebaseSignup();
+  const googleAuthHandler = useHandleGoogleAuth({ mode: "signup", onSuccess: onSignup, setError });
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -31,6 +35,13 @@ const Signup = ({ onSignup }) => {
       }
     } catch (err) {
       setError("Signup failed. Please try again.");
+    }
+  };
+
+  const handleGoogleSignup = async () => {
+    const result = await googleAuthHandler();
+    if (result) {
+      onSignup(result.email);
     }
   };
 
@@ -88,6 +99,8 @@ const Signup = ({ onSignup }) => {
           Sign Up
         </Button>
       </Form>
+
+      <GoogleAuthButton onClick={handleGoogleSignup} />
 
       <p className="mt-3 text-center">
         Already have an account? <Link to="/login">Login</Link>
