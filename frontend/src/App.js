@@ -6,7 +6,7 @@ import { useAuthState } from "./hooks/useAuthState";
 
 function App() {
   const { user, loading } = useAuthState();
-  if (loading) return null;
+  if (loading) return <div style={{ textAlign: "center", marginTop: "4rem" }}>Loading...</div>;
 
   return (
     <Router>

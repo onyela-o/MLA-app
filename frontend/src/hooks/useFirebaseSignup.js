@@ -19,6 +19,8 @@ export function useFirebaseSignup() {
         throw new Error("[Signup] User not found after authentication");
       }
 
+      // Refresh the ID token to ensure we get the latest token after login/signup.
+      // Avoids stale tokens and ensures backend gets a fresh, valid token.
       const idToken = await auth.currentUser?.getIdToken(true);
       console.log("[Signup] Firebase ID token acquired");
 
@@ -32,16 +34,19 @@ export function useFirebaseSignup() {
 
       if (response.status === 200) {
         console.log("[Signup] Backend user registration confirmed.");
+        return {
+          token: idToken,
+          email: userCredential.user.email,
+        };
       } else {
         console.warn("[Signup] Unexpected backend response status:", response.status);
+        await auth.signOut();
+        return null;
       }
-      return {
-        token: idToken,
-        email: userCredential.user.email,
-      };
     } catch (err) {
       setError(err);
       console.error("[Signup] Error during signup process:", err);
+      await auth.signOut();
       return null;
     } finally {
       setLoading(false);
