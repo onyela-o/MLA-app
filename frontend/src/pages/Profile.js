@@ -17,7 +17,7 @@ import {
 import Button from "../components/Button";
 import { exercises } from "../consts/exercises";
 import VoiceRecognition from "../components/VoiceRecognition";
-import VoiceToggle from "../components/VoiceToggle";
+import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 
 const Profile = ({ currentUser }) => {
   const [profile, setProfile] = useState({

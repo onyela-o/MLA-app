@@ -8,7 +8,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 
 import Button from "../../components/Button";
 import VoiceRecognition from "../../components/VoiceRecognition";
-import VoiceToggle from "../../components/VoiceToggle";
+import VoiceToggle from "../../components/VoiceToggle/VoiceToggle";
 import { exercises as exercisesConst } from "../../consts/exercises";
 import { formatDateRange } from "../../consts/dateFormats";
 import {

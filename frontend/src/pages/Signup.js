@@ -6,7 +6,7 @@ import { GoogleAuthButton } from "../components/GoogleAuthButton";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseSignup } from "../hooks/useFirebaseSignup";
 import VoiceRecognition from "../components/VoiceRecognition";
-import VoiceToggle from "../components/VoiceToggle";
+import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 
 import { cleanEmailVoiceToText } from "../helpers/cleanEmailSpeech";
 import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";

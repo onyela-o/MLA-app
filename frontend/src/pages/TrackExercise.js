@@ -8,7 +8,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useTrackExercise } from "../hooks/useTrackExercise";
 import VoiceRecognition from "../components/VoiceRecognition";
-import VoiceToggle from "../components/VoiceToggle";
+import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 import { exercises } from "../consts/exercises";
 
 const TrackExercise = ({ currentUser }) => {
@@ -151,7 +151,7 @@ const TrackExercise = ({ currentUser }) => {
   return (
     <div style={{ maxWidth: "400px", margin: "auto" }}>
       <h3 style={{ marginBottom: "30px" }}>Track exercise</h3>
-      <div style={{ marginBottom: "20px" }}>
+      <div>
       <VoiceToggle
         voiceEnabled={voiceEnabled}
         setVoiceEnabled={setVoiceEnabled}

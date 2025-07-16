@@ -1,10 +1,11 @@
 import React from "react";
 import { Form } from "react-bootstrap";
+import { StyledFormCheck } from "./VoiceToggle.styles";
 
 const VoiceToggle = ({ voiceEnabled, setVoiceEnabled }) => {
   return (
     <div style={{ marginBottom: "20px" }}>
-      <Form.Check
+      <StyledFormCheck
         type="switch"
         id="voice-toggle"
         label="Enable Voice Input"

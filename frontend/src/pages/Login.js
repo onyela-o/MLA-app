@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseLogin } from "../hooks/useFirebaseLogin";
 import VoiceRecognition from "../components/VoiceRecognition";
-import VoiceToggle from "../components/VoiceToggle";
+import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 import { cleanEmailVoiceToText } from "../helpers/cleanEmailSpeech";
 import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";
 
