@@ -17,28 +17,28 @@ const VoiceRecognition = ({ onResult }) => {
       return;
     }
 
-    const recog = new SpeechRecognition();
-    recog.lang = "en-US";
-    recog.interimResults = false;
-    recog.maxAlternatives = 1;
+    const recognitionInstance = new SpeechRecognition();
+    recognitionInstance.lang = "en-US";
+    recognitionInstance.interimResults = false;
+    recognitionInstance.maxAlternatives = 1;
 
-    recog.onresult = (event) => {
+    recognitionInstance.onresult = (event) => {
       const transcript = event.results[0][0].transcript;
       console.log("Voice recognized:", transcript);
       onResult(transcript);
       setListening(false);
     };
 
-    recog.onerror = (event) => {
+    recognitionInstance.onerror = (event) => {
       console.error("Speech recognition error:", event.error);
       setListening(false);
     };
 
-    recog.onend = () => {
+    recognitionInstance.onend = () => {
       setListening(false);
     };
 
-    setRecognition(recog);
+    setRecognition(recognitionInstance);
   }, [onResult]);
 
   const toggleListening = () => {

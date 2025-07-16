@@ -188,6 +188,7 @@ const Profile = ({ currentUser }) => {
                 margin="normal"
                 label="Date of Birth"
                 name="dateOfBirth"
+                helperText="said as Month/Date/Year e.g. March 10th 2000"
                 type="date"
                 InputLabelProps={{ shrink: true }}
                 value={profile.dateOfBirth}

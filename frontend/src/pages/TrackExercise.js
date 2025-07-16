@@ -167,12 +167,18 @@ const TrackExercise = ({ currentUser }) => {
               onChange={(date) => setState({ ...state, date })}
               dateFormat="yyyy/MM/dd"
             />
-            { voiceEnabled && (
-              <VoiceRecognition onResult={(text) => handleVoiceInput("date", text)} />
+            {voiceEnabled && (
+              <VoiceRecognition
+                onResult={(text) => handleVoiceInput("date", text)}
+              />
             )}
-          </div>
+        </div>
+        {voiceEnabled && (
+          <Form.Text muted>
+            said as Month/Date/Year e.g. March 10th 2000
+          </Form.Text>
+        )}
         </Form.Group>
-
         <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "20px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
             {exercises.map(({ id, name, icon: Icon }) => (
