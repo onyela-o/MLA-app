@@ -8,7 +8,7 @@ const VoiceToggle = ({ voiceEnabled, setVoiceEnabled }) => {
       <StyledFormCheck
         type="switch"
         id="voice-toggle"
-        label="Enable Voice Input"
+        label={voiceEnabled ? "Disable Voice Input" : "Enable Voice Input"}
         checked={voiceEnabled}
         onChange={(e) => setVoiceEnabled(e.target.checked)}
       />
