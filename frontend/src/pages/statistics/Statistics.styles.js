@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import * as Tabs from "@radix-ui/react-tabs";
+import { Tabs, Tab, Box } from "@mui/material";
 
 export const SectionTitle = styled.h4`
   margin-top: ${({ theme }) => theme.spacing.lg};
@@ -41,7 +41,7 @@ export const NoData = styled.p`
   text-align: center;
 `;
 
-export const TabsRoot = styled(Tabs.Root)`
+export const TabsRoot = styled(Box)`
   display: flex;
   width: 100%;
   max-width: 900px;
@@ -50,19 +50,19 @@ export const TabsRoot = styled(Tabs.Root)`
   box-shadow: 0 1px 3px rgb(27 31 35 / 0.1);
 `;
 
-export const TabsList = styled(Tabs.List)`
+export const StyledTabs = styled(Tabs)`
   display: flex;
   flex-direction: column;
-  padding: 8px 0;
   border-right: 1px solid #e1e4e8;
-  background-color: #f6f8fa;
+  background-color: transparent;
   min-width: 180px;
   margin-left: 16px;
+  padding-top: 8px;
 `;
 
-export const TabsTrigger = styled(Tabs.Trigger)`
+export const StyledTab = styled(Tab)`
   all: unset;
-  display: flex;
+  display: flex !important;
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
@@ -81,7 +81,7 @@ export const TabsTrigger = styled(Tabs.Trigger)`
     color: #24292f;
   }
 
-  &[aria-selected="true"] {
+  &.Mui-selected {
     background-color: #fff;
     border-left-color: #0969da;
     color: #0969da;
@@ -95,7 +95,7 @@ export const TabsIcon = styled.span`
   color: inherit;
 `;
 
-export const TabsContent = styled(Tabs.Content)`
+export const TabPanelWrapper = styled(Box)`
   flex: 1;
   padding: 20px;
   overflow-y: auto;
