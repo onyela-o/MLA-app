@@ -17,6 +17,7 @@ import {
 import Button from "../components/Button";
 import { exercises } from "../consts/exercises";
 import VoiceRecognition from "../components/VoiceRecognition";
+import VoiceToggle from "../components/VoiceToggle";
 
 const Profile = ({ currentUser }) => {
   const [profile, setProfile] = useState({
@@ -28,6 +29,7 @@ const Profile = ({ currentUser }) => {
   });
 
   const [editing, setEditing] = useState(false);
+  const [voiceEnabled, setVoiceEnabled ] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -143,6 +145,12 @@ const Profile = ({ currentUser }) => {
 
         {editing ? (
           <>
+            <div>
+              <VoiceToggle
+                voiceEnabled={voiceEnabled}
+                setVoiceEnabled={setVoiceEnabled}
+              />
+            </div>
             {/* First Name */}
             <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
               <TextField
@@ -153,7 +161,9 @@ const Profile = ({ currentUser }) => {
                 value={profile.firstName}
                 onChange={handleChange}
               />
+              { voiceEnabled && (
               <VoiceRecognition onResult={(text) => handleVoiceInput("firstName", text)} />
+              )}
             </div>
 
             {/* Last Name */}
@@ -166,7 +176,9 @@ const Profile = ({ currentUser }) => {
                 value={profile.lastName}
                 onChange={handleChange}
               />
+              { voiceEnabled && (
               <VoiceRecognition onResult={(text) => handleVoiceInput("lastName", text)} />
+              )}
             </div>
 
             {/* Date of Birth */}
@@ -181,7 +193,9 @@ const Profile = ({ currentUser }) => {
                 value={profile.dateOfBirth}
                 onChange={handleChange}
               />
+              { voiceEnabled && (
               <VoiceRecognition onResult={(text) => handleVoiceInput("dateOfBirth", text)} />
+              )}
             </div>
 
             {/* Preferred Exercises */}
@@ -215,9 +229,11 @@ const Profile = ({ currentUser }) => {
                   ))}
                 </Select>
               </FormControl>
+              { voiceEnabled && (
               <VoiceRecognition
                 onResult={(text) => handleVoiceInput("exercisePreferences", text)}
               />
+              )}
             </div>
           </>
         ) : (

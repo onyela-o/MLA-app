@@ -8,6 +8,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 
 import Button from "../../components/Button";
 import VoiceRecognition from "../../components/VoiceRecognition";
+import VoiceToggle from "../../components/VoiceToggle";
 import { exercises as exercisesConst } from "../../consts/exercises";
 import { formatDateRange } from "../../consts/dateFormats";
 import {
@@ -31,6 +32,7 @@ const Journal = ({ currentUser }) => {
   const [startDate, setStartDate] = useState(moment().startOf("isoWeek").toDate());
   const [endDate, setEndDate] = useState(moment().endOf("isoWeek").toDate());
   const [exercises, setExercises] = useState([]);
+  const [voiceEnabled, setVoiceEnabled ] = useState(false);
 
   const { fetchExercises, loading: fetchLoading, error: fetchError } = useFetchExercises();
   const { updateExercise, loading: updateLoading, error: updateError } = useUpdateExercise();
@@ -134,6 +136,12 @@ const Journal = ({ currentUser }) => {
               <Info>
                 {exercise.isEditing ? (
                   <>
+                    <div>
+                      <VoiceToggle
+                        voiceEnabled={voiceEnabled}
+                        setVoiceEnabled={setVoiceEnabled}
+                      />
+                    </div>
                     {/* Duration Field */}
                     <FormField>
                       <div
@@ -164,9 +172,11 @@ const Journal = ({ currentUser }) => {
                             endAdornment: <InputAdornment position="end">mins</InputAdornment>,
                           }}
                         />
+                        { voiceEnabled && (
                         <VoiceRecognition
                           onResult={(text) => handleVoiceInput(index, "duration", text)}
                         />
+                        )}
                       </div>
                     </FormField>
 
@@ -190,9 +200,11 @@ const Journal = ({ currentUser }) => {
                             updateExerciseField(index, "description", e.target.value)
                           }
                         />
+                        { voiceEnabled && (
                         <VoiceRecognition
                           onResult={(text) => handleVoiceInput(index, "description", text)}
                         />
+                        )}
                       </div>
                     </FormField>
 

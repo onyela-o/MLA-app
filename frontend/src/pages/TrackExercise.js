@@ -8,6 +8,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useTrackExercise } from "../hooks/useTrackExercise";
 import VoiceRecognition from "../components/VoiceRecognition";
+import VoiceToggle from "../components/VoiceToggle";
 import { exercises } from "../consts/exercises";
 
 const TrackExercise = ({ currentUser }) => {
@@ -20,6 +21,8 @@ const TrackExercise = ({ currentUser }) => {
 
   const [customExerciseType, setCustomExerciseType] = useState("");
   const [message, setMessage] = useState("");
+  const [voiceEnabled, setVoiceEnabled ] = useState(false);
+
   const { trackExercise } = useTrackExercise();
 
   const onSubmit = async (e) => {
@@ -103,7 +106,6 @@ const TrackExercise = ({ currentUser }) => {
     } else if (field === "exerciseType") {
       const normalized = text.trim().toLowerCase();
 
-      // Attempt to match to known exercise IDs or names
       const match = exercises.find(
         (ex) => ex.id.toLowerCase() === normalized || ex.name.toLowerCase() === normalized
       );
@@ -149,6 +151,12 @@ const TrackExercise = ({ currentUser }) => {
   return (
     <div style={{ maxWidth: "400px", margin: "auto" }}>
       <h3 style={{ marginBottom: "30px" }}>Track exercise</h3>
+      <div style={{ marginBottom: "20px" }}>
+      <VoiceToggle
+        voiceEnabled={voiceEnabled}
+        setVoiceEnabled={setVoiceEnabled}
+      />
+    </div>
       <Form onSubmit={onSubmit} style={{ maxWidth: "400px", margin: "auto" }}>
         <Form.Group controlId="formDate" className="form-margin">
           <Form.Label>Date:</Form.Label>
@@ -159,7 +167,9 @@ const TrackExercise = ({ currentUser }) => {
               onChange={(date) => setState({ ...state, date })}
               dateFormat="yyyy/MM/dd"
             />
-            <VoiceRecognition onResult={(text) => handleVoiceInput("date", text)} />
+            { voiceEnabled && (
+              <VoiceRecognition onResult={(text) => handleVoiceInput("date", text)} />
+            )}
           </div>
         </Form.Group>
 
@@ -173,7 +183,9 @@ const TrackExercise = ({ currentUser }) => {
               </Tooltip>
             ))}
           </div>
+          { voiceEnabled && (
           <VoiceRecognition onResult={(text) => handleVoiceInput("exerciseType", text)} />
+          )}
         </div>
 
         {state.exerciseType === "other" && (
@@ -192,7 +204,9 @@ const TrackExercise = ({ currentUser }) => {
                 }}
                 required
               />
+              { voiceEnabled && (
               <VoiceRecognition onResult={(text) => handleVoiceInput("customExerciseType", text)} />
+              )}
             </div>
           </Form.Group>
         )}
@@ -207,7 +221,9 @@ const TrackExercise = ({ currentUser }) => {
               value={state.description}
               onChange={(e) => setState({ ...state, description: e.target.value })}
             />
+            { voiceEnabled && (
             <VoiceRecognition onResult={(text) => handleVoiceInput("description", text)} />
+            )}
           </div>
         </Form.Group>
 
@@ -220,7 +236,9 @@ const TrackExercise = ({ currentUser }) => {
               value={state.duration}
               onChange={(e) => setState({ ...state, duration: e.target.value })}
             />
+            { voiceEnabled && (
             <VoiceRecognition onResult={(text) => handleVoiceInput("duration", text)} />
+            )}
           </div>
         </Form.Group>
 

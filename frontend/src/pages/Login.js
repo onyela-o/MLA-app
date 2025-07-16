@@ -6,7 +6,9 @@ import { Link } from "react-router-dom";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseLogin } from "../hooks/useFirebaseLogin";
 import VoiceRecognition from "../components/VoiceRecognition";
+import VoiceToggle from "../components/VoiceToggle";
 import { cleanEmailVoiceToText } from "../helpers/cleanEmailSpeech";
+import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";
 
 function cleanEmailSpeech(text) {
   return text
@@ -16,12 +18,13 @@ function cleanEmailSpeech(text) {
     .replace(/\s+/g, "")
     .trim();
 }
-import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";
+
 
 const Login = ({ onLogin }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [voiceEnabled, setVoiceEnabled ] = useState(false);
 
   const { login } = useFirebaseLogin();
   const googleAuthHandler = useHandleGoogleAuth({ mode: "login", onSuccess: onLogin, setError });
@@ -51,7 +54,12 @@ const Login = ({ onLogin }) => {
   return (
     <AuthFormLayout title="Login">
       {error && <Alert variant="danger">{error}</Alert>}
-
+      <div>
+        <VoiceToggle
+          voiceEnabled={voiceEnabled}
+          setVoiceEnabled={setVoiceEnabled}
+        />
+      </div>
       <Form onSubmit={handleLogin}>
         <Form.Group controlId="formEmail" className="mb-3">
           <Form.Label>Email</Form.Label>
@@ -63,12 +71,14 @@ const Login = ({ onLogin }) => {
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <VoiceRecognition
-              onResult={(text) => {
-                const cleaned = cleanEmailVoiceToText(text);
-                setEmail(cleaned);
-              }}
-            />
+            { voiceEnabled && (
+              <VoiceRecognition
+                onResult={(text) => {
+                  const cleaned = cleanEmailVoiceToText(text);
+                  setEmail(cleaned);
+                }}
+              />
+            )}
           </div>
         </Form.Group>
 
@@ -82,11 +92,13 @@ const Login = ({ onLogin }) => {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
+            { voiceEnabled && (
             <VoiceRecognition
               onResult={(text) => {
                 setPassword(text);
               }}
             />
+            )}
           </div>
         </Form.Group>
 
