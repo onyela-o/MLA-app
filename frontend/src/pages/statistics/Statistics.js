@@ -14,7 +14,7 @@ import WhatshotIcon from "@mui/icons-material/Whatshot";
 
 const Statistics = ({ currentUser }) => {
   const [exercises, setExercises] = useState([]);
-  const { fetchUserStats, loading, error } = useUserStats();
+  const { fetchUserStats } = useUserStats();
 
   const [tabIndex, setTabIndex] = useState(0);
 
