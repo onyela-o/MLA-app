@@ -1,15 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { useUserStats } from "../../hooks/useUserStats";
 import Dashboard from "../../components/dashboard/Dashboard";
-import {
-  StatsContainer,
-  SectionTitle,
-  ExerciseCard,
-  ExerciseLabel,
-  Duration,
-  DashboardWrapper,
-  NoData,
-} from "./Statistics.styles";
+import { DashboardWrapper } from "./Statistics.styles";
+import { OverallEffortSummary } from "./OverallEffortSummary";
+import SummaryIcon from "@mui/icons-material/Subject";
+import BarChartIcon from "@mui/icons-material/BarChart";
+import WhatshotIcon from "@mui/icons-material/Whatshot";
+import { TabsRoot, TabsList, TabsTrigger, TabsIcon, TabsContent } from "./Statistics.styles";
 
 const Statistics = ({ currentUser }) => {
   const [exercises, setExercises] = useState([]);
@@ -32,32 +29,41 @@ const Statistics = ({ currentUser }) => {
   }, [currentUser]);
 
   return (
-    <>
-      <StatsContainer>
-        <SectionTitle>
-          Well done, {currentUser}! This is your overall effort:
-        </SectionTitle>
+    <TabsRoot defaultValue="summary" orientation="vertical">
+      <TabsList>
+        <TabsTrigger value="summary">
+          <TabsIcon>
+            <SummaryIcon />
+          </TabsIcon>
+          Summary
+        </TabsTrigger>
+        <TabsTrigger value="charts">
+          <TabsIcon>
+            <BarChartIcon />
+          </TabsIcon>
+          Charts
+        </TabsTrigger>
+        <TabsTrigger value="streaks">
+          <TabsIcon>
+            <WhatshotIcon />
+          </TabsIcon>
+          Streaks
+        </TabsTrigger>
+      </TabsList>
 
-        {exercises.length > 0 ? (
-          exercises.map((item, index) => (
-            <ExerciseCard key={index} index={index}>
-              <ExerciseLabel>{item.exerciseType}</ExerciseLabel>
-              <Duration>
-                Total Duration: {item.totalDuration} min
-              </Duration>
-            </ExerciseCard>
-          ))
-        ) : (
-          <NoData>No data available</NoData>
-        )}
-      </StatsContainer>
-
-      <DashboardWrapper>
-        <Dashboard currentUser={currentUser} />
-      </DashboardWrapper>
-    </>
+      <TabsContent value="summary">
+        <OverallEffortSummary currentUser={currentUser} exercises={exercises} />
+      </TabsContent>
+      <TabsContent value="charts">
+        <DashboardWrapper>
+          <Dashboard currentUser={currentUser} />
+        </DashboardWrapper>
+      </TabsContent>
+      <TabsContent value="streaks">
+        <p>Streaks coming soon!</p>
+      </TabsContent>
+    </TabsRoot>
   );
 };
 
 export default Statistics;
-
