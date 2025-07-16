@@ -7,8 +7,8 @@ import Tooltip from "@mui/material/Tooltip";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useTrackExercise } from "../hooks/useTrackExercise";
-import VoiceRecognition from "../components/VoiceRecognition";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
+import VoiceRecognition from "../components/VoiceRecognition";
 import { exercises } from "../consts/exercises";
 
 const TrackExercise = ({ currentUser }) => {
@@ -73,6 +73,11 @@ const TrackExercise = ({ currentUser }) => {
     }
   };
 
+  const renderVoiceButton = (field) => 
+    voiceEnabled && (
+      <VoiceRecognition onResult={(text) => handleActivityVoiceInput(field, text)} />
+    );
+
   const handleSelect = (exerciseId) => {
     const normalised = exerciseId.trim().toLowerCase();
     setState((prev) => ({
@@ -84,7 +89,8 @@ const TrackExercise = ({ currentUser }) => {
     }
   };
 
-  const handleVoiceInput = (field, text) => {
+  
+  const handleActivityVoiceInput = (field, text) => {
     if (!text || !text.trim()) {
       alert("No speech detected.");
       return;
@@ -167,11 +173,7 @@ const TrackExercise = ({ currentUser }) => {
               onChange={(date) => setState({ ...state, date })}
               dateFormat="yyyy/MM/dd"
             />
-            {voiceEnabled && (
-              <VoiceRecognition
-                onResult={(text) => handleVoiceInput("date", text)}
-              />
-            )}
+            {renderVoiceButton("date")}
         </div>
         {voiceEnabled && (
           <Form.Text muted>
@@ -189,9 +191,7 @@ const TrackExercise = ({ currentUser }) => {
               </Tooltip>
             ))}
           </div>
-          { voiceEnabled && (
-          <VoiceRecognition onResult={(text) => handleVoiceInput("exerciseType", text)} />
-          )}
+          { renderVoiceButton("exerciseType")}
         </div>
 
         {state.exerciseType === "other" && (
@@ -210,9 +210,7 @@ const TrackExercise = ({ currentUser }) => {
                 }}
                 required
               />
-              { voiceEnabled && (
-              <VoiceRecognition onResult={(text) => handleVoiceInput("customExerciseType", text)} />
-              )}
+              {renderVoiceButton("customExerciseType")}
             </div>
           </Form.Group>
         )}
@@ -227,9 +225,7 @@ const TrackExercise = ({ currentUser }) => {
               value={state.description}
               onChange={(e) => setState({ ...state, description: e.target.value })}
             />
-            { voiceEnabled && (
-            <VoiceRecognition onResult={(text) => handleVoiceInput("description", text)} />
-            )}
+            {renderVoiceButton("description")}
           </div>
         </Form.Group>
 
@@ -242,9 +238,7 @@ const TrackExercise = ({ currentUser }) => {
               value={state.duration}
               onChange={(e) => setState({ ...state, duration: e.target.value })}
             />
-            { voiceEnabled && (
-            <VoiceRecognition onResult={(text) => handleVoiceInput("duration", text)} />
-            )}
+            {renderVoiceButton("duration")}
           </div>
         </Form.Group>
 

@@ -16,8 +16,8 @@ import {
 } from "@mui/material";
 import Button from "../components/Button";
 import { exercises } from "../consts/exercises";
-import VoiceRecognition from "../components/VoiceRecognition";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
+import VoiceRecognition from "../components/VoiceRecognition";
 
 const Profile = ({ currentUser }) => {
   const [profile, setProfile] = useState({
@@ -29,7 +29,8 @@ const Profile = ({ currentUser }) => {
   });
 
   const [editing, setEditing] = useState(false);
-  const [voiceEnabled, setVoiceEnabled ] = useState(false);
+  const [voiceEnabled, setVoiceEnabled] = useState(false);
+  const [message, setMessage] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -61,6 +62,64 @@ const Profile = ({ currentUser }) => {
     }
   };
 
+  const handleVoiceInput = (field, text) => {
+    if (!text || !text.trim()) {
+      alert("No speech detected.");
+      return;
+    }
+
+    if (field === "dateOfBirth") {
+      const cleaned = text.replace(/(\d+)(st|nd|rd|th)/gi, "$1");
+      const parsedDate = new Date(cleaned);
+      if (!isNaN(parsedDate)) {
+        setProfile((prev) => ({
+          ...prev,
+          dateOfBirth: parsedDate.toISOString().substring(0, 10),
+        }));
+        setMessage(`Date of Birth set to ${parsedDate.toDateString()}`);
+        setTimeout(() => setMessage(""), 3000);
+      } else {
+        alert(`Could not parse date from "${text}".`);
+      }
+    } else if (field === "exercisePreferences") {
+      const normalized = text
+        .toLowerCase()
+        .split(/[,;]/)
+        .map((t) => t.trim());
+
+      const ids = normalized
+        .map((name) =>
+          exercises.find(
+            (ex) =>
+              ex.id.toLowerCase() === name ||
+              ex.name.toLowerCase() === name
+          )
+        )
+        .filter(Boolean)
+        .map((ex) => ex.id);
+
+      if (ids.length > 0) {
+        setProfile((prev) => ({
+          ...prev,
+          exercisePreferences: ids,
+        }));
+        setMessage(`Exercise preferences set to: ${ids.join(", ")}`);
+        setTimeout(() => setMessage(""), 3000);
+      } else {
+        alert(`No matching exercises found for "${text}".`);
+      }
+    } else if (["firstName", "lastName"].includes(field)) {
+      setProfile((prev) => ({
+        ...prev,
+        [field]: text.trim(),
+      }));
+      setMessage(`${field} set to ${text.trim()}`);
+      setTimeout(() => setMessage(""), 3000);
+    } else {
+      alert(`Voice input for field "${field}" is not supported.`);
+    }
+  };
+
   const handleEditToggle = () => {
     setEditing(!editing);
   };
@@ -70,56 +129,10 @@ const Profile = ({ currentUser }) => {
     setEditing(false);
   };
 
-  const handleVoiceInput = (field, text) => {
-    if (!text || !text.trim()) {
-      alert("No speech detected.");
-      return;
-    }
-
-    if (field === "firstName") {
-      setProfile((prev) => ({
-        ...prev,
-        firstName: text.trim(),
-      }));
-    } else if (field === "lastName") {
-      setProfile((prev) => ({
-        ...prev,
-        lastName: text.trim(),
-      }));
-    } else if (field === "dateOfBirth") {
-      const cleaned = text.replace(/(\d+)(st|nd|rd|th)/gi, "$1");
-      const parsedDate = new Date(cleaned);
-      if (!isNaN(parsedDate)) {
-        const isoDate = parsedDate.toISOString().substring(0, 10);
-        setProfile((prev) => ({
-          ...prev,
-          dateOfBirth: isoDate,
-        }));
-      } else {
-        alert(`Could not parse date from "${text}".`);
-      }
-    } else if (field === "exercisePreferences") {
-      const items = text
-        .split(",")
-        .map((t) => t.trim().toLowerCase())
-        .filter(Boolean);
-
-      const matchedIds = exercises
-        .filter(
-          (ex) => items.includes(ex.name.toLowerCase()) || items.includes(ex.id.toLowerCase())
-        )
-        .map((ex) => ex.id);
-
-      if (matchedIds.length) {
-        setProfile((prev) => ({
-          ...prev,
-          exercisePreferences: matchedIds,
-        }));
-      } else {
-        alert(`No matching exercises found in "${text}".`);
-      }
-    }
-  };
+  const renderVoiceButton = (field) =>
+    voiceEnabled && (
+      <VoiceRecognition onResult={(text) => handleVoiceInput(field, text)} />
+    );
 
   return (
     <Card sx={{ maxWidth: 600, margin: "auto", mt: 5, p: 2 }}>
@@ -151,6 +164,7 @@ const Profile = ({ currentUser }) => {
                 setVoiceEnabled={setVoiceEnabled}
               />
             </div>
+
             {/* First Name */}
             <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
               <TextField
@@ -161,9 +175,7 @@ const Profile = ({ currentUser }) => {
                 value={profile.firstName}
                 onChange={handleChange}
               />
-              { voiceEnabled && (
-              <VoiceRecognition onResult={(text) => handleVoiceInput("firstName", text)} />
-              )}
+              {renderVoiceButton("firstName")}
             </div>
 
             {/* Last Name */}
@@ -176,9 +188,7 @@ const Profile = ({ currentUser }) => {
                 value={profile.lastName}
                 onChange={handleChange}
               />
-              { voiceEnabled && (
-              <VoiceRecognition onResult={(text) => handleVoiceInput("lastName", text)} />
-              )}
+              {renderVoiceButton("lastName")}
             </div>
 
             {/* Date of Birth */}
@@ -194,9 +204,7 @@ const Profile = ({ currentUser }) => {
                 value={profile.dateOfBirth}
                 onChange={handleChange}
               />
-              { voiceEnabled && (
-              <VoiceRecognition onResult={(text) => handleVoiceInput("dateOfBirth", text)} />
-              )}
+              {renderVoiceButton("dateOfBirth")}
             </div>
 
             {/* Preferred Exercises */}
@@ -230,11 +238,7 @@ const Profile = ({ currentUser }) => {
                   ))}
                 </Select>
               </FormControl>
-              { voiceEnabled && (
-              <VoiceRecognition
-                onResult={(text) => handleVoiceInput("exercisePreferences", text)}
-              />
-              )}
+              {renderVoiceButton("exercisePreferences")}
             </div>
           </>
         ) : (
@@ -246,17 +250,28 @@ const Profile = ({ currentUser }) => {
               <strong>Last Name:</strong> {profile.lastName || "Not set"}
             </Typography>
             <Typography variant="body1">
-              <strong>Date of Birth:</strong> {profile.dateOfBirth || "Not set"}
+              <strong>Date of Birth:</strong>{" "}
+              {profile.dateOfBirth
+                ? new Date(profile.dateOfBirth).toDateString()
+                : "Not set"}
             </Typography>
             <Typography variant="body1">
               <strong>Preferred Exercises:</strong>{" "}
               {profile.exercisePreferences.length > 0
                 ? profile.exercisePreferences
-                    .map((id) => exercises.find((ex) => ex.id === id)?.name || id)
+                    .map(
+                      (id) => exercises.find((ex) => ex.id === id)?.name || id
+                    )
                     .join(", ")
                 : "Not set"}
             </Typography>
           </>
+        )}
+
+        {message && (
+          <Typography sx={{ mt: 2, color: "green", textAlign: "center" }}>
+            {message}
+          </Typography>
         )}
       </CardContent>
       <CardActions sx={{ justifyContent: "center" }}>
