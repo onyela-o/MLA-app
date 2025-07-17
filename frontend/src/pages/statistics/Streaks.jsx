@@ -13,7 +13,10 @@ const EncouragingMessage = ({ lastDateInStreak }) => {
   return (
     <>
       {!isStreakEndToday && !isStreakEndYesterday && (
-        <p>Workout today and restart your exercise journey!</p>
+        <p>
+          Add a workout today <Link to="/trackExercise">here</Link> and restart your exercise
+          journey!
+        </p>
       )}
       {isStreakEndYesterday && (
         <p>
