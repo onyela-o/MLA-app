@@ -44,8 +44,19 @@ def compute_streaks(dates: List[datetime]) ->  dict[str, Optional[Union[int, dat
 
     longest_streak = streak_lengths.max()
 
-    # Current streak is streak group containing the last date
-    current_streak = streak_lengths.iloc[-1]
+    # Current streak
+    today = datetime.now().date()
+    last_exercise_date = days.iloc[-1].date()
+
+    if (today - last_exercise_date).days == 0:
+        # User has exercised today
+        current_streak = streak_lengths.iloc[-1]
+    elif (today - last_exercise_date).days == 1:
+        # User hasn't exercised today, but streak is still valid as they still have time to exercise
+        current_streak = streak_lengths.iloc[-1]
+    else:
+        # Streak is broken
+        current_streak = 0
 
     last_date_in_streak = days.iloc[-1]
 

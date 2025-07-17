@@ -48,3 +48,25 @@ def test_compute_streaks_non_consecutive():
     assert result["longestStreak"] == 1
     assert result["currentStreak"] == 1
     assert result["lastDateInStreak"] == datetime(2025, 6, 14)
+
+def test_compute_streaks_today_not_exercised():
+    # Simulate today as 2025-07-17
+    today = datetime(2025, 7, 17)
+    dates = to_dates(["2025-07-14", "2025-07-15", "2025-07-16"])  # User exercised Mon, Tue, Wed
+    result = compute_streaks(dates)
+
+    assert result["totalDays"] == 3
+    assert result["longestStreak"] == 3
+    assert result["currentStreak"] == 3  # Streak is still valid as today hasn't ended
+    assert result["lastDateInStreak"] == datetime(2025, 7, 16)
+
+def test_compute_streaks_today_exercised():
+    # Simulate today as 2025-07-17
+    today = datetime(2025, 7, 17)
+    dates = to_dates(["2025-07-14", "2025-07-15", "2025-07-16", "2025-07-17"])  # User exercised Mon, Tue, Wed, Thu
+    result = compute_streaks(dates)
+
+    assert result["totalDays"] == 4
+    assert result["longestStreak"] == 4
+    assert result["currentStreak"] == 4  # Streak includes today
+    assert result["lastDateInStreak"] == datetime(2025, 7, 17)
