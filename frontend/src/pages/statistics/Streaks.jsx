@@ -1,10 +1,8 @@
 import { Link } from "react-router-dom";
 import { CardContent, Typography } from "@mui/material";
-import { useEffect, useState } from "react";
-import { request, gql } from "graphql-request";
-import config from "../../config/config";
 import { isToday, isYesterday } from "./streaks.utils";
 import { StreaksData, StreakCard } from "./Statistics.styles";
+import { useStreaksStats } from "../../hooks/useStreaksStats";
 
 const EncouragingMessage = ({ lastDateInStreak }) => {
   const isStreakEndToday = isToday(new Date(lastDateInStreak ?? ""));
@@ -55,32 +53,15 @@ const StreakCards = ({ streakSummary }) => {
 };
 
 export const Streaks = ({ currentUser }) => {
-  const [streakData, setStreakData] = useState(null);
-  useEffect(() => {
-    const fetchStreakStatistics = async () => {
-      const query = gql`
-        query GetUserExcerciseStreak($username: String!) {
-          userStreakSummary(username: $username) {
-            totalDays
-            longestStreak
-            currentStreak
-            lastDateInStreak
-          }
-        }
-      `;
+  const { streakData, loading, error } = useStreaksStats(currentUser);
 
-      try {
-        const data = await request(`${config.apiUrl}/stats/`, query, {
-          username: currentUser,
-        });
-        setStreakData(data.userStreakSummary);
-      } catch (error) {
-        console.error("Failed to fetch stats:", error?.message);
-      }
-    };
+  if (loading) {
+    return <p>Loading streak data...</p>;
+  }
 
-    fetchStreakStatistics();
-  }, [currentUser]);
+  if (error) {
+    return <p>Oops! Try again later</p>;
+  }
 
   return (
     <div className="streaks-container">
