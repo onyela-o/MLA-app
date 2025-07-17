@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, Typography, Stack } from "@mui/material";
 import { useEffect, useState } from "react";
 import { request, gql } from "graphql-request";
-import config from "../config/config";
+import config from "../../config/config";
 
 const ResponsiveCards = ({ streakSummary }) => {
   const { totalDays, longestStreak, currentStreak, lastDateInStreak } = streakSummary || {};
