@@ -11,6 +11,7 @@ import Box from "@mui/material/Box";
 import SummaryIcon from "@mui/icons-material/Subject";
 import BarChartIcon from "@mui/icons-material/BarChart";
 import WhatshotIcon from "@mui/icons-material/Whatshot";
+import { Streaks } from "./Streaks";
 
 const Statistics = ({ currentUser }) => {
   const [exercises, setExercises] = useState([]);
@@ -63,10 +64,9 @@ const Statistics = ({ currentUser }) => {
             <Dashboard currentUser={currentUser} />
           </DashboardWrapper>
         )}
-        {tabIndex === 2 && <p>Streaks coming soon!</p>}
+        {tabIndex === 2 && <Streaks currentUser={currentUser} />}
       </Box>
     </Box>
   );
 };
-
 export default Statistics;
