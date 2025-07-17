@@ -14,8 +14,7 @@ const EncouragingMessage = ({ lastDateInStreak }) => {
     <>
       {!isStreakEndToday && !isStreakEndYesterday && (
         <p>
-          Add a workout today <Link to="/trackExercise">here</Link> and restart your exercise
-          journey!
+          <Link to="/trackExercise">Add a workout today</Link> and restart your exercise journey!
         </p>
       )}
       {isStreakEndYesterday && (
@@ -76,8 +75,7 @@ export const Streaks = ({ currentUser }) => {
         });
         setStreakData(data.userStreakSummary);
       } catch (error) {
-        console.log("eeeeek");
-        // console.error("GraphQL fetch error:", error?.message);
+        console.error("Failed to fetch stats:", error?.message);
       }
     };
 
