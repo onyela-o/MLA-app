@@ -3,6 +3,7 @@ import { Card, CardContent, Typography, Stack } from "@mui/material";
 import { useEffect, useState } from "react";
 import { request, gql } from "graphql-request";
 import config from "../../config/config";
+import { isToday, isYesterday } from "./streaks.utils";
 
 const ResponsiveCards = ({ streakSummary }) => {
   const { totalDays, longestStreak, currentStreak, lastDateInStreak } = streakSummary || {};
@@ -18,6 +19,9 @@ const ResponsiveCards = ({ streakSummary }) => {
 
   return (
     <div className="streaks-data">
+      {!isStreakEndToday && !isStreakEndYesterday && (
+        <p>Workout today and restart your exercise journey!</p>
+      )}
       {isStreakEndYesterday && (
         <p>
           Don’t break the chain! Log a workout for today <Link to="/trackExercise">here</Link> and
@@ -52,24 +56,6 @@ const ResponsiveCards = ({ streakSummary }) => {
   );
 };
 
-const isSameDay = (date1, date2) => {
-  return (
-    date1.getDate() === date2.getDate() &&
-    date1.getMonth() === date2.getMonth() &&
-    date1.getFullYear() === date2.getFullYear()
-  );
-};
-const isToday = (date) => {
-  const today = new Date();
-  return isSameDay(date, today);
-};
-
-const isYesterday = (date) => {
-  const yesterday = new Date();
-  yesterday.setDate(yesterday.getDate() - 1);
-  return isSameDay(date, yesterday);
-};
-
 export const Streaks = ({ currentUser }) => {
   const [streakData, setStreakData] = useState(null);
   useEffect(() => {
@@ -90,7 +76,6 @@ export const Streaks = ({ currentUser }) => {
           username: currentUser,
         });
         setStreakData(data.userStreakSummary);
-        console.log("CURRENT DATA", data);
       } catch (error) {
         console.log("eeeeek");
         // console.error("GraphQL fetch error:", error?.message);
