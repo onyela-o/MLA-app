@@ -67,7 +67,7 @@ export const Streaks = ({ currentUser }) => {
     <div className="streaks-container">
       <h2>Workout Streaks</h2>
       {streakData && <EncouragingMessage lastDateInStreak={streakData.lastDateInStreak} />}
-      {streakData ? <StreakCards streakSummary={streakData} /> : <p>Loading streak data...</p>}
+      {streakData ? <StreakCards streakSummary={streakData} /> : <p>No data available</p>}
     </div>
   );
 };
