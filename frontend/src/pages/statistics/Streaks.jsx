@@ -5,20 +5,12 @@ import { request, gql } from "graphql-request";
 import config from "../../config/config";
 import { isToday, isYesterday } from "./streaks.utils";
 
-const ResponsiveCards = ({ streakSummary }) => {
-  const { totalDays, longestStreak, currentStreak, lastDateInStreak } = streakSummary || {};
-
-  const cardData = [
-    { label: "Total Workouts", value: totalDays },
-    { label: "Longest Streak", value: longestStreak },
-    { label: "Current Streak", value: currentStreak },
-  ];
-
-  const isStreakEndToday = lastDateInStreak ? isToday(new Date(lastDateInStreak)) : false;
-  const isStreakEndYesterday = lastDateInStreak ? isYesterday(new Date(lastDateInStreak)) : false;
+const EncouragingMessage = ({ lastDateInStreak }) => {
+  const isStreakEndToday = isToday(new Date(lastDateInStreak ?? ""));
+  const isStreakEndYesterday = isYesterday(new Date(lastDateInStreak ?? ""));
 
   return (
-    <div className="streaks-data">
+    <>
       {!isStreakEndToday && !isStreakEndYesterday && (
         <p>Workout today and restart your exercise journey!</p>
       )}
@@ -29,6 +21,20 @@ const ResponsiveCards = ({ streakSummary }) => {
         </p>
       )}
       {isStreakEndToday && <p>Great job! You've added another day to your streak!</p>}
+    </>
+  );
+};
+const ResponsiveCards = ({ streakSummary }) => {
+  const { totalDays, longestStreak, currentStreak } = streakSummary || {};
+
+  const cardData = [
+    { label: "Total Workouts", value: totalDays },
+    { label: "Longest Streak", value: longestStreak },
+    { label: "Current Streak", value: currentStreak },
+  ];
+
+  return (
+    <div className="streaks-data">
       <Stack
         direction="row"
         spacing={2}
@@ -88,6 +94,7 @@ export const Streaks = ({ currentUser }) => {
   return (
     <div className="streaks-container">
       <h2>Workout Streaks</h2>
+      {streakData && <EncouragingMessage lastDateInStreak={streakData.lastDateInStreak} />}
       {streakData ? <ResponsiveCards streakSummary={streakData} /> : <p>Loading streak data...</p>}
     </div>
   );
