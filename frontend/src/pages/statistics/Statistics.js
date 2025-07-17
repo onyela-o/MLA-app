@@ -53,18 +53,18 @@ const Statistics = ({ currentUser }) => {
         }}
       >
         <Tab icon={<SummaryIcon />} iconPosition="start" label="Summary" />
-        <Tab icon={<BarChartIcon />} iconPosition="start" label="Charts" />
         <Tab icon={<WhatshotIcon />} iconPosition="start" label="Streaks" />
+        <Tab icon={<BarChartIcon />} iconPosition="start" label="Charts" />
       </Tabs>
 
       <Box sx={{ flexGrow: 1, p: 2 }}>
         {tabIndex === 0 && <OverallEffortSummary currentUser={currentUser} exercises={exercises} />}
-        {tabIndex === 1 && (
+        {tabIndex === 1 && <Streaks currentUser={currentUser} />}
+        {tabIndex === 2 && (
           <DashboardWrapper>
             <Dashboard currentUser={currentUser} />
           </DashboardWrapper>
         )}
-        {tabIndex === 2 && <Streaks currentUser={currentUser} />}
       </Box>
     </Box>
   );
