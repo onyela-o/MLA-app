@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { Card, CardContent, Typography, Stack } from "@mui/material";
+import { CardContent, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import { request, gql } from "graphql-request";
 import config from "../../config/config";
 import { isToday, isYesterday } from "./streaks.utils";
+import { StreaksData, StreakCard } from "./Statistics.styles";
 
 const EncouragingMessage = ({ lastDateInStreak }) => {
   const isStreakEndToday = isToday(new Date(lastDateInStreak ?? ""));
@@ -24,7 +25,7 @@ const EncouragingMessage = ({ lastDateInStreak }) => {
     </>
   );
 };
-const ResponsiveCards = ({ streakSummary }) => {
+const StreakCards = ({ streakSummary }) => {
   const { totalDays, longestStreak, currentStreak } = streakSummary || {};
 
   const cardData = [
@@ -34,31 +35,20 @@ const ResponsiveCards = ({ streakSummary }) => {
   ];
 
   return (
-    <div className="streaks-data">
-      <Stack
-        direction="row"
-        spacing={2}
-        flexWrap="nowrap"
-        justifyContent="center"
-        sx={{
-          overflowX: "auto",
-          padding: 1,
-        }}
-      >
-        {cardData.map((data, index) => (
-          <Card key={index} sx={{ minWidth: 160, maxWidth: 180, flexShrink: 0 }}>
-            <CardContent sx={{ padding: 1.5 }}>
-              <Typography variant="subtitle1" fontWeight="bold">
-                {data.label}
-              </Typography>
-              <Typography variant="h6" fontWeight="bold" textAlign="center">
-                {data.value}
-              </Typography>
-            </CardContent>
-          </Card>
-        ))}
-      </Stack>
-    </div>
+    <StreaksData>
+      {cardData.map((data, index) => (
+        <StreakCard key={index}>
+          <CardContent sx={{ padding: 1.5 }}>
+            <Typography variant="subtitle1" fontWeight="bold">
+              {data.label}
+            </Typography>
+            <Typography variant="h6" fontWeight="bold" textAlign="center">
+              {data.value}
+            </Typography>
+          </CardContent>
+        </StreakCard>
+      ))}
+    </StreaksData>
   );
 };
 
@@ -95,7 +85,7 @@ export const Streaks = ({ currentUser }) => {
     <div className="streaks-container">
       <h2>Workout Streaks</h2>
       {streakData && <EncouragingMessage lastDateInStreak={streakData.lastDateInStreak} />}
-      {streakData ? <ResponsiveCards streakSummary={streakData} /> : <p>Loading streak data...</p>}
+      {streakData ? <StreakCards streakSummary={streakData} /> : <p>Loading streak data...</p>}
     </div>
   );
 };

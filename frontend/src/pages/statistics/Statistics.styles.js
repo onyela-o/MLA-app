@@ -100,3 +100,23 @@ export const TabPanelWrapper = styled(Box)`
   padding: 20px;
   overflow-y: auto;
 `;
+
+export const StreaksData = styled.div`
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 1rem;
+  gap: 1rem;
+`;
+
+export const StreakCard = styled.div`
+  min-width: 160px;
+  max-width: 180px;
+  flex-shrink: 0;
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: ${({ theme }) => theme.borderRadius};
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  text-align: center;
+`;
