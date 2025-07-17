@@ -30,8 +30,6 @@ export const Duration = styled.p`
   color: ${({ theme }) => theme.colors.text};
 `;
 
-
-
 export const DateText = styled.div`
   display: flex;
   align-items: center;
@@ -47,8 +45,8 @@ export const Header = styled.h3`
   margin-bottom: ${({ theme }) => theme.spacing.md};
 `;
 
-export const Card = styled.div`
-  background-color: white;
+export const JournalCard = styled.div`
+  background-color: ${({ theme }) => theme.colors.cardBackground};
   border: 1px solid
     ${({ index, theme }) => {
       const colors = [theme.colors.coral, theme.colors.peach];
@@ -63,7 +61,6 @@ export const Card = styled.div`
   gap: ${({ theme }) => theme.spacing.sm};
 `;
 
-
 export const IconWrapper = styled.div`
   display: flex;
   align-items: center;
@@ -74,7 +71,6 @@ export const Info = styled.div`
   display: flex;
   flex-direction: column;
 `;
-
 
 export const NoData = styled.div`
   text-align: center;
