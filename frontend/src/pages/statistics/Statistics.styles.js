@@ -12,9 +12,9 @@ export const SectionTitle = styled.h4`
 export const ExerciseCard = styled.div`
   background-color: white;
   border: 1px solid
-    ${({ theme, index }) => {
+    ${({ theme, $index }) => {
       const colors = [theme.colors.coral, theme.colors.peach];
-      return colors[index % colors.length];
+      return colors[$index % colors.length];
     }};
   padding: ${({ theme }) => theme.spacing.md};
   border-radius: ${({ theme }) => theme.borderRadius};
