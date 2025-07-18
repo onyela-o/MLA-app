@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { request, gql } from "graphql-request";
 import config from "../config/config";
+import { GET_USER_EXERCISE_STREAK } from "../graphql/queries/queries";
 
 export const useStreaksStats = (username) => {
   const [streakData, setStreakData] = useState(null);
@@ -14,19 +15,10 @@ export const useStreaksStats = (username) => {
       setLoading(true);
       setError(null);
 
-      const query = gql`
-        query GetUserExcerciseStreak($username: String!) {
-          userStreakSummary(username: $username) {
-            totalDays
-            longestStreak
-            currentStreak
-            lastDateInStreak
-          }
-        }
-      `;
-
       try {
-        const data = await request(`${config.apiUrl}/stats/`, query, { username });
+        const data = await request(`${config.apiUrl}/stats/`, GET_USER_EXERCISE_STREAK, {
+          username,
+        });
         setStreakData(data.userStreakSummary);
       } catch (err) {
         console.error("Fetch error:", err.message);
