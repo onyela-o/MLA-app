@@ -13,7 +13,9 @@ export function useFetchExercises() {
 
       const filtered = allExercises.filter((ex) => {
         const date = new Date(ex.date);
+
         return (
+          ex.username &&
           ex.username.toLowerCase() === username.toLowerCase() &&
           date >= new Date(startDate) &&
           date <= new Date(endDate)

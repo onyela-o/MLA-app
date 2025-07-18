@@ -1,10 +1,5 @@
 import styled from "styled-components";
-
-export const StatsContainer = styled.div`
-  max-width: 700px;
-  margin: 0 auto;
-  padding: ${({ theme }) => theme.spacing.lg};
-`;
+import { Tabs, Tab, Box } from "@mui/material";
 
 export const SectionTitle = styled.h4`
   margin-top: ${({ theme }) => theme.spacing.lg};

@@ -39,21 +39,33 @@ const Statistics = ({ currentUser }) => {
   };
 
   return (
-    <StatsContainer>
-      <SectionTitle>Well done, {currentUser}! This is your overall effort:</SectionTitle>
+    <Box sx={{ display: "flex", height: "100%" }}>
+      <Tabs
+        orientation="vertical"
+        value={tabIndex}
+        onChange={handleChange}
+        aria-label="Statistics Tabs"
+        sx={{
+          borderRight: 1,
+          borderColor: "divider",
+          minWidth: 150,
+        }}
+      >
+        <Tab icon={<SummaryIcon />} iconPosition="start" label="Summary" />
+        <Tab icon={<BarChartIcon />} iconPosition="start" label="Charts" />
+        <Tab icon={<WhatshotIcon />} iconPosition="start" label="Streaks" />
+      </Tabs>
 
-      {exercises.length > 0 ? (
-        exercises.map((item, index) => (
-          <ExerciseCard key={index} index={index}>
-            <ExerciseLabel>{item.exerciseType}</ExerciseLabel>
-            <Duration>Total Duration: {item.totalDuration} min</Duration>
-          </ExerciseCard>
-        ))
-      ) : (
-        <NoData>No data available</NoData>
-      )}
-      {tabIndex === 2 && <p>Streaks coming soon!</p>}
-    </StatsContainer>
+      <Box sx={{ flexGrow: 1, p: 2 }}>
+        {tabIndex === 0 && <OverallEffortSummary currentUser={currentUser} exercises={exercises} />}
+        {tabIndex === 1 && (
+          <DashboardWrapper>
+            <Dashboard currentUser={currentUser} />
+          </DashboardWrapper>
+        )}
+        {tabIndex === 2 && <p>Streaks coming soon!</p>}
+      </Box>
+    </Box>
   );
 };
 
