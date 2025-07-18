@@ -1,19 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { useUserStats } from "../../hooks/useUserStats";
 import Dashboard from "../../components/dashboard/Dashboard";
-import {
-  StatsContainer,
-  SectionTitle,
-  ExerciseCard,
-  ExerciseLabel,
-  Duration,
-  DashboardWrapper,
-  NoData,
-} from "./Statistics.styles";
+import { DashboardWrapper } from "./Statistics.styles";
+import { OverallEffortSummary } from "./OverallEffortSummary";
+
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
+import Box from "@mui/material/Box";
+
+import SummaryIcon from "@mui/icons-material/Subject";
+import BarChartIcon from "@mui/icons-material/BarChart";
+import WhatshotIcon from "@mui/icons-material/Whatshot";
 
 const Statistics = ({ currentUser }) => {
   const [exercises, setExercises] = useState([]);
-  const { fetchUserStats, loading, error } = useUserStats();
+  const { fetchUserStats } = useUserStats();
+
+  const [tabIndex, setTabIndex] = useState(0);
 
   const fetchStatistics = async () => {
     if (!currentUser) return;
@@ -31,27 +34,26 @@ const Statistics = ({ currentUser }) => {
     fetchStatistics();
   }, [currentUser]);
 
+  const handleChange = (event, newValue) => {
+    setTabIndex(newValue);
+  };
+
   return (
-    <>
-      <StatsContainer>
-        <SectionTitle>Well done, {currentUser}! This is your overall effort:</SectionTitle>
+    <StatsContainer>
+      <SectionTitle>Well done, {currentUser}! This is your overall effort:</SectionTitle>
 
-        {exercises.length > 0 ? (
-          exercises.map((item, index) => (
-            <ExerciseCard key={index} index={index}>
-              <ExerciseLabel>{item.exerciseType}</ExerciseLabel>
-              <Duration>Total Duration: {item.totalDuration} min</Duration>
-            </ExerciseCard>
-          ))
-        ) : (
-          <NoData>No data available</NoData>
-        )}
-      </StatsContainer>
-
-      <DashboardWrapper>
-        <Dashboard currentUser={currentUser} />
-      </DashboardWrapper>
-    </>
+      {exercises.length > 0 ? (
+        exercises.map((item, index) => (
+          <ExerciseCard key={index} index={index}>
+            <ExerciseLabel>{item.exerciseType}</ExerciseLabel>
+            <Duration>Total Duration: {item.totalDuration} min</Duration>
+          </ExerciseCard>
+        ))
+      ) : (
+        <NoData>No data available</NoData>
+      )}
+      {tabIndex === 2 && <p>Streaks coming soon!</p>}
+    </StatsContainer>
   );
 };
 
