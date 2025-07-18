@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { request, gql } from "graphql-request";
+import { request } from "graphql-request";
 import config from "../config/config";
 import { GET_USER_EXERCISE_STREAK } from "../graphql/queries/queries";
 
