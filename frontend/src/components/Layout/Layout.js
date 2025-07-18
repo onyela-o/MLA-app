@@ -13,7 +13,8 @@ import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
 import { ThemeProvider as StyledThemeProvider } from "styled-components";
 
 import { defaultTheme, contrastTheme } from "../../styles/theme";
-import { muiTheme } from "../../styles/muiTheme";
+import { makeMuiTheme } from "../../styles/muiTheme";
+
 import { GlobalStyle } from "../../styles/GlobalStyle";
 
 export default function Layout({ children }) {
@@ -26,7 +27,7 @@ export default function Layout({ children }) {
   // High-contrast toggle
   const { isHighContrast, toggleHighContrast } = useHighContrastMode();
   const activeTheme = isHighContrast ? contrastTheme : defaultTheme;
-  const muiBuiltTheme = muiTheme;
+  const muiBuiltTheme = makeMuiTheme;
   return (
     <MuiThemeProvider theme={muiBuiltTheme}>
       <StyledThemeProvider theme={activeTheme}>
