@@ -105,11 +105,11 @@ class Query:
     def user_activities(self, username: str) -> List[Exercise]:
         """Query to get all activities for a specific user in ascending order"""
         stats_service = StatsService(ExerciseDB.get_exercises_collection())
-        all_activites = [
+        all_activities = [
             Exercise.from_pydantic(ExerciseModel.from_dict(doc))
             for doc in stats_service.get_user_activities(username)
         ]
-        return all_activites
+        return all_activities
 
     @strawberry.field
     def user_streak_summary(self, username: str) -> Optional[StreakSummary]:

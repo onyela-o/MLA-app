@@ -1,28 +1,28 @@
 import { Link } from "react-router-dom";
 import { CardContent, Typography } from "@mui/material";
-import { isToday, isYesterday } from "./streaks.utils";
 import { StreaksData, StreakCard } from "./Statistics.styles";
 import { useStreaksStats } from "../../hooks/useStreaksStats";
+import { isToday, isYesterday } from "date-fns";
 
 const EncouragingMessage = ({ lastDateInStreak }) => {
-  const isStreakEndToday = isToday(new Date(lastDateInStreak ?? ""));
-  const isStreakEndYesterday = isYesterday(new Date(lastDateInStreak ?? ""));
+  const isTodayIncludedInStreak = isToday(new Date(lastDateInStreak ?? ""));
+  const isYesterdayIncludedInStreak = isYesterday(new Date(lastDateInStreak ?? ""));
 
   return (
-    <>
-      {!isStreakEndToday && !isStreakEndYesterday && (
-        <p>
-          <Link to="/trackExercise">Add a workout today</Link> and restart your exercise journey!
-        </p>
+    <p aria-live="polite">
+      {!isTodayIncludedInStreak && !isYesterdayIncludedInStreak && (
+        <>
+          Start fresh! <Link to="/trackExercise">Log a workout today</Link> and build a new streak.
+        </>
       )}
-      {isStreakEndYesterday && (
-        <p>
+      {isYesterdayIncludedInStreak && (
+        <>
           Don’t break the chain! Log a workout for today <Link to="/trackExercise">here</Link> and
           keep the streak strong.
-        </p>
+        </>
       )}
-      {isStreakEndToday && <p>Great job! You've added another day to your streak!</p>}
-    </>
+      {isTodayIncludedInStreak && <>Great job! You've added another day to your streak!</>}
+    </p>
   );
 };
 const StreakCards = ({ streakSummary }) => {

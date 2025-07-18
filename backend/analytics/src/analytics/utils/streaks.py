@@ -12,7 +12,7 @@ def compute_streaks(dates: List[datetime]) ->  dict[str, Optional[Union[int, dat
         dates (List[datetime]): A list of datetime objects representing activity dates.
     Returns:
         dict: A dictionary with the following keys:
-            - 'totalDays' (int): The total number of unique days of excerise.
+            - 'totalDays' (int): The total number of unique days of exercise.
             - 'longestStreak' (int): The length of the longest consecutive-day streak.
             - 'currentStreak' (int): The length of the current consecutive-day streak ending with the latest date.
             - 'lastDateInStreak' (datetime or None): The last date in the current streak, or None if input is empty.
