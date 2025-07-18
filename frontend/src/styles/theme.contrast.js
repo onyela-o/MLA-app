@@ -5,6 +5,7 @@ export const contrastTheme = {
     primary: "#0072B2", // blue
     primaryHover: "#005A9C",
     background: "#FFFFFF",
+    cardBackground: "#FFFFFF",
     surface: "#F7F7F7",
     text: "#000000",
     success: "#009E73", // teal

@@ -14,7 +14,7 @@ import {
   DateNav,
   DateText,
   Header,
-  Card,
+  JournalCard,
   IconWrapper,
   Info,
   ExerciseTitle,
@@ -102,103 +102,92 @@ const Journal = ({ currentUser }) => {
       {fetchError && <p style={{ color: "red" }}>Failed to fetch: {fetchError.message}</p>}
       {updateError && <p style={{ color: "red" }}>Failed to update: {updateError.message}</p>}
 
-      {exercises.length > 0 ? (
-        exercises.map((exercise, index) => {
-          const matchedExercise = exercisesConst.find(
-            (ex) =>
-              ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
-          );
-          const IconComponent = matchedExercise?.icon;
+      {exercises.length > 0
+        ? exercises.map((exercise, index) => {
+            const matchedExercise = exercisesConst.find(
+              (ex) => ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
+            );
+            const IconComponent = matchedExercise?.icon;
 
-          return (
-            <Card key={`${exercise._id}-${exercise.date}-${index}`} index={index}>
-              <IconWrapper>
-                {IconComponent && <IconComponent fontSize="large" />}
-              </IconWrapper>
-              <Info>
-                {exercise.isEditing ? (
-                  <>
-                    <FormField>
-                      <TextField
-                        label="Duration"
-                        type="number"
-                        fullWidth
-                        variant="outlined"
+            return (
+              <JournalCard key={`${exercise._id}-${exercise.date}-${index}`} index={index}>
+                <IconWrapper>{IconComponent && <IconComponent fontSize="large" />}</IconWrapper>
+                <Info>
+                  {exercise.isEditing ? (
+                    <>
+                      <FormField>
+                        <TextField
+                          label="Duration"
+                          type="number"
+                          fullWidth
+                          variant="outlined"
+                          size="small"
+                          value={isNaN(exercise.duration) ? "" : exercise.duration}
+                          placeholder={
+                            exercise.duration ? `${exercise.duration} minutes` : "Enter duration"
+                          }
+                          onChange={(e) =>
+                            updateExerciseField(
+                              index,
+                              "duration",
+                              e.target.value === "" ? "" : parseInt(e.target.value, 10)
+                            )
+                          }
+                          InputProps={{
+                            endAdornment: <InputAdornment position="end">mins</InputAdornment>,
+                          }}
+                        />
+                      </FormField>
+                      <FormField>
+                        <TextField
+                          label="Description"
+                          fullWidth
+                          variant="outlined"
+                          size="small"
+                          value={exercise.description || ""}
+                          placeholder={exercise.description || "Enter description"}
+                          onChange={(e) =>
+                            updateExerciseField(index, "description", e.target.value)
+                          }
+                        />
+                      </FormField>
+                      <Button
                         size="small"
-                        value={isNaN(exercise.duration) ? "" : exercise.duration}
-                        placeholder={
-                          exercise.duration
-                            ? `${exercise.duration} minutes`
-                            : "Enter duration"
-                        }
-                        onChange={(e) =>
-                          updateExerciseField(
-                            index,
-                            "duration",
-                            e.target.value === ""
-                              ? ""
-                              : parseInt(e.target.value, 10)
-                          )
-                        }
-                        InputProps={{
-                          endAdornment: (
-                            <InputAdornment position="end">mins</InputAdornment>
-                          ),
-                        }}
-                      />
-                    </FormField>
-                    <FormField>
-                      <TextField
-                        label="Description"
-                        fullWidth
-                        variant="outlined"
-                        size="small"
-                        value={exercise.description || ""}
-                        placeholder={
-                          exercise.description || "Enter description"
-                        }
-                        onChange={(e) =>
-                          updateExerciseField(index, "description", e.target.value)
-                        }
-                      />
-                    </FormField>
-                    <Button
-                      size="small"
-                      onClick={() => saveExercise(index)}
-                      disabled={updateLoading}
-                    >
-                      {updateLoading ? "Saving..." : "Save"}
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <ExerciseTitle>{matchedExercise?.name ?? exercise.exerciseType}</ExerciseTitle>
-                    <Duration>
-                      <strong>Duration:</strong> {exercise.duration} mins
-                    </Duration>
-                    <div>{moment(exercise.date).format("dddd, MMM D")}</div>
-                    {exercise.description && (
-                      <div>
-                        <strong>Description:</strong> {exercise.description}
-                      </div>
-                    )}
-                    <Button size="small" onClick={() => toggleEdit(index)}>
-                      Edit
-                    </Button>
-                  </>
-                )}
-              </Info>
-            </Card>
-          );
-        })
-      ) : (
-        !fetchLoading && (
-          <NoData>
-            <SentimentDissatisfiedIcon style={{ fontSize: "2rem", marginBottom: "0.5rem" }} />
-            <div>No exercises found for this period.</div>
-          </NoData>
-        )
-      )}
+                        onClick={() => saveExercise(index)}
+                        disabled={updateLoading}
+                      >
+                        {updateLoading ? "Saving..." : "Save"}
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <ExerciseTitle>
+                        {matchedExercise?.name ?? exercise.exerciseType}
+                      </ExerciseTitle>
+                      <Duration>
+                        <strong>Duration:</strong> {exercise.duration} mins
+                      </Duration>
+                      <div>{moment(exercise.date).format("dddd, MMM D")}</div>
+                      {exercise.description && (
+                        <div>
+                          <strong>Description:</strong> {exercise.description}
+                        </div>
+                      )}
+                      <Button size="small" onClick={() => toggleEdit(index)}>
+                        Edit
+                      </Button>
+                    </>
+                  )}
+                </Info>
+              </JournalCard>
+            );
+          })
+        : !fetchLoading && (
+            <NoData>
+              <SentimentDissatisfiedIcon style={{ fontSize: "2rem", marginBottom: "0.5rem" }} />
+              <div>No exercises found for this period.</div>
+            </NoData>
+          )}
     </JournalContainer>
   );
 };

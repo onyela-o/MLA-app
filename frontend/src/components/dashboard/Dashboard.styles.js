@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const DashboardContainer = styled.div`
   max-width: 100%;
@@ -8,7 +8,7 @@ export const DashboardContainer = styled.div`
 `;
 
 export const DashboardSection = styled.section`
-  background-color: white;
+  background-color: ${({ theme }) => theme.colors.cardBackground};
   border-radius: ${({ theme }) => theme.borderRadius};
   padding: ${({ theme }) => theme.spacing.md};
   margin-bottom: ${({ theme }) => theme.spacing.lg};
@@ -57,5 +57,3 @@ export const LoadingMessage = styled.div`
   color: ${({ theme }) => theme.colors.textSecondary};
   margin-top: ${({ theme }) => theme.spacing.md};
 `;
-
-

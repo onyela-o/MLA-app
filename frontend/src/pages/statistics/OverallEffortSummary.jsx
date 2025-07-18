@@ -7,7 +7,7 @@ export const OverallEffortSummary = ({ currentUser, exercises }) => {
       <SectionTitle>Well done, {currentUser}! This is your overall effort:</SectionTitle>
       {exercises.length > 0 ? (
         exercises.map((item, index) => (
-          <ExerciseCard key={index} index={index}>
+          <ExerciseCard key={index} $index={index}>
             <ExerciseLabel>{item.exerciseType}</ExerciseLabel>
             <Duration>Total Duration: {item.totalDuration} min</Duration>
           </ExerciseCard>
