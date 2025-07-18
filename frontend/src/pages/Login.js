@@ -7,15 +7,14 @@ import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseLogin } from "../hooks/useFirebaseLogin";
 import VoiceRecognition from "../components/VoiceRecognition";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
-import { cleanEmailVoiceToText } from "../helpers/cleanEmailSpeech";
+import { cleanEmailSpeech } from "../helpers/cleanEmailSpeech";
 import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";
-
 
 const Login = ({ onLogin }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [voiceEnabled, setVoiceEnabled ] = useState(false);
+  const [voiceEnabled, setVoiceEnabled] = useState(false);
 
   const { login } = useFirebaseLogin();
   const googleAuthHandler = useHandleGoogleAuth({ mode: "login", onSuccess: onLogin, setError });
@@ -46,10 +45,7 @@ const Login = ({ onLogin }) => {
     <AuthFormLayout title="Login">
       {error && <Alert variant="danger">{error}</Alert>}
       <div>
-        <VoiceToggle
-          voiceEnabled={voiceEnabled}
-          setVoiceEnabled={setVoiceEnabled}
-        />
+        <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
       </div>
       <Form onSubmit={handleLogin}>
         <Form.Group controlId="formEmail" className="mb-3">
@@ -62,10 +58,10 @@ const Login = ({ onLogin }) => {
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            { voiceEnabled && (
+            {voiceEnabled && (
               <VoiceRecognition
                 onResult={(text) => {
-                  const cleaned = cleanEmailVoiceToText(text);
+                  const cleaned = cleanEmailSpeech(text);
                   setEmail(cleaned);
                 }}
               />
@@ -83,12 +79,12 @@ const Login = ({ onLogin }) => {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
-            { voiceEnabled && (
-            <VoiceRecognition
-              onResult={(text) => {
-                setPassword(text);
-              }}
-            />
+            {voiceEnabled && (
+              <VoiceRecognition
+                onResult={(text) => {
+                  setPassword(text);
+                }}
+              />
             )}
           </div>
         </Form.Group>

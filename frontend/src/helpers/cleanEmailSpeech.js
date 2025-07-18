@@ -1,4 +1,4 @@
-export const cleanEmailVoiceToText = (text) => {
+export const cleanEmailSpeech = (text) => {
   return text
     .toLowerCase()
     .replace(/\s+at\s+/g, "@")
