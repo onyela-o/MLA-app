@@ -9,20 +9,20 @@ const EncouragingMessage = ({ lastDateInStreak }) => {
   const isYesterdayIncludedInStreak = isYesterday(new Date(lastDateInStreak ?? ""));
 
   return (
-    <>
+    <p aria-live="polite">
       {!isTodayIncludedInStreak && !isYesterdayIncludedInStreak && (
-        <p>
-          <Link to="/trackExercise">Add a workout today</Link> and restart your exercise journey!
-        </p>
+        <>
+          Start fresh! <Link to="/trackExercise">Log a workout today</Link> and build a new streak.
+        </>
       )}
       {isYesterdayIncludedInStreak && (
-        <p>
+        <>
           Don’t break the chain! Log a workout for today <Link to="/trackExercise">here</Link> and
           keep the streak strong.
-        </p>
+        </>
       )}
-      {isTodayIncludedInStreak && <p>Great job! You've added another day to your streak!</p>}
-    </>
+      {isTodayIncludedInStreak && <>Great job! You've added another day to your streak!</>}
+    </p>
   );
 };
 const StreakCards = ({ streakSummary }) => {
