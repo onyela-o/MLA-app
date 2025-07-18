@@ -22,7 +22,7 @@ export function useUpdateExercise() {
       },
     };
 
-    console.log("📤 Sending update request:", payload);
+    console.log("Sending update request:", payload);
     return payload;
   });
 

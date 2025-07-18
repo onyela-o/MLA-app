@@ -51,8 +51,6 @@ const TrackExercise = ({ currentUser }) => {
       date: state.date.toISOString(),
     };
 
-    console.log(dataToSubmit);
-
     if (!dataToSubmit.exerciseType) {
       alert("Missing exercise type!");
       return;
