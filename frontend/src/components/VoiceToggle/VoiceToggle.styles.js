@@ -26,4 +26,3 @@ export const StyledFormCheck = styled(Form.Check)`
     margin-left: 0.5rem;
   }
 `;
-

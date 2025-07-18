@@ -2,7 +2,6 @@ import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { useGoogleLogin } from "../../hooks/useGoogleLogin";
 
-
 jest.mock("../../firebase", () => ({
   auth: {
     signOut: jest.fn(),
@@ -66,4 +65,3 @@ describe("useGoogleLogin", () => {
     });
   });
 });
-

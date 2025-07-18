@@ -46,5 +46,3 @@ describe("Statistics page", () => {
     expect(await screen.findByText(/No data available/i)).toBeInTheDocument();
   });
 });
-
-

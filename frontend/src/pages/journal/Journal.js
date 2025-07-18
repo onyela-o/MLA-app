@@ -32,7 +32,7 @@ const Journal = ({ currentUser }) => {
   const [startDate, setStartDate] = useState(moment().startOf("isoWeek").toDate());
   const [endDate, setEndDate] = useState(moment().endOf("isoWeek").toDate());
   const [exercises, setExercises] = useState([]);
-  const [voiceEnabled, setVoiceEnabled ] = useState(false);
+  const [voiceEnabled, setVoiceEnabled] = useState(false);
 
   const { fetchExercises, loading: fetchLoading, error: fetchError } = useFetchExercises();
   const { updateExercise, loading: updateLoading, error: updateError } = useUpdateExercise();
@@ -137,10 +137,7 @@ const Journal = ({ currentUser }) => {
                 {exercise.isEditing ? (
                   <>
                     <div>
-                      <VoiceToggle
-                        voiceEnabled={voiceEnabled}
-                        setVoiceEnabled={setVoiceEnabled}
-                      />
+                      <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
                     </div>
                     {/* Duration Field */}
                     <FormField>
@@ -172,10 +169,10 @@ const Journal = ({ currentUser }) => {
                             endAdornment: <InputAdornment position="end">mins</InputAdornment>,
                           }}
                         />
-                        { voiceEnabled && (
-                        <VoiceRecognition
-                          onResult={(text) => handleVoiceInput(index, "duration", text)}
-                        />
+                        {voiceEnabled && (
+                          <VoiceRecognition
+                            onResult={(text) => handleVoiceInput(index, "duration", text)}
+                          />
                         )}
                       </div>
                     </FormField>
@@ -200,10 +197,10 @@ const Journal = ({ currentUser }) => {
                             updateExerciseField(index, "description", e.target.value)
                           }
                         />
-                        { voiceEnabled && (
-                        <VoiceRecognition
-                          onResult={(text) => handleVoiceInput(index, "description", text)}
-                        />
+                        {voiceEnabled && (
+                          <VoiceRecognition
+                            onResult={(text) => handleVoiceInput(index, "description", text)}
+                          />
                         )}
                       </div>
                     </FormField>

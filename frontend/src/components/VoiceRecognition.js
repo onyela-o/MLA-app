@@ -57,9 +57,7 @@ const VoiceRecognition = ({ onResult }) => {
   }
 
   return (
-    <IconButton 
-      onClick={toggleListening}
-      data-testid="mic-icon">
+    <IconButton onClick={toggleListening} data-testid="mic-icon">
       {listening ? (
         <MicOffIcon style={{ color: "#c93678" }} />
       ) : (

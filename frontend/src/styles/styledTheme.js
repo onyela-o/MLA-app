@@ -1,5 +1,3 @@
-
-
 const styledTheme = {
   spacing: {
     xs: "4px",

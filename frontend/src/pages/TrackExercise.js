@@ -21,7 +21,7 @@ const TrackExercise = ({ currentUser }) => {
 
   const [customExerciseType, setCustomExerciseType] = useState("");
   const [message, setMessage] = useState("");
-  const [voiceEnabled, setVoiceEnabled ] = useState(false);
+  const [voiceEnabled, setVoiceEnabled] = useState(false);
 
   const { trackExercise } = useTrackExercise();
 
@@ -73,10 +73,8 @@ const TrackExercise = ({ currentUser }) => {
     }
   };
 
-  const renderVoiceButton = (field) => 
-    voiceEnabled && (
-      <VoiceRecognition onResult={(text) => handleActivityVoiceInput(field, text)} />
-    );
+  const renderVoiceButton = (field) =>
+    voiceEnabled && <VoiceRecognition onResult={(text) => handleActivityVoiceInput(field, text)} />;
 
   const handleSelect = (exerciseId) => {
     const normalised = exerciseId.trim().toLowerCase();
@@ -89,7 +87,6 @@ const TrackExercise = ({ currentUser }) => {
     }
   };
 
-  
   const handleActivityVoiceInput = (field, text) => {
     if (!text || !text.trim()) {
       alert("No speech detected.");
@@ -158,11 +155,8 @@ const TrackExercise = ({ currentUser }) => {
     <div style={{ maxWidth: "400px", margin: "auto" }}>
       <h3 style={{ marginBottom: "30px" }}>Track exercise</h3>
       <div>
-      <VoiceToggle
-        voiceEnabled={voiceEnabled}
-        setVoiceEnabled={setVoiceEnabled}
-      />
-    </div>
+        <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
+      </div>
       <Form onSubmit={onSubmit} style={{ maxWidth: "400px", margin: "auto" }}>
         <Form.Group controlId="formDate" className="form-margin">
           <Form.Label>Date:</Form.Label>
@@ -174,12 +168,10 @@ const TrackExercise = ({ currentUser }) => {
               dateFormat="yyyy/MM/dd"
             />
             {renderVoiceButton("date")}
-        </div>
-        {voiceEnabled && (
-          <Form.Text muted>
-            said as Month/Date/Year e.g. March 10th 2000
-          </Form.Text>
-        )}
+          </div>
+          {voiceEnabled && (
+            <Form.Text muted>said as Month/Date/Year e.g. March 10th 2000</Form.Text>
+          )}
         </Form.Group>
         <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "20px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -191,7 +183,7 @@ const TrackExercise = ({ currentUser }) => {
               </Tooltip>
             ))}
           </div>
-          { renderVoiceButton("exerciseType")}
+          {renderVoiceButton("exerciseType")}
         </div>
 
         {state.exerciseType === "other" && (

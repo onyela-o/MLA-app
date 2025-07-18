@@ -89,11 +89,7 @@ const Profile = ({ currentUser }) => {
 
       const ids = normalized
         .map((name) =>
-          exercises.find(
-            (ex) =>
-              ex.id.toLowerCase() === name ||
-              ex.name.toLowerCase() === name
-          )
+          exercises.find((ex) => ex.id.toLowerCase() === name || ex.name.toLowerCase() === name)
         )
         .filter(Boolean)
         .map((ex) => ex.id);
@@ -130,9 +126,7 @@ const Profile = ({ currentUser }) => {
   };
 
   const renderVoiceButton = (field) =>
-    voiceEnabled && (
-      <VoiceRecognition onResult={(text) => handleVoiceInput(field, text)} />
-    );
+    voiceEnabled && <VoiceRecognition onResult={(text) => handleVoiceInput(field, text)} />;
 
   return (
     <Card sx={{ maxWidth: 600, margin: "auto", mt: 5, p: 2 }}>
@@ -159,10 +153,7 @@ const Profile = ({ currentUser }) => {
         {editing ? (
           <>
             <div>
-              <VoiceToggle
-                voiceEnabled={voiceEnabled}
-                setVoiceEnabled={setVoiceEnabled}
-              />
+              <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
             </div>
 
             {/* First Name */}
@@ -251,17 +242,13 @@ const Profile = ({ currentUser }) => {
             </Typography>
             <Typography variant="body1">
               <strong>Date of Birth:</strong>{" "}
-              {profile.dateOfBirth
-                ? new Date(profile.dateOfBirth).toDateString()
-                : "Not set"}
+              {profile.dateOfBirth ? new Date(profile.dateOfBirth).toDateString() : "Not set"}
             </Typography>
             <Typography variant="body1">
               <strong>Preferred Exercises:</strong>{" "}
               {profile.exercisePreferences.length > 0
                 ? profile.exercisePreferences
-                    .map(
-                      (id) => exercises.find((ex) => ex.id === id)?.name || id
-                    )
+                    .map((id) => exercises.find((ex) => ex.id === id)?.name || id)
                     .join(", ")
                 : "Not set"}
             </Typography>
@@ -269,9 +256,7 @@ const Profile = ({ currentUser }) => {
         )}
 
         {message && (
-          <Typography sx={{ mt: 2, color: "green", textAlign: "center" }}>
-            {message}
-          </Typography>
+          <Typography sx={{ mt: 2, color: "green", textAlign: "center" }}>{message}</Typography>
         )}
       </CardContent>
       <CardActions sx={{ justifyContent: "center" }}>
