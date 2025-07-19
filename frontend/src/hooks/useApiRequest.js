@@ -30,7 +30,6 @@ export function useApiRequest(configBuilder, apiInstance = createAuthenticatedAp
 
         return response.data;
       } catch (err) {
-        console.error("API request failed:", err);
         setError(err);
         return null;
       } finally {

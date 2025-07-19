@@ -3,7 +3,6 @@ import { useApiRequest } from "../hooks/useApiRequest";
 export function useUpdateExercise() {
   const { request, loading, error } = useApiRequest((exercise) => {
     if (!exercise || !exercise._id) {
-      console.error("Invalid exercise object passed to update:", exercise);
       return {};
     }
 
@@ -21,8 +20,6 @@ export function useUpdateExercise() {
         "Content-Type": "application/json",
       },
     };
-
-    console.log("Sending update request:", payload);
     return payload;
   });
 

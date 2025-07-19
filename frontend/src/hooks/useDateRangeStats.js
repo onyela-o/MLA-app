@@ -67,7 +67,6 @@ export const useDateRangeStats = (username, selectedPeriod) => {
         const result = selectedPeriod === "overall" ? response.userStats : response.weeklyUserStats;
         setStats(result);
       } catch (err) {
-        console.error("Fetch error:", err.message);
         setError("Failed to load stats");
       } finally {
         setLoading(false);

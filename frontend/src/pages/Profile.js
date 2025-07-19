@@ -63,7 +63,6 @@ const Profile = ({ currentUser }) => {
   };
 
   const handleSave = () => {
-    console.log("Saved profile:", profile);
     setEditing(false);
   };
 
