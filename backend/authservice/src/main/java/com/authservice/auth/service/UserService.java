@@ -39,7 +39,7 @@ public class UserService {
                     User newUser = new User();
                     newUser.setUid(uid);
                     newUser.setEmail(email);
-                    const savedUser = userRepository.save(newUser);
+                    User savedUser = userRepository.save(newUser);
                     profileClient.createProfile(savedUser);
                     logger.info("Created new user with uid: {}", uid);
                     return newUser;
