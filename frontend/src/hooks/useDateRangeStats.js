@@ -1,20 +1,20 @@
-import { useState, useEffect } from 'react';
-import moment from 'moment';
-import { request, gql } from 'graphql-request';
-import config from '../config/config';
+import { useState, useEffect } from "react";
+import moment from "moment";
+import { request, gql } from "graphql-request";
+import config from "../config/config";
 
 const dateRanges = {
   thisWeek: {
-    start: moment().startOf('isoWeek').format('YYYY-MM-DD'),
-    end: moment().endOf('isoWeek').format('YYYY-MM-DD'),
+    start: moment().startOf("isoWeek").format("YYYY-MM-DD"),
+    end: moment().endOf("isoWeek").format("YYYY-MM-DD"),
   },
   lastWeek: {
-    start: moment().subtract(1, 'weeks').startOf('isoWeek').format('YYYY-MM-DD'),
-    end: moment().subtract(1, 'weeks').endOf('isoWeek').format('YYYY-MM-DD'),
+    start: moment().subtract(1, "weeks").startOf("isoWeek").format("YYYY-MM-DD"),
+    end: moment().subtract(1, "weeks").endOf("isoWeek").format("YYYY-MM-DD"),
   },
   thisMonth: {
-    start: moment().startOf('month').format('YYYY-MM-DD'),
-    end: moment().endOf('month').format('YYYY-MM-DD'),
+    start: moment().startOf("month").format("YYYY-MM-DD"),
+    end: moment().endOf("month").format("YYYY-MM-DD"),
   },
   overall: {
     start: null,
@@ -56,7 +56,7 @@ export const useDateRangeStats = (username, selectedPeriod) => {
 
       try {
         const response =
-          selectedPeriod === 'overall'
+          selectedPeriod === "overall"
             ? await request(`${config.apiUrl}/stats/`, overallQuery, { username })
             : await request(`${config.apiUrl}/stats/`, weeklyQuery, {
                 username,
@@ -64,11 +64,10 @@ export const useDateRangeStats = (username, selectedPeriod) => {
                 endDate: end,
               });
 
-        const result = selectedPeriod === 'overall' ? response.userStats : response.weeklyUserStats;
+        const result = selectedPeriod === "overall" ? response.userStats : response.weeklyUserStats;
         setStats(result);
       } catch (err) {
-        console.error('Fetch error:', err.message);
-        setError('Failed to load stats');
+        setError("Failed to load stats");
       } finally {
         setLoading(false);
       }

@@ -5,7 +5,7 @@ import Layout from "../components/Layout/Layout";
 import MainLayout from "../layouts/MainLayout";
 import PublicLayout from "../layouts/PublicLayout";
 
-import Login from "../pages/Login";
+import Login from "../pages/Login/Login";
 import Signup from "../pages/Signup";
 import TrackExercise from "../pages/TrackExercise";
 import Statistics from "../pages/statistics/Statistics";

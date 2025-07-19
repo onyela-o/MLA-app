@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Form, Alert } from "react-bootstrap";
-import Button from "../components/Button";
+import Button from "../../components/Button";
+import { GoogleAuthButton } from "../../components/GoogleAuthButton";
 import { Link } from "react-router-dom";
-import AuthFormLayout from "../components/AuthFormLayout";
-import { useFirebaseLogin } from "../hooks/useFirebaseLogin";
+import AuthFormLayout from "../../components/AuthFormLayout";
+import { useFirebaseLogin } from "../../hooks/useFirebaseLogin";
+import { useHandleGoogleAuth } from "../../hooks/useHandleGoogleAuth";
 
 const Login = ({ onLogin }) => {
   const [email, setEmail] = useState("");
@@ -11,6 +13,7 @@ const Login = ({ onLogin }) => {
   const [error, setError] = useState("");
 
   const { login } = useFirebaseLogin();
+  const googleAuthHandler = useHandleGoogleAuth({ mode: "login", onSuccess: onLogin, setError });
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -24,6 +27,13 @@ const Login = ({ onLogin }) => {
       }
     } catch (err) {
       setError("Failed to login");
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    const result = await googleAuthHandler();
+    if (result) {
+      onLogin(result.email);
     }
   };
 
@@ -58,6 +68,8 @@ const Login = ({ onLogin }) => {
           Login
         </Button>
       </Form>
+
+      <GoogleAuthButton onClick={handleGoogleLogin} />
 
       <p className="mt-3 text-center">
         Don't have an account? <Link to="/signup">Sign up</Link>

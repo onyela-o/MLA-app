@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+from typing import List
 
 from pymongo.collection import Collection
 
@@ -22,6 +23,13 @@ class StatsService:
         return list(
             self.collection.aggregate(self._build_pipeline_grouped_by_user(username))
         )
+
+    def get_user_activity_dates(self, username: str) -> List[datetime]:
+        """Return all activity dates for a user in ascending order."""
+        query = {USERNAME: username}
+        projection = {"_id": 0, "date": 1}
+        results = self.collection.find(query, projection).sort("date", 1)
+        return [doc["date"] for doc in results if "date" in doc]
 
     def get_user_weekly_stats(self, username, start_str, end_str):
         """
