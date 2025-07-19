@@ -57,7 +57,7 @@ class ProfileControllerTest {
                 .firstName("Angela")
                 .lastName("Smith")
                 .dateOfBirth(LocalDate.of(1995, 5, 20))
-                .exercisePreferences(List.of("running,yoga"))
+                .exercisePreferences(List.of("running", "yoga"))
                 .build();
 
         when(profileService.saveOrUpdateProfile(any(Profile.class))).thenReturn(profile);
