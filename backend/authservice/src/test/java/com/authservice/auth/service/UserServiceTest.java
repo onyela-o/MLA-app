@@ -20,6 +20,7 @@ import com.authservice.auth.exception.UserNotFoundException;
 import com.authservice.auth.model.entity.User;
 import com.authservice.auth.repository.UserRepository;
 import static org.mockito.Mockito.doNothing;
+import com.authservice.auth.client.ProfileClient;
 
 
 @ExtendWith(MockitoExtension.class)
