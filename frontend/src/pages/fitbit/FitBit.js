@@ -19,7 +19,7 @@ const FitBit = ({ currentUser }) => {
   const [goalsData, setGoalsData] = useState(null);
   const [activityData, setActivityData] = useState(null);
 
-  const calledOnce = useRef(false); // 🔒 prevents duplicate token exchange
+  const calledOnce = useRef(false);
 
   const handleConnect = () => {
     window.location.href = "/exercises/fitbit/connect";
