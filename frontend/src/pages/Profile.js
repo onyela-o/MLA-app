@@ -16,20 +16,18 @@ import ProfileForm from "../components/profile/ProfileForm";
 import ProfileDisplay from "../components/profile/ProfileDisplay";
 import { useProfile } from "../hooks/useProfile";
 
-const Profile = ({ currentUser }) => {
+const Profile = () => {
   const [profile, setProfile] = useState(null);
   const [editing, setEditing] = useState(false);
   const [successSnackbarOpen, setSuccessSnackbarOpen] = useState(false);
-
   const {
     getProfile,
     saveProfile,
     loading,
     error: profileError,
-  } = useProfile(currentUser);
+  } = useProfile();
 
   useEffect(() => {
-    if (!currentUser) return;
 
     const loadProfile = async () => {
       const data = await getProfile();
@@ -45,7 +43,7 @@ const Profile = ({ currentUser }) => {
     };
 
     loadProfile();
-  }, [currentUser]);
+  },[]);
 
   const handleSave = async (updatedProfile) => {
     const success = await saveProfile(updatedProfile);

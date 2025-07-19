@@ -20,12 +20,12 @@ public class ProfileClient {
     }
 
     public void createProfile(User user) {
-        String endpoint = profileBaseUrl + "/profiles";
+        String endpoint = profileBaseUrl + '/';
 
         Map<String, Object> payload = Map.of(
             "userId", user.getId()
         );
 
-        restTemplate.put(endpoint, payload);
+        restTemplate.postForEntity(endpoint, payload, Void.class); // 🔄 CHANGED from PUT to POST
 }
 }

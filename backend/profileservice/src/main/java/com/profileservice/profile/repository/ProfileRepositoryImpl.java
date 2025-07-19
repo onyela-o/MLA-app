@@ -17,6 +17,9 @@ public class ProfileRepositoryImpl implements ProfileRepositoryCustom{
 
     @Override
     public Optional<Profile> updateProfile(Profile profile) {
+        if (profile.getUserId() == null) {
+    return Optional.empty();
+}
         Query query = new Query(Criteria.where("userId").is(profile.getUserId()));
         Update update = new Update()
                 .set("firstName", profile.getFirstName())

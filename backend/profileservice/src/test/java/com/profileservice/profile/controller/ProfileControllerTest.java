@@ -15,14 +15,15 @@ import org.springframework.web.client.RestTemplate;
 import java.time.LocalDate;
 import java.util.List;
 
-import static org.mockito.Mockito.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@AutoConfigureMockMvc(addFilters = false) //disable security filters, in the test you don't need @WithMock or CSRF
+@AutoConfigureMockMvc(addFilters = false)
 @WebMvcTest(ProfileController.class)
 class ProfileControllerTest {
 
@@ -60,17 +61,17 @@ class ProfileControllerTest {
                 .exercisePreferences(List.of("running", "yoga"))
                 .build();
 
-        when(profileService.saveOrUpdateProfile(any(Profile.class))).thenReturn(profile);
+        when(profileService.createProfile(any(Profile.class))).thenReturn(profile);
 
-        mockMvc.perform(put("/api/profile")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(profile)))
+        mockMvc.perform(post("/api/profile")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(profile)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.userId").value("user123"));
     }
 
     @Test
-    public void shouldUpdateExistingProfile() throws Exception {
+    void shouldUpdateExistingProfile() throws Exception {
         Profile updatedProfile = Profile.builder()
                 .userId("user123")
                 .firstName("Angela")
@@ -78,7 +79,9 @@ class ProfileControllerTest {
                 .dateOfBirth(LocalDate.of(1995, 5, 20))
                 .exercisePreferences(List.of("running", "yoga"))
                 .build();
-        when(profileService.saveOrUpdateProfile(any(Profile.class))).thenReturn(updatedProfile);
+
+        when(profileService.updateProfile(any(Profile.class))).thenReturn(updatedProfile);
+
         mockMvc.perform(put("/api/profile")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(updatedProfile)))

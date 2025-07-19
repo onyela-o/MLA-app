@@ -23,12 +23,17 @@ public class ProfileService {
         return profileOptional.orElse(null);
     }
 
-    public Profile saveOrUpdateProfile(Profile profile) {
-        logger.info("Attempting to update profile for user: {}",profile.getUserId());
-        return profileRepository.updateProfile(profile)
-                .orElseGet(() -> {
-                    logger.info("Attempting to save new profile for user {}", profile.getUserId());
-                    return profileRepository.save(profile);
-                });
+public Profile createProfile(Profile profile) {
+    logger.info("Creating new profile for user: {}", profile.getUserId());
+    if (profileRepository.findByUserId(profile.getUserId()).isPresent()) {
+        throw new IllegalStateException("Profile already exists for user: " + profile.getUserId());
     }
+    return profileRepository.save(profile);
+}
+public Profile updateProfile(Profile profile) {
+    logger.info("Updating profile for user: {}", profile.getUserId());
+    return profileRepository.updateProfile(profile)
+            .orElseThrow(() -> new IllegalStateException("Cannot update non-existent profile for user: " + profile.getUserId()));
+}
+
 }
