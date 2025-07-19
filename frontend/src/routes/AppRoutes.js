@@ -16,27 +16,29 @@ import FitBit from "../pages/fitbit/FitBit";
 export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }) {
   return (
     <Routes>
-      {!isLoggedIn ? (
-        <>
-          <Route element={<PublicLayout />}>
-            <Route path="/login" element={<Login onLogin={onLogin} />} />
-            <Route path="/signup" element={<Signup onSignup={onLogin} />} />
-          </Route>
-          <Route path="*" element={<Navigate to="/login" />} />
-        </>
-      ) : (
-        <>
-          <Route element={<MainLayout onLogout={onLogout} />}>
-            <Route path="/trackExercise" element={<TrackExercise currentUser={currentUser} />} />
-            <Route path="/statistics" element={<Statistics currentUser={currentUser} />} />
-            <Route path="/journal" element={<Journal currentUser={currentUser} />} />
-            <Route path="/fitbit" element={<FitBit currentUser={currentUser} />} />
-            <Route path="/profile" element={<Profile currentUser={currentUser} />} />
-            <Route path="/" element={<Navigate to="/trackExercise" />} />
-          </Route>
-          <Route path="*" element={<Navigate to="/" />} />
-        </>
-      )}
+      <Route element={<Layout />}>
+        {!isLoggedIn ? (
+          <>
+            <Route element={<PublicLayout />}>
+              <Route path="/login" element={<Login onLogin={onLogin} />} />
+              <Route path="/signup" element={<Signup onSignup={onLogin} />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/login" />} />
+          </>
+        ) : (
+          <>
+            <Route element={<MainLayout onLogout={onLogout} />}>
+              <Route path="/trackExercise" element={<TrackExercise currentUser={currentUser} />} />
+              <Route path="/statistics" element={<Statistics currentUser={currentUser} />} />
+              <Route path="/journal" element={<Journal currentUser={currentUser} />} />
+              <Route path="/fitbit" element={<FitBit currentUser={currentUser} />} />
+              <Route path="/profile" element={<Profile currentUser={currentUser} />} />
+              <Route index element={<Navigate to="/trackExercise" />} />
+              <Route path="*" element={<Navigate to="/trackExercise" />} />
+            </Route>
+          </>
+        )}
+      </Route>
     </Routes>
   );
 }
