@@ -7,16 +7,16 @@ export const makeMuiTheme = (theme = {}) => {
   return createTheme({
     palette: {
       primary: {
-        main: colors.primary || "#6A1B9A",
-        contrastText: colors.text || "#ffffff",
+        main: theme.colors.primary,
+        contrastText: theme.colors.text,
       },
       background: {
-        default: colors.background || "#fafafa",
-        paper: colors.surface || "#ffffff",
+        default: theme.colors.background,
+        paper: theme.colors.surface,
       },
     },
     typography: {
-      fontFamily: fonts.base || "'Lexend', 'Arial', sans-serif'",
+      fontFamily: theme.fonts.base || "'Lexend', 'Arial', sans-serif'",
     },
   });
 };
