@@ -1,22 +1,22 @@
-import React from 'react';
-import { Doughnut } from 'react-chartjs-2';
-import { useTheme } from 'styled-components';
+import React from "react";
+import { Doughnut } from "react-chartjs-2";
+import { useTheme } from "styled-components";
 import {
   ChartContainer,
   ChartTitle,
   DoughnutWrapper,
   getDoughnutChartOptions,
-} from './DoughnutChart.styles';
+} from "./DoughnutChart.styles";
 
 const DoughnutChart = ({ data }) => {
   const theme = useTheme();
 
   const chartData = {
-    labels: data.map(stat => stat.exerciseType),
+    labels: data.map((stat) => stat.exerciseType),
     datasets: [
       {
-        label: 'Total Minutes',
-        data: data.map(stat => stat.totalDuration),
+        label: "Total Minutes",
+        data: data.map((stat) => stat.totalDuration),
         backgroundColor: theme.colors.chartPalette,
       },
     ],
@@ -33,7 +33,3 @@ const DoughnutChart = ({ data }) => {
 };
 
 export default DoughnutChart;
-
-
-
-

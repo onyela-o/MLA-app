@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import moment from "moment";
-import SentimentDissatisfiedIcon from "@mui/icons-material/SentimentDissatisfied";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import { useMediaQuery, useTheme } from "@mui/material";
-import TextField from "@mui/material/TextField";
-import InputAdornment from "@mui/material/InputAdornment";
+import SentimentDissatisfiedIcon from "@mui/icons-material/SentimentDissatisfied";
+import { useTheme, useMediaQuery, TextField, InputAdornment } from "@mui/material";
 
 import Button from "../../components/Button";
+import VoiceToggle from "../../components/VoiceToggle/VoiceToggle";
+import VoiceInputGroup from "../../components/VoiceInputGroup/VoiceInputGroup";
 import { exercises as exercisesConst } from "../../consts/exercises";
 import { formatDateRange } from "../../consts/dateFormats";
 import {
@@ -20,64 +20,30 @@ import {
   ExerciseTitle,
   Duration,
   NoData,
-  FormField,
 } from "./Journal.styles";
 
-import { useFetchExercises } from "../../hooks/useFetchExercises";
-import { useUpdateExercise } from "../../hooks/useUpdateExercise";
+import { useJournalDateRange } from "../../hooks/useJournalDateRange";
+import { useExerciseEntries } from "../../hooks/useExerciseEntries";
+import { useVoiceExerciseInput } from "../../hooks/useVoiceExerciseInput";
 
 const Journal = ({ currentUser }) => {
-  const [startDate, setStartDate] = useState(moment().startOf("isoWeek").toDate());
-  const [endDate, setEndDate] = useState(moment().endOf("isoWeek").toDate());
-  const [exercises, setExercises] = useState([]);
-
-  const { fetchExercises, loading: fetchLoading, error: fetchError } = useFetchExercises();
-  const { updateExercise, loading: updateLoading, error: updateError } = useUpdateExercise();
-
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  useEffect(() => {
-    const getExercises = async () => {
-      if (currentUser) {
-        const data = await fetchExercises(currentUser, startDate, endDate);
-        setExercises(data);
-      }
-    };
+  const { startDate, endDate, goToPreviousWeek, goToNextWeek } = useJournalDateRange();
+  const {
+    exercises,
+    toggleEdit,
+    updateField,
+    save,
+    fetchLoading,
+    fetchError,
+    updateLoading,
+    updateError,
+  } = useExerciseEntries(currentUser, startDate, endDate);
+  const { handleVoiceInput } = useVoiceExerciseInput({ updateField });
 
-    getExercises();
-  }, [currentUser, startDate, endDate]);
-
-  const goToPreviousWeek = () => {
-    setStartDate(moment(startDate).subtract(1, "weeks").startOf("isoWeek").toDate());
-    setEndDate(moment(endDate).subtract(1, "weeks").endOf("isoWeek").toDate());
-  };
-
-  const goToNextWeek = () => {
-    setStartDate(moment(startDate).add(1, "weeks").startOf("isoWeek").toDate());
-    setEndDate(moment(endDate).add(1, "weeks").endOf("isoWeek").toDate());
-  };
-
-  const toggleEdit = (index) => {
-    const updated = [...exercises];
-    updated[index].isEditing = !updated[index].isEditing;
-    setExercises(updated);
-  };
-
-  const updateExerciseField = (index, field, value) => {
-    const updated = [...exercises];
-    updated[index][field] = value;
-    setExercises(updated);
-  };
-
-  const saveExercise = async (index) => {
-    const ex = exercises[index];
-    const success = await updateExercise(ex);
-
-    if (success) {
-      toggleEdit(index);
-    }
-  };
+  const [voiceEnabled, setVoiceEnabled] = useState(false);
 
   return (
     <JournalContainer>
@@ -99,95 +65,98 @@ const Journal = ({ currentUser }) => {
       </DateNav>
 
       {fetchLoading && <p>Loading exercises...</p>}
-      {fetchError && <p style={{ color: "red" }}>Failed to fetch: {fetchError.message}</p>}
-      {updateError && <p style={{ color: "red" }}>Failed to update: {updateError.message}</p>}
+      {fetchError && <p style={{ color: "red" }}>Fetch error: {fetchError.message}</p>}
+      {updateError && <p style={{ color: "red" }}>Update error: {updateError.message}</p>}
 
-      {exercises.length > 0
-        ? exercises.map((exercise, index) => {
-            const matchedExercise = exercisesConst.find(
-              (ex) => ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
-            );
-            const IconComponent = matchedExercise?.icon;
+      {exercises.length > 0 ? (
+        exercises.map((exercise, index) => {
+          const matched = exercisesConst.find(
+            (ex) => ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
+          );
+          const Icon = matched?.icon;
 
-            return (
-              <JournalCard key={`${exercise._id}-${exercise.date}-${index}`} index={index}>
-                <IconWrapper>{IconComponent && <IconComponent fontSize="large" />}</IconWrapper>
-                <Info>
-                  {exercise.isEditing ? (
-                    <>
-                      <FormField>
-                        <TextField
-                          label="Duration"
-                          type="number"
-                          fullWidth
-                          variant="outlined"
-                          size="small"
-                          value={isNaN(exercise.duration) ? "" : exercise.duration}
-                          placeholder={
-                            exercise.duration ? `${exercise.duration} minutes` : "Enter duration"
-                          }
-                          onChange={(e) =>
-                            updateExerciseField(
-                              index,
-                              "duration",
-                              e.target.value === "" ? "" : parseInt(e.target.value, 10)
-                            )
-                          }
-                          InputProps={{
-                            endAdornment: <InputAdornment position="end">mins</InputAdornment>,
-                          }}
-                        />
-                      </FormField>
-                      <FormField>
-                        <TextField
-                          label="Description"
-                          fullWidth
-                          variant="outlined"
-                          size="small"
-                          value={exercise.description || ""}
-                          placeholder={exercise.description || "Enter description"}
-                          onChange={(e) =>
-                            updateExerciseField(index, "description", e.target.value)
-                          }
-                        />
-                      </FormField>
-                      <Button
+          return (
+            <JournalCard key={`${exercise._id}-${exercise.date}-${index}`} index={index}>
+              <IconWrapper>{Icon && <Icon fontSize="large" />}</IconWrapper>
+              <Info>
+                {exercise.isEditing ? (
+                  <>
+                    <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
+
+                    <VoiceInputGroup
+                      fieldName="duration"
+                      voiceEnabled={voiceEnabled}
+                      onVoiceInput={(field, text) => handleVoiceInput(index, field, text)}
+                    >
+                      <TextField
+                        label="Duration"
+                        type="number"
+                        fullWidth
                         size="small"
-                        onClick={() => saveExercise(index)}
-                        disabled={updateLoading}
-                      >
-                        {updateLoading ? "Saving..." : "Save"}
-                      </Button>
-                    </>
-                  ) : (
-                    <>
-                      <ExerciseTitle>
-                        {matchedExercise?.name ?? exercise.exerciseType}
-                      </ExerciseTitle>
-                      <Duration>
-                        <strong>Duration:</strong> {exercise.duration} mins
-                      </Duration>
-                      <div>{moment(exercise.date).format("dddd, MMM D")}</div>
-                      {exercise.description && (
-                        <div>
-                          <strong>Description:</strong> {exercise.description}
-                        </div>
-                      )}
-                      <Button size="small" onClick={() => toggleEdit(index)}>
-                        Edit
-                      </Button>
-                    </>
-                  )}
-                </Info>
-              </JournalCard>
-            );
-          })
-        : !fetchLoading && (
-            <NoData>
-              <SentimentDissatisfiedIcon style={{ fontSize: "2rem", marginBottom: "0.5rem" }} />
-              <div>No exercises found for this period.</div>
-            </NoData>
-          )}
+                        variant="outlined"
+                        value={isNaN(exercise.duration) ? "" : exercise.duration}
+                        placeholder={
+                          exercise.duration ? `${exercise.duration} minutes` : "Enter duration"
+                        }
+                        onChange={(e) =>
+                          updateField(
+                            index,
+                            "duration",
+                            e.target.value === "" ? "" : parseInt(e.target.value, 10)
+                          )
+                        }
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">mins</InputAdornment>,
+                        }}
+                      />
+                    </VoiceInputGroup>
+
+                    <VoiceInputGroup
+                      fieldName="description"
+                      voiceEnabled={voiceEnabled}
+                      onVoiceInput={(field, text) => handleVoiceInput(index, field, text)}
+                    >
+                      <TextField
+                        label="Description"
+                        fullWidth
+                        size="small"
+                        variant="outlined"
+                        value={exercise.description || ""}
+                        onChange={(e) => updateField(index, "description", e.target.value)}
+                      />
+                    </VoiceInputGroup>
+
+                    <Button size="small" onClick={() => save(index)} disabled={updateLoading}>
+                      {updateLoading ? "Saving..." : "Save"}
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <ExerciseTitle>{matched?.name ?? exercise.exerciseType}</ExerciseTitle>
+                    <Duration>
+                      <strong>Duration:</strong> {exercise.duration} mins
+                    </Duration>
+                    <div>{moment(exercise.date).format("dddd, MMM D")}</div>
+                    {exercise.description && (
+                      <div>
+                        <strong>Description:</strong> {exercise.description}
+                      </div>
+                    )}
+                    <Button size="small" onClick={() => toggleEdit(index)}>
+                      Edit
+                    </Button>
+                  </>
+                )}
+              </Info>
+            </JournalCard>
+          );
+        })
+      ) : !fetchLoading ? (
+        <NoData>
+          <SentimentDissatisfiedIcon style={{ fontSize: "2rem", marginBottom: "0.5rem" }} />
+          <div>No exercises found for this period.</div>
+        </NoData>
+      ) : null}
     </JournalContainer>
   );
 };

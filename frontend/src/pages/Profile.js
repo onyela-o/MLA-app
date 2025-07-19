@@ -14,10 +14,11 @@ import Button from "../components/Button";
 import ProfileAvatar from "../components/profile/ProfileAvatar";
 import ProfileForm from "../components/profile/ProfileForm";
 import ProfileDisplay from "../components/profile/ProfileDisplay";
+import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 import { useProfile } from "../hooks/useProfile";
+import { useVoiceForm } from "../hooks/useVoiceForm";
 
 const Profile = () => {
-  const [profile, setProfile] = useState(null);
   const [editing, setEditing] = useState(false);
   const [successSnackbarOpen, setSuccessSnackbarOpen] = useState(false);
   const {
@@ -27,8 +28,22 @@ const Profile = () => {
     error: profileError,
   } = useProfile();
 
-  useEffect(() => {
+  const {
+    formData: profile,
+    setFormData: setProfile,
+    voiceEnabled,
+    setVoiceEnabled,
+    handleChange,
+    handleVoiceInput,
+  } = useVoiceForm({
+    firstName: "",
+    lastName: "",
+    dateOfBirth: "",
+    exercisePreferences: [],
+    profilePictureUrl: "",
+  });
 
+  useEffect(() => {
     const loadProfile = async () => {
       const data = await getProfile();
       if (data) {
@@ -41,14 +56,12 @@ const Profile = () => {
         });
       }
     };
-
     loadProfile();
-  },[]);
+  }, []);
 
-  const handleSave = async (updatedProfile) => {
-    const success = await saveProfile(updatedProfile);
+  const handleSave = async () => {
+    const success = await saveProfile(profile);
     if (success) {
-      setProfile(updatedProfile);
       setEditing(false);
       setSuccessSnackbarOpen(true);
     }
@@ -96,8 +109,18 @@ const Profile = () => {
           editable={editing}
         />
 
+        {editing && (
+          <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
+        )}
+
         {editing ? (
-          <ProfileForm profile={profile} setProfile={setProfile} />
+          <ProfileForm
+            profile={profile}
+            setProfile={setProfile}
+            voiceEnabled={voiceEnabled}
+            handleVoiceInput={handleVoiceInput}
+            handleChange={handleChange}
+          />
         ) : (
           <ProfileDisplay profile={profile} />
         )}
@@ -105,7 +128,7 @@ const Profile = () => {
 
       <CardActions sx={{ justifyContent: "center" }}>
         {editing ? (
-          <Button onClick={() => handleSave(profile)} loading={loading}>
+          <Button onClick={handleSave} loading={loading}>
             Save
           </Button>
         ) : (

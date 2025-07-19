@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const ChartContainer = styled.div`
   display: flex;
@@ -28,15 +28,10 @@ export const getDoughnutChartOptions = (theme) => ({
   responsive: true,
   plugins: {
     legend: {
-      position: 'bottom',
+      position: "bottom",
       labels: {
         color: theme.colors.text,
       },
     },
   },
 });
-
-
-
-
-

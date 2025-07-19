@@ -7,14 +7,16 @@ import {
   OutlinedInput,
   Chip,
 } from "@mui/material";
-import {exercises} from "../../consts/exercises";
+import VoiceInputGroup from "../VoiceInputGroup/VoiceInputGroup"; // import your wrapper
+import { exercises } from "../../consts/exercises";
 
-const ProfileForm = ({ profile, setProfile }) => {
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setProfile((prev) => ({ ...prev, [name]: value }));
-  };
-
+const ProfileForm = ({
+  profile,
+  setProfile,
+  voiceEnabled = false,
+  handleVoiceInput = () => {},
+  handleChange,
+}) => {
   const handleExerciseChange = (e) => {
     const value = e.target.value;
     setProfile((prev) => ({
@@ -25,56 +27,56 @@ const ProfileForm = ({ profile, setProfile }) => {
 
   return (
     <>
-      <TextField
-        fullWidth
-        margin="normal"
-        label="First Name"
-        name="firstName"
-        value={profile.firstName}
-        onChange={handleChange}
-      />
-      <TextField
-        fullWidth
-        margin="normal"
-        label="Last Name"
-        name="lastName"
-        value={profile.lastName}
-        onChange={handleChange}
-      />
-      <TextField
-        fullWidth
-        margin="normal"
-        label="Date of Birth"
-        name="dateOfBirth"
-        type="date"
-        InputLabelProps={{ shrink: true }}
-        value={profile.dateOfBirth}
-        onChange={handleChange}
-      />
-      <FormControl fullWidth margin="normal">
-        <InputLabel>Preferred Exercises</InputLabel>
-        <Select
-          multiple
-          name="exercisePreferences"
-          value={profile.exercisePreferences}
-          onChange={handleExerciseChange}
-          input={<OutlinedInput label="Preferred Exercises" />}
-          renderValue={(selected) => (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {selected.map((id) => {
-                const ex = exercises.find((e) => e.id === id);
-                return ex ? <Chip key={id} label={ex.name} /> : null;
-              })}
-            </div>
-          )}
+      {["firstName", "lastName", "dateOfBirth"].map((field) => (
+        <VoiceInputGroup
+          key={field}
+          fieldName={field}
+          voiceEnabled={voiceEnabled}
+          onVoiceInput={handleVoiceInput}
         >
-          {exercises.map((exercise) => (
-            <MenuItem key={exercise.id} value={exercise.id}>
-              {exercise.name}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
+          <TextField
+            fullWidth
+            margin="normal"
+            label={field === "dateOfBirth" ? "Date of Birth" : field.replace(/^\w/, (c) => c.toUpperCase())}
+            name={field}
+            type={field === "dateOfBirth" ? "date" : "text"}
+            InputLabelProps={field === "dateOfBirth" ? { shrink: true } : {}}
+            value={profile[field]}
+            onChange={handleChange}
+          />
+        </VoiceInputGroup>
+      ))}
+
+      <VoiceInputGroup
+        fieldName="exercisePreferences"
+        voiceEnabled={voiceEnabled}
+        onVoiceInput={handleVoiceInput}
+      >
+        <FormControl fullWidth margin="normal">
+          <InputLabel>Preferred Exercises</InputLabel>
+          <Select
+            multiple
+            name="exercisePreferences"
+            value={profile.exercisePreferences}
+            onChange={handleExerciseChange}
+            input={<OutlinedInput label="Preferred Exercises" />}
+            renderValue={(selected) => (
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {selected.map((id) => {
+                  const ex = exercises.find((e) => e.id === id);
+                  return ex ? <Chip key={id} label={ex.name} /> : null;
+                })}
+              </div>
+            )}
+          >
+            {exercises.map((exercise) => (
+              <MenuItem key={exercise.id} value={exercise.id}>
+                {exercise.name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+      </VoiceInputGroup>
     </>
   );
 };
