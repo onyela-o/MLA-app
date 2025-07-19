@@ -5,6 +5,7 @@ import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import { useMediaQuery, useTheme } from "@mui/material";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
+import VoiceInputGroup from "../../components/VoiceInputGroup/VoiceInputGroup";
 
 import Button from "../../components/Button";
 import VoiceRecognition from "../../components/VoiceRecognition";
@@ -139,71 +140,50 @@ const Journal = ({ currentUser }) => {
                     <div>
                       <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
                     </div>
-                    {/* Duration Field */}
-                    <FormField>
-                      <div
-                        style={{
-                          display: "flex",
-                          gap: "8px",
-                          alignItems: "center",
-                        }}
-                      >
-                        <TextField
-                          label="Duration"
-                          type="number"
-                          fullWidth
-                          variant="outlined"
-                          size="small"
-                          value={isNaN(exercise.duration) ? "" : exercise.duration}
-                          placeholder={
-                            exercise.duration ? `${exercise.duration} minutes` : "Enter duration"
-                          }
-                          onChange={(e) =>
-                            updateExerciseField(
-                              index,
-                              "duration",
-                              e.target.value === "" ? "" : parseInt(e.target.value, 10)
-                            )
-                          }
-                          InputProps={{
-                            endAdornment: <InputAdornment position="end">mins</InputAdornment>,
-                          }}
-                        />
-                        {voiceEnabled && (
-                          <VoiceRecognition
-                            onResult={(text) => handleVoiceInput(index, "duration", text)}
-                          />
-                        )}
-                      </div>
-                    </FormField>
 
-                    {/* Description Field */}
-                    <FormField>
-                      <div
-                        style={{
-                          display: "flex",
-                          gap: "8px",
-                          alignItems: "center",
+                    <VoiceInputGroup
+                      fieldName="duration"
+                      voiceEnabled={voiceEnabled}
+                      onVoiceInput={(field, text) => handleVoiceInput(index, field, text)}
+                    >
+                      <TextField
+                        label="Duration"
+                        type="number"
+                        fullWidth
+                        variant="outlined"
+                        size="small"
+                        value={isNaN(exercise.duration) ? "" : exercise.duration}
+                        placeholder={
+                          exercise.duration ? `${exercise.duration} minutes` : "Enter duration"
+                        }
+                        onChange={(e) =>
+                          updateExerciseField(
+                            index,
+                            "duration",
+                            e.target.value === "" ? "" : parseInt(e.target.value, 10)
+                          )
+                        }
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">mins</InputAdornment>,
                         }}
-                      >
-                        <TextField
-                          label="Description"
-                          fullWidth
-                          variant="outlined"
-                          size="small"
-                          value={exercise.description || ""}
-                          placeholder={exercise.description || "Enter description"}
-                          onChange={(e) =>
-                            updateExerciseField(index, "description", e.target.value)
-                          }
-                        />
-                        {voiceEnabled && (
-                          <VoiceRecognition
-                            onResult={(text) => handleVoiceInput(index, "description", text)}
-                          />
-                        )}
-                      </div>
-                    </FormField>
+                      />
+                    </VoiceInputGroup>
+
+                    <VoiceInputGroup
+                      fieldName="description"
+                      voiceEnabled={voiceEnabled}
+                      onVoiceInput={(field, text) => handleVoiceInput(index, field, text)}
+                    >
+                      <TextField
+                        label="Description"
+                        fullWidth
+                        variant="outlined"
+                        size="small"
+                        value={exercise.description || ""}
+                        placeholder={exercise.description || "Enter description"}
+                        onChange={(e) => updateExerciseField(index, "description", e.target.value)}
+                      />
+                    </VoiceInputGroup>
 
                     <Button
                       size="small"
