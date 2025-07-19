@@ -79,14 +79,16 @@ const FitBit = ({ currentUser }) => {
 
   return (
     <PageContainer>
-      {(status === "awaiting_connection" || status === "connecting") && (
-        <Header>Weekly FitBit Data</Header>
-      )}
-      {status === "connecting" && <p>🔄 Connecting to Fitbit...</p>}
-      {status === "error" && <p>❌ Something went wrong. Please try again.</p>}
-      {status === "awaiting_connection" && (
-        <Button onClick={handleConnect}>Get the latest data from your FitBit Account</Button>
-      )}
+      <div aria-live="polite">
+        {(status === "awaiting_connection" || status === "connecting") && (
+          <Header>Weekly FitBit Data</Header>
+        )}
+        {status === "connecting" && <p>🔄 Connecting to Fitbit...</p>}
+        {status === "error" && <p>❌ Something went wrong. Please try again.</p>}
+        {status === "awaiting_connection" && (
+          <Button onClick={handleConnect}>Get the latest data from your FitBit Account</Button>
+        )}
+      </div>
 
       {status === "connected" && (
         <Box
