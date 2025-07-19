@@ -26,6 +26,6 @@ public class ProfileClient {
             "userId", user.getId()
         );
 
-        restTemplate.postForEntity(endpoint, payload, Void.class); // 🔄 CHANGED from PUT to POST
+        restTemplate.postForEntity(endpoint, payload, Void.class);
 }
 }
