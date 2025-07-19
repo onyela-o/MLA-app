@@ -1,5 +1,5 @@
 import React from "react";
-import { Typography, Divider } from "@mui/material";
+import { Typography, Divider, Box } from "@mui/material";
 
 export const SectionTitle = ({ title }) => {
   return (
@@ -26,5 +26,16 @@ export const NoDataMessage = ({ message }) => {
     <Typography variant="body2" color="text.secondary">
       {message}
     </Typography>
+  );
+};
+
+export const ActivityStat = ({ statLabel, statValue }) => {
+  return (
+    <Box sx={{ mb: 1 }}>
+      <Typography variant="subtitle1" component="div">
+        {statLabel}
+      </Typography>
+      <Typography variant="body1">{statValue || "N/A"}</Typography>
+    </Box>
   );
 };

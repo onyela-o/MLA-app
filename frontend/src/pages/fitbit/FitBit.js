@@ -4,11 +4,12 @@ import { Header } from "../../components/Header";
 import { PageContainer } from "../../components/PageContainer";
 import Button from "../../components/Button";
 import axios from "axios";
-import DailyGoals from "./DailyGoals";
 import TodayTotal from "./TodayTotal";
 import WeeklyAverage from "./WeeklyAverage";
 import { Box, Typography } from "@mui/material";
 import SleepSummary from "./SleepSummary";
+import { ActivitySummaryCard } from "./FitBitCards";
+import { SportsScore } from "@mui/icons-material";
 
 const FitBit = ({ currentUser }) => {
   const location = useLocation();
@@ -105,7 +106,13 @@ const FitBit = ({ currentUser }) => {
             </Typography>
 
             <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
-              {goalsData && <DailyGoals goals={goalsData.goals} />}
+              {goalsData && (
+                <ActivitySummaryCard
+                  data={goalsData.goals}
+                  icon={SportsScore}
+                  title="Daily Goals"
+                />
+              )}
               {activityData && <TodayTotal goals={activityData.goals} />}
               {activityData && <WeeklyAverage goals={activityData.goals} />}
             </Box>

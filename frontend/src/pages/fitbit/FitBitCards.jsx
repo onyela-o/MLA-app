@@ -1,21 +1,43 @@
 import React from "react";
-import { CardContent, Box } from "@mui/material";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import BedtimeIcon from "@mui/icons-material/Bedtime";
-import TimelapseIcon from "@mui/icons-material/Timelapse";
-import TodayIcon from "@mui/icons-material/Today";
+import { CardContent, Box, Card } from "@mui/material";
+import { AccessTime, Bedtime, Timelapse, Today } from "@mui/icons-material";
+
 import { formatDurationFromMs } from "../../consts/dateFormats";
-import { CardHeaderWithIcon, NoDataMessage } from "./FitBitCardComponents";
+import { ActivityStat, CardHeaderWithIcon, NoDataMessage } from "./FitBitCardComponents";
+
+export const ActivitySummaryCard = ({ data, icon: Icon, title }) => {
+  const isDataEmpty = !data || Object.keys(data).length === 0; // Check if data is an empty object
+
+  const { activeMinutes, floors, steps } = data;
+  const activeMinutesFormatted = activeMinutes ? `${activeMinutes} mins` : "N/A";
+
+  return (
+    <Card sx={{ maxWidth: 200, marginBottom: 3 }}>
+      <CardContent>
+        <CardHeaderWithIcon icon={Icon} title={title} />
+        {isDataEmpty ? (
+          <NoDataMessage message="No daily goals set." />
+        ) : (
+          <>
+            <ActivityStat statLabel="Active Minutes" statValue={activeMinutesFormatted} />
+            <ActivityStat statLabel="Floors" statValue={floors} />
+            <ActivityStat statLabel="Steps" statValue={steps} />
+          </>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
 
 export const LastNightSleepCardContent = ({ lastNight }) => {
   return (
     <>
       <CardContent>
-        <CardHeaderWithIcon icon={BedtimeIcon} title="Last Night’s Sleep" />
+        <CardHeaderWithIcon icon={Bedtime} title="Last Night’s Sleep" />
         {lastNight ? (
           <>
             <Box sx={{ mb: 1 }}>
-              <AccessTimeIcon sx={{ fontSize: 20, mr: 1 }} />
+              <AccessTime sx={{ fontSize: 20, mr: 1 }} />
               <strong>Start:</strong>{" "}
               {new Date(lastNight.startTime).toLocaleTimeString([], {
                 hour: "2-digit",
@@ -23,7 +45,7 @@ export const LastNightSleepCardContent = ({ lastNight }) => {
               })}
             </Box>
             <Box sx={{ mb: 1 }}>
-              <AccessTimeIcon sx={{ fontSize: 20, mr: 1 }} />
+              <AccessTime sx={{ fontSize: 20, mr: 1 }} />
               <strong>End:</strong>{" "}
               {new Date(lastNight.endTime).toLocaleTimeString([], {
                 hour: "2-digit",
@@ -31,7 +53,7 @@ export const LastNightSleepCardContent = ({ lastNight }) => {
               })}
             </Box>
             <Box>
-              <TimelapseIcon sx={{ fontSize: 20, mr: 1 }} />
+              <Timelapse sx={{ fontSize: 20, mr: 1 }} />
               <strong>Duration:</strong> {formatDurationFromMs(lastNight.duration)}
             </Box>
           </>
@@ -47,7 +69,7 @@ export const WeeklySleepAverageCardContent = ({ weeklyAverage, sortedSleepData }
   return (
     <>
       <CardContent>
-        <CardHeaderWithIcon icon={TodayIcon} title="Weekly Sleep Average" />
+        <CardHeaderWithIcon icon={Today} title="Weekly Sleep Average" />
         {sortedSleepData.length ? (
           <>
             <Box>
