@@ -9,6 +9,8 @@ import "react-datepicker/dist/react-datepicker.css";
 import { useTrackExercise } from "../hooks/useTrackExercise";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 import VoiceRecognition from "../components/VoiceRecognition";
+import VoiceInputGroup from "../components/VoiceInputGroup/VoiceInputGroup";
+
 import { exercises } from "../consts/exercises";
 
 const TrackExercise = ({ currentUser }) => {
@@ -155,87 +157,67 @@ const TrackExercise = ({ currentUser }) => {
       <div>
         <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
       </div>
-      <Form onSubmit={onSubmit} style={{ maxWidth: "400px", margin: "auto" }}>
-        <Form.Group controlId="formDate" className="form-margin">
-          <Form.Label>Date:</Form.Label>
-          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-            <DatePicker
-              id="formDate"
-              selected={state.date}
-              onChange={(date) => setState({ ...state, date })}
-              dateFormat="yyyy/MM/dd"
-            />
-            {renderVoiceButton("date")}
-          </div>
-          {voiceEnabled && (
-            <Form.Text muted>said as Month/Date/Year e.g. March 10th 2000</Form.Text>
-          )}
-        </Form.Group>
-        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "20px" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-            {exercises.map(({ id, name, icon: Icon }) => (
-              <Tooltip key={id} title={name}>
-                <IconButton onClick={() => handleSelect(id)}>
-                  <Icon />
-                </IconButton>
-              </Tooltip>
-            ))}
-          </div>
-          {renderVoiceButton("exerciseType")}
-        </div>
+      <VoiceInputGroup
+        fieldName="date"
+        voiceEnabled={voiceEnabled}
+        onVoiceInput={handleActivityVoiceInput}
+      >
+        <DatePicker
+          id="formDate"
+          selected={state.date}
+          onChange={(date) => setState({ ...state, date })}
+          dateFormat="yyyy/MM/dd"
+        />
+      </VoiceInputGroup>
 
-        {state.exerciseType === "other" && (
-          <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
-            <Form.Label htmlFor="customType">Enter a custom activity type:</Form.Label>
-            <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-              <Form.Control
-                type="text"
-                id="customType"
-                placeholder="e.g. dance"
-                value={customExerciseType}
-                onChange={(e) => {
-                  const input = e.target.value;
-                  const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
-                  setCustomExerciseType(capitalized);
-                }}
-                required
-              />
-              {renderVoiceButton("customExerciseType")}
-            </div>
-          </Form.Group>
-        )}
+      <VoiceInputGroup
+        fieldName="customExerciseType"
+        voiceEnabled={voiceEnabled}
+        onVoiceInput={handleActivityVoiceInput}
+      >
+        <Form.Control
+          type="text"
+          id="customType"
+          placeholder="e.g. dance"
+          value={customExerciseType}
+          onChange={(e) => {
+            const input = e.target.value;
+            const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
+            setCustomExerciseType(capitalized);
+          }}
+          required
+        />
+      </VoiceInputGroup>
+      <VoiceInputGroup
+        fieldName="description"
+        voiceEnabled={voiceEnabled}
+        onVoiceInput={handleActivityVoiceInput}
+      >
+        <Form.Control
+          as="textarea"
+          rows={3}
+          required
+          value={state.description}
+          onChange={(e) => setState({ ...state, description: e.target.value })}
+        />
+      </VoiceInputGroup>
 
-        <Form.Group controlId="description" style={{ marginBottom: "20px" }}>
-          <Form.Label>Description:</Form.Label>
-          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-            <Form.Control
-              as="textarea"
-              rows={3}
-              required
-              value={state.description}
-              onChange={(e) => setState({ ...state, description: e.target.value })}
-            />
-            {renderVoiceButton("description")}
-          </div>
-        </Form.Group>
+      <VoiceInputGroup
+        fieldName="duration"
+        voiceEnabled={voiceEnabled}
+        onVoiceInput={handleActivityVoiceInput}
+      >
+        <Form.Control
+          type="number"
+          required
+          value={state.duration}
+          onChange={(e) => setState({ ...state, duration: e.target.value })}
+        />
+      </VoiceInputGroup>
 
-        <Form.Group controlId="duration" style={{ marginBottom: "40px" }}>
-          <Form.Label>Duration (in minutes):</Form.Label>
-          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-            <Form.Control
-              type="number"
-              required
-              value={state.duration}
-              onChange={(e) => setState({ ...state, duration: e.target.value })}
-            />
-            {renderVoiceButton("duration")}
-          </div>
-        </Form.Group>
-
-        <Button outlined type="submit">
-          Save activity
-        </Button>
-      </Form>
+      <Button outlined type="submit">
+        Save activity
+      </Button>
 
       {message && (
         <p data-testid="feedback-message" style={{ color: "green" }}>
