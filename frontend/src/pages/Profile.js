@@ -20,6 +20,7 @@ import { exercises } from "../consts/exercises";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 import VoiceInputGroup from "../components/VoiceInputGroup/VoiceInputGroup";
 import { useVoiceForm } from "../hooks/useVoiceForm";
+import renderProfileField from "../helpers/renderProfileField";
 
 const Profile = ({ currentUser }) => {
   const {
@@ -141,14 +142,10 @@ const Profile = ({ currentUser }) => {
           </>
         ) : (
           <>
-            {["firstName", "lastName", "dateOfBirth"].map((field) => (
-              <Typography variant="body1" key={field}>
-                <strong>{field.replace(/([A-Z])/g, " $1")}:</strong>{" "}
-                {field === "dateOfBirth" && profile[field]
-                  ? new Date(profile[field]).toDateString()
-                  : profile[field] || "Not set"}
-              </Typography>
-            ))}
+            {["firstName", "lastName", "dateOfBirth"].map((field) =>
+              renderProfileField(field, profile[field])
+            )}
+
             <Typography variant="body1">
               <strong>Preferred Exercises:</strong>{" "}
               {profile.exercisePreferences.length > 0
