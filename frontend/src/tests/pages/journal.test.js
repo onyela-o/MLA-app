@@ -1,6 +1,6 @@
 import React from "react";
-import { screen } from "@testing-library/react";
 import { renderWithTheme } from "../utils/renderWithTheme";
+import { screen } from "@testing-library/react";
 
 jest.mock("../../hooks/useFetchExercises", () => ({
   useFetchExercises: () => ({
@@ -35,8 +35,6 @@ jest.mock("../../hooks/useUpdateExercise", () => ({
 
 const mockUser = "test_user";
 
-jest.setTimeout(10000);
-
 describe("Journal component", () => {
   test("renders exercise data from the backend", async () => {
     const { default: Journal } = await import("../../pages/journal/Journal");
@@ -48,10 +46,3 @@ describe("Journal component", () => {
     expect(await screen.findByText("30 mins")).toBeInTheDocument();
   });
 });
-
-
-
-
-
-
-

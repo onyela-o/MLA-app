@@ -9,8 +9,7 @@ export function useUserStats() {
     loading,
     error,
   } = useApiRequest((username) => ({
-    customRequest: () =>
-      gqlRequest(`${config.apiUrl}/stats/`, GET_USER_STATS, { username }),
+    customRequest: () => gqlRequest(`${config.apiUrl}/stats/`, GET_USER_STATS, { username }),
   }));
 
   return {
@@ -19,7 +18,3 @@ export function useUserStats() {
     error,
   };
 }
-
-
-
-

@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Form, Alert } from "react-bootstrap";
-import Button from "../components/Button";
-import { GoogleAuthButton } from "../components/GoogleAuthButton";
+import Button from "../../components/Button";
+import { GoogleAuthButton } from "../../components/GoogleAuthButton";
 import { Link } from "react-router-dom";
-import AuthFormLayout from "../components/AuthFormLayout";
-import { useFirebaseLogin } from "../hooks/useFirebaseLogin";
-import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";
+import AuthFormLayout from "../../components/AuthFormLayout";
+import { useFirebaseLogin } from "../../hooks/useFirebaseLogin";
+import { useHandleGoogleAuth } from "../../hooks/useHandleGoogleAuth";
 
 const Login = ({ onLogin }) => {
   const [email, setEmail] = useState("");
