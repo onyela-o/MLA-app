@@ -6,7 +6,9 @@ import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+
 import { useTrackExercise } from "../hooks/useTrackExercise";
+import { useTrackExerciseFormHandler } from "../hooks/useTrackExerciseForm";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 import VoiceRecognition from "../components/VoiceRecognition";
 import VoiceInputGroup from "../components/VoiceInputGroup/VoiceInputGroup";
@@ -14,16 +16,18 @@ import VoiceInputGroup from "../components/VoiceInputGroup/VoiceInputGroup";
 import { exercises } from "../consts/exercises";
 
 const TrackExercise = ({ currentUser }) => {
-  const [state, setState] = useState({
-    exerciseType: "",
-    description: "",
-    duration: 0,
-    date: new Date(),
-  });
-
-  const [customExerciseType, setCustomExerciseType] = useState("");
-  const [message, setMessage] = useState("");
   const [voiceEnabled, setVoiceEnabled] = useState(false);
+
+  const {
+    state,
+    setState,
+    customExerciseType,
+    setCustomExerciseType,
+    message,
+    setMessage,
+    handleVoiceInput,
+    handleSelect,
+  } = useTrackExerciseFormHandler();
 
   const { trackExercise } = useTrackExercise();
 
@@ -73,157 +77,110 @@ const TrackExercise = ({ currentUser }) => {
     }
   };
 
-  const renderVoiceButton = (field) =>
-    voiceEnabled && <VoiceRecognition onResult={(text) => handleActivityVoiceInput(field, text)} />;
-
-  const handleSelect = (exerciseId) => {
-    const normalised = exerciseId.trim().toLowerCase();
-    setState((prev) => ({
-      ...prev,
-      exerciseType: normalised,
-    }));
-    if (normalised !== "other") {
-      setCustomExerciseType("");
-    }
-  };
-
-  const handleActivityVoiceInput = (field, text) => {
-    if (!text || !text.trim()) {
-      alert("No speech detected.");
-      return;
-    }
-
-    if (field === "date") {
-      const cleaned = text.replace(/(\d+)(st|nd|rd|th)/gi, "$1");
-      const parsedDate = new Date(cleaned);
-      if (!isNaN(parsedDate)) {
-        setState((prev) => ({
-          ...prev,
-          date: parsedDate,
-        }));
-        setMessage(`Date set to ${parsedDate.toDateString()}`);
-        setTimeout(() => setMessage(""), 3000);
-      } else {
-        alert(`Could not parse date from "${text}".`);
-      }
-    } else if (field === "exerciseType") {
-      const normalized = text.trim().toLowerCase();
-
-      const match = exercises.find(
-        (ex) => ex.id.toLowerCase() === normalized || ex.name.toLowerCase() === normalized
-      );
-
-      if (match) {
-        handleSelect(match.id);
-        setMessage(`Exercise type set to "${match.name}".`);
-        setTimeout(() => setMessage(""), 3000);
-      } else if (normalized === "other") {
-        handleSelect("other");
-        setMessage(`Exercise type set to "Other".`);
-        setTimeout(() => setMessage(""), 3000);
-      } else {
-        alert(`Unrecognized exercise type: "${text}". Try saying e.g. "Running" or "Cycling".`);
-      }
-    } else if (field === "description") {
-      setState((prev) => ({
-        ...prev,
-        description: text,
-      }));
-      setMessage("Description set via voice.");
-      setTimeout(() => setMessage(""), 3000);
-    } else if (field === "duration") {
-      const match = text.match(/\d+/);
-      if (match) {
-        setState((prev) => ({
-          ...prev,
-          duration: Number(match[0]),
-        }));
-        setMessage(`Duration set to ${match[0]} minutes.`);
-        setTimeout(() => setMessage(""), 3000);
-      } else {
-        alert(`Could not extract a number from "${text}".`);
-      }
-    } else if (field === "customExerciseType") {
-      const capitalized = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-      setCustomExerciseType(capitalized);
-      setMessage(`Custom activity set to "${capitalized}".`);
-      setTimeout(() => setMessage(""), 3000);
-    }
-  };
-
   return (
     <div style={{ maxWidth: "400px", margin: "auto" }}>
       <h3 style={{ marginBottom: "30px" }}>Track exercise</h3>
-      <div>
-        <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
-      </div>
-      <VoiceInputGroup
-        fieldName="date"
-        voiceEnabled={voiceEnabled}
-        onVoiceInput={handleActivityVoiceInput}
-      >
-        <DatePicker
-          id="formDate"
-          selected={state.date}
-          onChange={(date) => setState({ ...state, date })}
-          dateFormat="yyyy/MM/dd"
-        />
-      </VoiceInputGroup>
+      <Form onSubmit={onSubmit} style={{ maxWidth: "400px", margin: "auto" }}>
+        <div className="mb-3">
+          <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
+        </div>
 
-      <VoiceInputGroup
-        fieldName="customExerciseType"
-        voiceEnabled={voiceEnabled}
-        onVoiceInput={handleActivityVoiceInput}
-      >
-        <Form.Control
-          type="text"
-          id="customType"
-          placeholder="e.g. dance"
-          value={customExerciseType}
-          onChange={(e) => {
-            const input = e.target.value;
-            const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
-            setCustomExerciseType(capitalized);
-          }}
-          required
-        />
-      </VoiceInputGroup>
-      <VoiceInputGroup
-        fieldName="description"
-        voiceEnabled={voiceEnabled}
-        onVoiceInput={handleActivityVoiceInput}
-      >
-        <Form.Control
-          as="textarea"
-          rows={3}
-          required
-          value={state.description}
-          onChange={(e) => setState({ ...state, description: e.target.value })}
-        />
-      </VoiceInputGroup>
+        <Form.Group controlId="formDate" className="mb-3">
+          <Form.Label>Date:</Form.Label>
+          <VoiceInputGroup
+            fieldName="date"
+            voiceEnabled={voiceEnabled}
+            onVoiceInput={handleVoiceInput}
+          >
+            <DatePicker
+              selected={state.date}
+              onChange={(date) => setState({ ...state, date })}
+              dateFormat="yyyy/MM/dd"
+              className="form-control"
+            />
+          </VoiceInputGroup>
+          {voiceEnabled && <Form.Text muted>Say e.g. "March 10th 2023"</Form.Text>}
+        </Form.Group>
 
-      <VoiceInputGroup
-        fieldName="duration"
-        voiceEnabled={voiceEnabled}
-        onVoiceInput={handleActivityVoiceInput}
-      >
-        <Form.Control
-          type="number"
-          required
-          value={state.duration}
-          onChange={(e) => setState({ ...state, duration: e.target.value })}
-        />
-      </VoiceInputGroup>
+        <div className="d-flex flex-wrap gap-2 mb-3 align-items-center">
+          {exercises.map(({ id, name, icon: Icon }) => (
+            <Tooltip key={id} title={name}>
+              <IconButton onClick={() => handleSelect(id)}>
+                <Icon />
+              </IconButton>
+            </Tooltip>
+          ))}
+          {voiceEnabled && (
+            <VoiceRecognition onResult={(text) => handleVoiceInput("exerciseType", text)} />
+          )}
+        </div>
 
-      <Button outlined type="submit">
-        Save activity
-      </Button>
+        {state.exerciseType === "other" && (
+          <Form.Group controlId="customType" className="mb-3">
+            <Form.Label>Enter a custom activity type:</Form.Label>
+            <VoiceInputGroup
+              fieldName="customExerciseType"
+              voiceEnabled={voiceEnabled}
+              onVoiceInput={handleVoiceInput}
+            >
+              <Form.Control
+                type="text"
+                placeholder="e.g. Dance"
+                value={customExerciseType}
+                onChange={(e) => {
+                  const input = e.target.value;
+                  const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
+                  setCustomExerciseType(capitalized);
+                }}
+                required
+              />
+            </VoiceInputGroup>
+          </Form.Group>
+        )}
 
-      {message && (
-        <p data-testid="feedback-message" style={{ color: "green" }}>
-          {message}
-        </p>
-      )}
+        <Form.Group controlId="description" className="mb-3">
+          <Form.Label>Description</Form.Label>
+          <VoiceInputGroup
+            fieldName="description"
+            voiceEnabled={voiceEnabled}
+            onVoiceInput={handleVoiceInput}
+          >
+            <Form.Control
+              as="textarea"
+              rows={3}
+              required
+              value={state.description}
+              onChange={(e) => setState({ ...state, description: e.target.value })}
+            />
+          </VoiceInputGroup>
+        </Form.Group>
+
+        <Form.Group controlId="duration" className="mb-4">
+          <Form.Label>Duration (minutes)</Form.Label>
+          <VoiceInputGroup
+            fieldName="duration"
+            voiceEnabled={voiceEnabled}
+            onVoiceInput={handleVoiceInput}
+          >
+            <Form.Control
+              type="number"
+              required
+              value={state.duration}
+              onChange={(e) => setState({ ...state, duration: e.target.value })}
+            />
+          </VoiceInputGroup>
+        </Form.Group>
+
+        <Button outlined type="submit">
+          Save activity
+        </Button>
+
+        {message && (
+          <p data-testid="feedback-message" className="mt-3 text-success">
+            {message}
+          </p>
+        )}
+      </Form>
     </div>
   );
 };
