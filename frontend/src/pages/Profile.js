@@ -18,6 +18,7 @@ import Button from "../components/Button";
 import { exercises } from "../consts/exercises";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 import VoiceRecognition from "../components/VoiceRecognition";
+import VoiceInputGroup from "../components/VoiceInputGroup/VoiceInputGroup";
 
 const Profile = ({ currentUser }) => {
   const [profile, setProfile] = useState({
@@ -155,9 +156,11 @@ const Profile = ({ currentUser }) => {
             <div>
               <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
             </div>
-
-            {/* First Name */}
-            <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            <VoiceInputGroup
+              fieldName="firstName"
+              voiceEnabled={voiceEnabled}
+              onVoiceInput={handleVoiceInput}
+            >
               <TextField
                 fullWidth
                 margin="normal"
@@ -166,11 +169,13 @@ const Profile = ({ currentUser }) => {
                 value={profile.firstName}
                 onChange={handleChange}
               />
-              {renderVoiceButton("firstName")}
-            </div>
+            </VoiceInputGroup>
 
-            {/* Last Name */}
-            <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            <VoiceInputGroup
+              fieldName="lastName"
+              voiceEnabled={voiceEnabled}
+              onVoiceInput={handleVoiceInput}
+            >
               <TextField
                 fullWidth
                 margin="normal"
@@ -179,27 +184,27 @@ const Profile = ({ currentUser }) => {
                 value={profile.lastName}
                 onChange={handleChange}
               />
-              {renderVoiceButton("lastName")}
-            </div>
-
-            {/* Date of Birth */}
-            <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            </VoiceInputGroup>
+            <VoiceInputGroup
+              fieldName="dateOfBirth"
+              voiceEnabled={voiceEnabled}
+              onVoiceInput={handleVoiceInput}
+            >
               <TextField
                 fullWidth
                 margin="normal"
-                label="Date of Birth"
+                label="Date Of Birth"
                 name="dateOfBirth"
-                helperText="said as Month/Date/Year e.g. March 10th 2000"
-                type="date"
-                InputLabelProps={{ shrink: true }}
                 value={profile.dateOfBirth}
                 onChange={handleChange}
               />
-              {renderVoiceButton("dateOfBirth")}
-            </div>
+            </VoiceInputGroup>
 
-            {/* Preferred Exercises */}
-            <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            <VoiceInputGroup
+              fieldName="exercisePreferences"
+              voiceEnabled={voiceEnabled}
+              onVoiceInput={handleVoiceInput}
+            >
               <FormControl fullWidth margin="normal">
                 <InputLabel>Preferred Exercises</InputLabel>
                 <Select
@@ -208,13 +213,7 @@ const Profile = ({ currentUser }) => {
                   onChange={handleExerciseChange}
                   input={<OutlinedInput label="Preferred Exercises" />}
                   renderValue={(selected) => (
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: 8,
-                      }}
-                    >
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                       {selected.map((id) => {
                         const option = exercises.find((opt) => opt.id === id);
                         return option ? <Chip key={id} label={option.name} /> : null;
@@ -229,8 +228,7 @@ const Profile = ({ currentUser }) => {
                   ))}
                 </Select>
               </FormControl>
-              {renderVoiceButton("exercisePreferences")}
-            </div>
+            </VoiceInputGroup>
           </>
         ) : (
           <>
