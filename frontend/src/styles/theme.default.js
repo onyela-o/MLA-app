@@ -3,6 +3,7 @@ export const defaultTheme = {
     primary: "#f54996",
     primaryHover: "#f03087",
     background: "#fff",
+    cardBackground: "#fff",
     surface: "#f0f0f0",
     text: "#191D21",
     success: "green",

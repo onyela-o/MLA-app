@@ -45,8 +45,8 @@ export const Header = styled.h3`
   margin-bottom: ${({ theme }) => theme.spacing.md};
 `;
 
-export const Card = styled.div`
-  background-color: white;
+export const JournalCard = styled.div`
+  background-color: ${({ theme }) => theme.colors.cardBackground};
   border: 1px solid
     ${({ index, theme }) => {
       const colors = [theme.colors.coral, theme.colors.peach];

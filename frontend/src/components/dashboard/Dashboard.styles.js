@@ -8,7 +8,7 @@ export const DashboardContainer = styled.div`
 `;
 
 export const DashboardSection = styled.section`
-  background-color: white;
+  background-color: ${({ theme }) => theme.colors.cardBackground};
   border-radius: ${({ theme }) => theme.borderRadius};
   padding: ${({ theme }) => theme.spacing.md};
   margin-bottom: ${({ theme }) => theme.spacing.lg};

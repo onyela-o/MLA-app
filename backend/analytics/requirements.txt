@@ -4,3 +4,5 @@ pymongo
 uvicorn[standard]
 python-dotenv
 strawberry-graphql[fastapi]
+pandas
+freezegun
