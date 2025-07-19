@@ -20,7 +20,7 @@ setup_logging()
 
 # TODO both URLs should be in env variables or secrets
 DEV_ORIGINS = ["http://localhost:3000"]
-PROD_ORIGINS = []  # Firebase Hosting URL
+PROD_ORIGINS = ["https://mla-fitness-tracker.web.app"]
 
 ALLOWED_ORIGINS = DEV_ORIGINS + PROD_ORIGINS
 
