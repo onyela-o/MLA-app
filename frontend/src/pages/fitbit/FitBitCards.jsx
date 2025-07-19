@@ -9,10 +9,13 @@ export const ActivitySummaryCard = ({ data, icon: Icon, title }) => {
   const isDataEmpty = !data || Object.keys(data).length === 0; // Check if data is an empty object
 
   const { activeMinutes, floors, steps } = data;
-  const activeMinutesFormatted = activeMinutes ? `${activeMinutes} mins` : "N/A";
+  const activeMinutesFormatted =
+    activeMinutes !== null && activeMinutes !== undefined && activeMinutes !== ""
+      ? activeMinutes + " mins"
+      : "No data logged";
 
   return (
-    <Card sx={{ maxWidth: 200, marginBottom: 3 }}>
+    <Card sx={{ maxWidth: 250, marginBottom: 3 }}>
       <CardContent>
         <CardHeaderWithIcon icon={Icon} title={title} />
         {isDataEmpty ? (

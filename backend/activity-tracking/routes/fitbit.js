@@ -154,7 +154,7 @@ router.get("/weekly-activity", async (req, res) => {
   const startDate = startDateObj.toISOString().slice(0, 10);
 
   try {
-    const [stepsRes, floorsRes] = await Promise.all([
+    const [stepsRes, floorsRes, fairlyActiveRes, veryActiveRes] = await Promise.all([
       axios.get(
         `https://api.fitbit.com/1/user/-/activities/steps/date/${startDate}/${endDate}.json`,
         {
@@ -167,11 +167,33 @@ router.get("/weekly-activity", async (req, res) => {
           headers: { Authorization: `Bearer ${accessToken}` },
         }
       ),
+      axios.get(
+        `https://api.fitbit.com/1/user/-/activities/minutesFairlyActive/date/${startDate}/${endDate}.json`,
+        {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        }
+      ),
+      axios.get(
+        `https://api.fitbit.com/1/user/-/activities/minutesVeryActive/date/${startDate}/${endDate}.json`,
+        {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        }
+      ),
     ]);
+
+    const fairly = fairlyActiveRes.data["activities-minutesFairlyActive"];
+    const very = veryActiveRes.data["activities-minutesVeryActive"];
+
+    // Combine fairly + very active minutes per day
+    const activeMinutes = fairly.map((entry, i) => ({
+      dateTime: entry.dateTime,
+      value: String(parseInt(entry.value || "0", 10) + parseInt(very[i]?.value || "0", 10)),
+    }));
 
     res.json({
       steps: stepsRes.data["activities-steps"],
       floors: floorsRes.data["activities-floors"],
+      activeMinutes,
       startDate,
       endDate,
     });

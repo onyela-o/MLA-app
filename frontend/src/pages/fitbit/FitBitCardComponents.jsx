@@ -30,12 +30,17 @@ export const NoDataMessage = ({ message }) => {
 };
 
 export const ActivityStat = ({ statLabel, statValue }) => {
+  const displayValue =
+    statValue !== null && statValue !== undefined && statValue !== ""
+      ? statValue
+      : "No data logged";
+
   return (
     <Box sx={{ mb: 1 }}>
       <Typography variant="subtitle1" component="div">
         {statLabel}
       </Typography>
-      <Typography variant="body1">{statValue || "N/A"}</Typography>
+      <Typography variant="body1">{displayValue}</Typography>
     </Box>
   );
 };

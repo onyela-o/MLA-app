@@ -4,12 +4,31 @@ import { Header } from "../../components/Header";
 import { PageContainer } from "../../components/PageContainer";
 import Button from "../../components/Button";
 import axios from "axios";
-import TodayTotal from "./TodayTotal";
-import WeeklyAverage from "./WeeklyAverage";
 import { Box, Typography } from "@mui/material";
 import SleepSummary from "./SleepSummary";
 import { ActivitySummaryCard } from "./FitBitCards";
-import { SportsScore } from "@mui/icons-material";
+import { SportsScore, ShowChart } from "@mui/icons-material";
+
+const calculateAverages = (weeklyData) => {
+  if (!weeklyData || weeklyData.length === 0) return null;
+  const total = weeklyData?.reduce((total, day) => {
+    total += day.value;
+    return total;
+  }, 0);
+  return Math.round(total / weeklyData.length);
+};
+
+const summariseWeeklyActivity = (activityData) => {
+  const { steps, floors, activeMinutes } = activityData;
+  const weeklySteps = calculateAverages(steps);
+  const weeklyFloors = calculateAverages(floors);
+  const weeklyActiveMinutes = calculateAverages(activeMinutes);
+  return {
+    steps: weeklySteps,
+    floors: weeklyFloors,
+    activeMinutes: weeklyActiveMinutes,
+  };
+};
 
 const FitBit = ({ currentUser }) => {
   const location = useLocation();
@@ -57,7 +76,7 @@ const FitBit = ({ currentUser }) => {
 
             setSleepData(sleepRes.data);
             setGoalsData(goalsRes.data);
-            setActivityData(activityRes.data);
+            setActivityData(summariseWeeklyActivity(activityRes.data));
             setStatus("connected");
           } catch (err) {
             console.error("❌ Error fetching Fitbit data:", err.response?.data || err.message);
@@ -108,13 +127,14 @@ const FitBit = ({ currentUser }) => {
             <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
               {goalsData && (
                 <ActivitySummaryCard
+                  title="Daily Goals"
                   data={goalsData.goals}
                   icon={SportsScore}
-                  title="Daily Goals"
                 />
               )}
-              {activityData && <TodayTotal goals={activityData.goals} />}
-              {activityData && <WeeklyAverage goals={activityData.goals} />}
+              {activityData && (
+                <ActivitySummaryCard title="Weekly Activity" data={activityData} icon={ShowChart} />
+              )}
             </Box>
           </Box>
 
