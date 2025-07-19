@@ -1,12 +1,13 @@
 import logging
 from datetime import datetime
-from typing import List
+from typing import List, Optional
 
 import strawberry
 from pydantic import BaseModel, Field
 
 from analytics.db_connection import DATE_FORMAT, ExerciseDB
 from analytics.stats_service import StatsService
+from analytics.utils.streaks import compute_streaks
 
 logger = logging.getLogger(__name__)
 
@@ -54,7 +55,12 @@ class UserSummaryModel(BaseModel):
 class UserSummary:
     pass
 
-
+@strawberry.type
+class StreakSummary:
+    totalDays: int
+    longestStreak: int
+    currentStreak: int
+    lastDateInStreak: datetime
 @strawberry.type
 class Query:
     @strawberry.field
@@ -95,25 +101,36 @@ class Query:
             for stat in stats
         ]
 
-@strawberry.type
-class Mutation:
-    @strawberry.mutation
-    def update_user_exercise(
-        self, username: str, exercise_type: str, new_duration: int
-    ) -> ExerciseSummary:
-        """Update the total duration for a specific exercise type for a user  ."""
-        username = username.lower()
-        exercise_type = exercise_type.lower()
-        
-        print("Updating:", username, exercise_type, new_duration)
-
+    @strawberry.field
+    def user_activities(self, username: str) -> List[Exercise]:
+        """Query to get all activities for a specific user in ascending order"""
         stats_service = StatsService(ExerciseDB.get_exercises_collection())
+        all_activities = [
+            Exercise.from_pydantic(ExerciseModel.from_dict(doc))
+            for doc in stats_service.get_user_activities(username)
+        ]
+        return all_activities
 
-     
-        updated_summary = stats_service.update_exercise_duration(
-            username, exercise_type, new_duration
-        )
+    @strawberry.field
+    def user_streak_summary(self, username: str) -> Optional[StreakSummary]:
+        """Query to return the user's current and longest activity streaks."""
+        stats_service = StatsService(ExerciseDB.get_exercises_collection())
+        activity_dates = stats_service.get_user_activity_dates(username)
 
-        return ExerciseSummary.from_pydantic(
-            ExerciseSummaryModel(**updated_summary)
-        )
+        if not activity_dates:
+            return None
+
+        streaks = compute_streaks(activity_dates)
+
+        return StreakSummary(
+            totalDays=streaks["totalDays"],
+            longestStreak=streaks["longestStreak"],
+            currentStreak=streaks["currentStreak"],
+            lastDateInStreak=streaks["lastDateInStreak"],
+    )
+
+
+
+
+
+

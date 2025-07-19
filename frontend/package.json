@@ -10,11 +10,15 @@
     "@mui/material": "^7.0.2",
     "axios": "^0.27.2",
     "bootstrap": "^5.3.2",
+    "chart.js": "^4.5.0",
+    "date-fns": "^4.1.0",
+    "firebase": "^11.9.1",
     "graphql": "^16.11.0",
     "graphql-request": "^7.1.2",
     "moment": "^2.29.4",
     "react": "^18.2.0",
     "react-bootstrap": "^2.9.0",
+    "react-chartjs-2": "^5.3.0",
     "react-datepicker": "^4.20.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.16.0",
@@ -28,7 +32,9 @@
     "test": "jest",
     "eject": "react-scripts eject",
     "cy:open": "cypress open",
-    "cy:run": "cypress run"
+    "cy:run": "cypress run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "eslintConfig": {
     "extends": [
@@ -39,6 +45,9 @@
   "jest": {
     "testEnvironment": "jsdom",
     "testEnvironmentOptions": {},
+    "setupFiles": [
+      "<rootDir>/jest.setup.js"
+    ],
     "setupFilesAfterEnv": [
       "<rootDir>/src/setupTests.js"
     ],
@@ -75,11 +84,12 @@
     "@babel/preset-react": "^7.27.1",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
+    "axios-mock-adapter": "^2.1.0",
     "babel-jest": "^29.7.0",
     "jest": "^27.5.1",
     "msw": "^1.2.1",
     "node-fetch": "^3.3.2",
-    "undici": "^7.8.0",
-    "whatwg-fetch": "^3.6.20"
+    "prettier": "^3.6.2",
+    "undici": "^7.8.0"
   }
 }

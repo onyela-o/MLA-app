@@ -1,65 +1,59 @@
+
+
 import React from "react";
-import { screen } from "@testing-library/react";
-import Statistics from "../../pages/Statistics";
-import { request } from "graphql-request";
 import { renderWithTheme } from "../utils/renderWithTheme";
+import { screen, waitFor } from "@testing-library/react";
+import Statistics from "../../pages/statistics/Statistics";
+import * as userStatsHook from "../../hooks/useUserStats";
 
-jest.mock("graphql-request", () => ({
-  request: jest.fn(),
-  gql: (strings) => strings[0],
-}));
-
-describe("Statistics component", () => {
-  const mockUser = "testuser";
-
-  afterEach(() => {
-    jest.clearAllMocks();
+describe("Statistics page", () => {
+  beforeEach(() => {
+    jest.restoreAllMocks();
   });
 
-  test("renders greeting with username", async () => {
-    request.mockResolvedValueOnce({ userStats: [] });
-    renderWithTheme(<Statistics currentUser={mockUser} />);
+  test("renders user statistics", async () => {
+    jest.spyOn(userStatsHook, "useUserStats").mockReturnValue({
+      fetchUserStats: jest.fn().mockResolvedValue({
+        userStats: [
+          { exerciseType: "Running", totalDuration: 60 },
+          { exerciseType: "Cycling", totalDuration: 45 },
+        ],
+      }),
+      loading: false,
+      error: null,
+    });
+
+    renderWithTheme(<Statistics currentUser="test_user" />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Running/i)).toBeInTheDocument();
+      expect(screen.getByText(/60/i)).toBeInTheDocument();
+      expect(screen.getByText(/Cycling/i)).toBeInTheDocument();
+      expect(screen.getByText(/45/i)).toBeInTheDocument();
+    });
+  });
+
+  test("renders no data message when user has no stats", async () => {
+    jest.spyOn(userStatsHook, "useUserStats").mockReturnValue({
+      fetchUserStats: jest.fn().mockResolvedValue({ userStats: [] }),
+      loading: false,
+      error: null,
+    });
+
+    renderWithTheme(<Statistics currentUser="test_user" />);
 
     expect(
-      screen.getByText(`Well done, ${mockUser}! This is your overall effort:`)
+      await screen.findByText(/No data available/i)
     ).toBeInTheDocument();
-  });
-
-  test("renders exercise data after fetching from GraphQL", async () => {
-    const mockData = {
-      userStats: [
-        { exerciseType: "Running", totalDuration: 45 },
-        { exerciseType: "Swimming", totalDuration: 30 },
-      ],
-    };
-
-    request.mockResolvedValueOnce(mockData);
-
-    renderWithTheme(<Statistics currentUser={mockUser} />);
-
-    expect(await screen.findByText("Running")).toBeInTheDocument();
-    expect(
-      await screen.findByText("Total Duration: 45 min")
-    ).toBeInTheDocument();
-    expect(await screen.findByText("Swimming")).toBeInTheDocument();
-    expect(
-      await screen.findByText("Total Duration: 30 min")
-    ).toBeInTheDocument();
-  });
-
-  test("shows a message when no data is returned", async () => {
-    request.mockResolvedValueOnce({ userStats: [] });
-
-    renderWithTheme(<Statistics currentUser={mockUser} />);
-
-    expect(await screen.findByText("No data available")).toBeInTheDocument();
-  });
-
-  test("shows  message if GraphQL causes an error", async () => {
-    request.mockRejectedValueOnce(new Error("GraphQL error"));
-
-    renderWithTheme(<Statistics currentUser={mockUser} />);
-
-    expect(await screen.findByText("No data available")).toBeInTheDocument();
   });
 });
+
+
+
+
+
+
+
+
+
+

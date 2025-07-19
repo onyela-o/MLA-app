@@ -1,10 +1,11 @@
 from datetime import datetime, timedelta
+from typing import List
 
 from pymongo.collection import Collection
 
 from analytics.db_connection import DATE_FORMAT
 
-# Document Keys
+
 USERNAME = "username"
 EXERCISE_TYPE = "exerciseType"
 
@@ -22,6 +23,13 @@ class StatsService:
         return list(
             self.collection.aggregate(self._build_pipeline_grouped_by_user(username))
         )
+
+    def get_user_activity_dates(self, username: str) -> List[datetime]:
+        """Return all activity dates for a user in ascending order."""
+        query = {USERNAME: username}
+        projection = {"_id": 0, "date": 1}
+        results = self.collection.find(query, projection).sort("date", 1)
+        return [doc["date"] for doc in results if "date" in doc]
 
     def get_user_weekly_stats(self, username, start_str, end_str):
         """
@@ -109,56 +117,12 @@ class StatsService:
             return start_date, end_date
         except ValueError as e:
             raise ValueError("Invalid date format") from e
+
+
+   
+
+
+    
         
         
-    def update_exercise_duration(self, username: str, exercise_type: str, new_duration: int) -> dict:
-        collection = self.collection
-
-        print(f"Searching for: username={username}, exercise_type={exercise_type}")
-
-        latest_entry = collection.find_one(
-            {
-                "username": {"$regex": f"^{username}$", "$options": "i"},
-                "exerciseType": {"$regex": f"^{exercise_type}$", "$options": "i"}
-            },
-            sort=[("date", -1)]
-        )
-
-        if not latest_entry:
-            print("No matching document found.")
-            return {"exerciseType": exercise_type, "totalDuration": 0}
-
-        print("Found latest entry:", latest_entry)
-
-      
-        collection.update_one(
-            {"_id": latest_entry["_id"]},
-            {"$set": {"duration": int(new_duration)}}
-        )
-
-        updated_document = collection.find_one({"_id": latest_entry["_id"]})
-        print("After update:", updated_document)
-
-        # Aggregation pipeline again
-        pipeline = [
-            {
-                "$match": {
-                "username": {"$regex": f"^{username}$", "$options": "i"},
-                "exerciseType": {"$regex": f"^{exercise_type}$", "$options": "i"}
-            }
-        },
-        {
-            "$group": {
-                "_id": "$exercise_type",
-                "totalDuration": {"$sum": "$duration"},
-            }
-          }
-        ]
-
-        summary = list(collection.aggregate(pipeline))
-        print("Aggregation:", summary)
-
-        return {
-        "exerciseType": exercise_type,
-        "totalDuration": summary[0]["totalDuration"] if summary else 0
-    }
+   

@@ -14,6 +14,22 @@ export const DateNav = styled.div`
   margin-bottom: ${({ theme }) => theme.spacing.md};
 `;
 
+export const FormField = styled.div`
+  margin-bottom: ${({ theme }) => theme.spacing.sm};
+`;
+
+export const ExerciseTitle = styled.h5`
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+`;
+
+export const Duration = styled.p`
+  margin: 4px 0 0 0;
+  font-size: 1rem;
+  color: ${({ theme }) => theme.colors.text};
+`;
+
 export const DateText = styled.div`
   display: flex;
   align-items: center;
@@ -29,20 +45,20 @@ export const Header = styled.h3`
   margin-bottom: ${({ theme }) => theme.spacing.md};
 `;
 
-export const Card = styled.div`
-  background-color: white;
+export const JournalCard = styled.div`
+  background-color: ${({ theme }) => theme.colors.cardBackground};
   border: 1px solid
     ${({ index, theme }) => {
       const colors = [theme.colors.coral, theme.colors.peach];
       return colors[index % colors.length];
     }};
-  padding: ${({ theme }) => theme.spacing.md};
+  padding: ${({ theme }) => theme.spacing.lg}; /* increased from md */
   border-radius: ${({ theme }) => theme.borderRadius};
   margin-bottom: ${({ theme }) => theme.spacing.md};
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.md};
+  align-items: flex-start;
+  gap: ${({ theme }) => theme.spacing.sm};
 `;
 
 export const IconWrapper = styled.div`
@@ -54,17 +70,6 @@ export const Info = styled.div`
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-`;
-
-export const ExerciseTitle = styled.h5`
-  margin: 0;
-  font-size: 1.1rem;
-`;
-
-export const Duration = styled.p`
-  margin: 4px 0 0 0;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.colors.text};
 `;
 
 export const NoData = styled.div`

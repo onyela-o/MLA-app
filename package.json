@@ -1,0 +1,30 @@
+{
+  "name": "mla-app",
+  "version": "1.0.0",
+  "description": "A simple and interactive fitness tracking application built with multiple microservices and programming languages. This application allows users to track their exercises and monitor their progress over time.",
+  "main": "index.js",
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.2",
+    "prettier": "^3.6.2"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "frontend/**/*.{js,ts,jsx,tsx,json,css,md}": "prettier --write",
+    "backend/activity-tracking/**/*.{js,ts,jsx,tsx,json,css,md}": "prettier --write"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hibs28/MLA-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/hibs28/MLA-app/issues"
+  },
+  "homepage": "https://github.com/hibs28/MLA-app#readme"
+}

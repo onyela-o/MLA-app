@@ -1,0 +1,40 @@
+version: 2
+updates:
+  # === Java  ===
+  - package-ecosystem: "gradle"
+    directory: "/backend/authservice"
+    schedule:
+      interval: "daily"
+
+  - package-ecosystem: "gradle"
+    directory: "/backend/profileservice"
+    schedule:
+      interval: "daily"
+
+  # == (Python) ===
+  - package-ecosystem: "pip"
+    directory: "/backend/analytics"
+    schedule:
+      interval: "daily"
+
+  - package-ecosystem: "pip"
+    directory: "/backend/machinelearning-service"
+    schedule:
+      interval: "daily"
+
+  - package-ecosystem: "pip"
+    directory: "/backend/activityfinder"
+    schedule:
+      interval: "daily"
+
+  # === Node.js/Express ===
+  - package-ecosystem: "npm"
+    directory: "/backend/activity-tracking"
+    schedule:
+      interval: "daily"
+
+  # === React ===
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "daily"
