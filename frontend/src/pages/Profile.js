@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   Card,
   CardContent,
@@ -14,15 +14,23 @@ import {
   Chip,
   OutlinedInput,
 } from "@mui/material";
+
 import Button from "../components/Button";
 import { exercises } from "../consts/exercises";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
-import VoiceRecognition from "../components/VoiceRecognition";
 import VoiceInputGroup from "../components/VoiceInputGroup/VoiceInputGroup";
-import { handleVoiceInput as handleVoiceInputHelper } from "../helpers/handleVoiceInputHelper";
+import { useVoiceForm } from "../hooks/useVoiceForm";
 
 const Profile = ({ currentUser }) => {
-  const [profile, setProfile] = useState({
+  const {
+    formData: profile,
+    setFormData: setProfile,
+    voiceEnabled,
+    setVoiceEnabled,
+    message,
+    handleChange,
+    handleVoiceInput,
+  } = useVoiceForm({
     firstName: "",
     lastName: "",
     dateOfBirth: "",
@@ -30,17 +38,7 @@ const Profile = ({ currentUser }) => {
     profilePictureUrl: "",
   });
 
-  const [editing, setEditing] = useState(false);
-  const [voiceEnabled, setVoiceEnabled] = useState(false);
-  const [message, setMessage] = useState("");
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setProfile((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
+  const [editing, setEditing] = React.useState(false);
 
   const handleExerciseChange = (e) => {
     const { value } = e.target;
@@ -64,41 +62,24 @@ const Profile = ({ currentUser }) => {
     }
   };
 
-  const handleVoiceInput = (field, text) => {
-    handleVoiceInputHelper({
-      field,
-      text,
-      setProfile,
-      setMessage,
-    });
-  };
-
-  const handleEditToggle = () => {
-    setEditing(!editing);
-  };
-
   const handleSave = () => {
     console.log("Saved profile:", profile);
     setEditing(false);
   };
 
-  const renderVoiceButton = (field) =>
-    voiceEnabled && <VoiceRecognition onResult={(text) => handleVoiceInput(field, text)} />;
-
   return (
     <Card sx={{ maxWidth: 600, margin: "auto", mt: 5, p: 2 }}>
       <CardHeader title="Profile" sx={{ textAlign: "center" }} />
       <CardContent>
+        {/* Avatar & Upload */}
         <div style={{ textAlign: "center", marginBottom: "16px" }}>
-          {profile.profilePictureUrl ? (
-            <Avatar
-              src={profile.profilePictureUrl}
-              alt="Profile"
-              sx={{ width: 100, height: 100, margin: "auto", mb: 2 }}
-            />
-          ) : (
-            <Avatar sx={{ width: 100, height: 100, margin: "auto", mb: 2 }}>N/A</Avatar>
-          )}
+          <Avatar
+            src={profile.profilePictureUrl}
+            alt="Profile"
+            sx={{ width: 100, height: 100, margin: "auto", mb: 2 }}
+          >
+            {!profile.profilePictureUrl && "N/A"}
+          </Avatar>
           {editing && (
             <Button variant="contained" component="label">
               Upload New Picture
@@ -109,52 +90,25 @@ const Profile = ({ currentUser }) => {
 
         {editing ? (
           <>
-            <div>
-              <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
-            </div>
-            <VoiceInputGroup
-              fieldName="firstName"
-              voiceEnabled={voiceEnabled}
-              onVoiceInput={handleVoiceInput}
-            >
-              <TextField
-                fullWidth
-                margin="normal"
-                label="First Name"
-                name="firstName"
-                value={profile.firstName}
-                onChange={handleChange}
-              />
-            </VoiceInputGroup>
+            <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
 
-            <VoiceInputGroup
-              fieldName="lastName"
-              voiceEnabled={voiceEnabled}
-              onVoiceInput={handleVoiceInput}
-            >
-              <TextField
-                fullWidth
-                margin="normal"
-                label="Last Name"
-                name="lastName"
-                value={profile.lastName}
-                onChange={handleChange}
-              />
-            </VoiceInputGroup>
-            <VoiceInputGroup
-              fieldName="dateOfBirth"
-              voiceEnabled={voiceEnabled}
-              onVoiceInput={handleVoiceInput}
-            >
-              <TextField
-                fullWidth
-                margin="normal"
-                label="Date Of Birth"
-                name="dateOfBirth"
-                value={profile.dateOfBirth}
-                onChange={handleChange}
-              />
-            </VoiceInputGroup>
+            {["firstName", "lastName", "dateOfBirth"].map((field) => (
+              <VoiceInputGroup
+                key={field}
+                fieldName={field}
+                voiceEnabled={voiceEnabled}
+                onVoiceInput={handleVoiceInput}
+              >
+                <TextField
+                  fullWidth
+                  margin="normal"
+                  label={field.replace(/([A-Z])/g, " $1")}
+                  name={field}
+                  value={profile[field]}
+                  onChange={handleChange}
+                />
+              </VoiceInputGroup>
+            ))}
 
             <VoiceInputGroup
               fieldName="exercisePreferences"
@@ -188,16 +142,14 @@ const Profile = ({ currentUser }) => {
           </>
         ) : (
           <>
-            <Typography variant="body1">
-              <strong>First Name:</strong> {profile.firstName || "Not set"}
-            </Typography>
-            <Typography variant="body1">
-              <strong>Last Name:</strong> {profile.lastName || "Not set"}
-            </Typography>
-            <Typography variant="body1">
-              <strong>Date of Birth:</strong>{" "}
-              {profile.dateOfBirth ? new Date(profile.dateOfBirth).toDateString() : "Not set"}
-            </Typography>
+            {["firstName", "lastName", "dateOfBirth"].map((field) => (
+              <Typography variant="body1" key={field}>
+                <strong>{field.replace(/([A-Z])/g, " $1")}:</strong>{" "}
+                {field === "dateOfBirth" && profile[field]
+                  ? new Date(profile[field]).toDateString()
+                  : profile[field] || "Not set"}
+              </Typography>
+            ))}
             <Typography variant="body1">
               <strong>Preferred Exercises:</strong>{" "}
               {profile.exercisePreferences.length > 0
@@ -213,16 +165,15 @@ const Profile = ({ currentUser }) => {
           <Typography sx={{ mt: 2, color: "green", textAlign: "center" }}>{message}</Typography>
         )}
       </CardContent>
+
       <CardActions sx={{ justifyContent: "center" }}>
-        {editing ? (
-          <Button variant="contained" color="primary" onClick={handleSave}>
-            Save
-          </Button>
-        ) : (
-          <Button variant="outlined" onClick={handleEditToggle}>
-            Edit
-          </Button>
-        )}
+        <Button
+          variant={editing ? "contained" : "outlined"}
+          color="primary"
+          onClick={editing ? handleSave : () => setEditing(true)}
+        >
+          {editing ? "Save" : "Edit"}
+        </Button>
       </CardActions>
     </Card>
   );
