@@ -44,12 +44,12 @@ public class UserService {
                     newUser.setUid(uid);
                     newUser.setEmail(email);
                     User savedUser = userRepository.save(newUser);
-try {
-    profileClient.createProfile(savedUser);
-} catch (Exception e) {
-    logger.warn("Failed to create profile for userId={}", savedUser.getId(), e);
-}                    logger.info("Created new user with uid: {}", uid);
-                    return newUser;
+                    try {
+                        profileClient.createProfile(savedUser);
+                    } catch (Exception e) {
+                        logger.error("[UserService] Failed to create profile for uid={}", uid, e);
+                    }                    
+                    return savedUser;
                 });
     }
 
