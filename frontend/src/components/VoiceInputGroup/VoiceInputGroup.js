@@ -1,5 +1,5 @@
 import React from "react";
-import VoiceRecognition from "../VoiceRecognition";
+import VoiceRecognition from "../VoiceRecognition/VoiceRecognition";
 import { VoiceInputWrapper } from "./VoiceInputGroup.styles";
 
 const VoiceInputGroup = ({ children, fieldName, voiceEnabled, onVoiceInput }) => {

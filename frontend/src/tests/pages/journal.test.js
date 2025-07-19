@@ -35,8 +35,6 @@ jest.mock("../../hooks/useUpdateExercise", () => ({
 
 const mockUser = "test_user";
 
-jest.setTimeout(10000);
-
 describe("Journal component", () => {
   test("renders exercise data from the backend", async () => {
     const { default: Journal } = await import("../../pages/journal/Journal");

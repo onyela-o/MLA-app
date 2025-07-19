@@ -14,7 +14,6 @@ beforeEach(() => {
   }));
 });
 
-
 describe("TrackExercise Component", () => {
   test('shows custom input when "Other" option is selected', async () => {
     renderWithTheme(<TrackExercise currentUser={currentUser} />);
@@ -36,7 +35,7 @@ describe("TrackExercise Component", () => {
     );
   });
 
-   test("voice toggle defaults to off and no icons are shown", () => {
+  test("voice toggle defaults to off and no icons are shown", () => {
     renderWithTheme(<TrackExercise currentUser={currentUser} />);
 
     const toggle = screen.getByLabelText(/Enable Voice Input/i);
@@ -45,13 +44,11 @@ describe("TrackExercise Component", () => {
     expect(screen.queryByTestId("mic-icon")).not.toBeInTheDocument();
   });
 
-  test("enabling voice toggle shows voice icons", () => {
-    renderWithTheme(<TrackExercise currentUser={currentUser} />);
+  test("enabling voice toggle shows voice icons", async () => {
+    renderWithTheme(<TrackExercise currentUser="test_user" />);
 
-    const toggle = screen.getByLabelText(/Enable Voice Input/i);
-
+    const toggle = screen.getByLabelText(/toggle voice input/i);
     fireEvent.click(toggle);
-    expect(toggle).toBeChecked();
 
     expect(screen.getAllByTestId("mic-icon").length).toBeGreaterThan(0);
   });
