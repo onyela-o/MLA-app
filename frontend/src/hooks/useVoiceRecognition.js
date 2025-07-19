@@ -30,12 +30,13 @@ export const useVoiceRecognition = ({ onResult }) => {
 
     recognition.onresult = (event) => {
       const transcript = event.results[0][0].transcript;
+      console.log("Recognized speech:", transcript);
       onResult(transcript);
       updateListening(false);
     };
 
     recognition.onerror = (event) => {
-      console.error("Speech recognition error:", event.error);
+      console.error("Speech recognition error:", event.error, event);
       let message = "Something went wrong with voice recognition.";
       if (event.error === "not-allowed") {
         message = "Microphone access is blocked. Please allow microphone permissions.";
@@ -66,6 +67,7 @@ export const useVoiceRecognition = ({ onResult }) => {
 
     setErrorMessage("");
     try {
+      console.log("Starting recognition...");
       recognition.start();
       updateListening(true);
     } catch (err) {

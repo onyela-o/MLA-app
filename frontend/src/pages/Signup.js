@@ -5,16 +5,11 @@ import Button from "../components/Button";
 import { GoogleAuthButton } from "../components/GoogleAuthButton";
 import AuthFormLayout from "../components/AuthFormLayout";
 import { useFirebaseSignup } from "../hooks/useFirebaseSignup";
-import VoiceRecognition from "../components/VoiceRecognition";
-import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
-
-import { cleanEmailSpeech } from "../helpers/cleanEmailSpeech";
 import { useHandleGoogleAuth } from "../hooks/useHandleGoogleAuth";
 
 const Signup = ({ onSignup }) => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
-  const [voiceEnabled, setVoiceEnabled] = useState(false);
 
   const { signup } = useFirebaseSignup();
   const googleAuthHandler = useHandleGoogleAuth({ mode: "signup", onSuccess: onSignup, setError });
@@ -51,57 +46,30 @@ const Signup = ({ onSignup }) => {
   return (
     <AuthFormLayout title="Sign Up">
       {error && <Alert variant="danger">{error}</Alert>}
-      <div>
-        <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
-      </div>
+
       <Form onSubmit={handleSignup}>
         <Form.Group controlId="formEmail" className="mb-3">
           <Form.Label>Email</Form.Label>
-          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-            <Form.Control
-              type="email"
-              placeholder="Enter email"
-              name="email"
-              value={formData.email}
-              onChange={handleInputChange}
-              required
-            />
-            {voiceEnabled && (
-              <VoiceRecognition
-                onResult={(text) => {
-                  const cleanedText = cleanEmailSpeech(text);
-                  setFormData((prev) => ({
-                    ...prev,
-                    email: cleanedText,
-                  }));
-                }}
-              />
-            )}
-          </div>
+          <Form.Control
+            type="email"
+            placeholder="Enter email"
+            name="email"
+            value={formData.email}
+            onChange={handleInputChange}
+            required
+          />
         </Form.Group>
 
         <Form.Group controlId="formPassword" className="mb-3">
           <Form.Label>Password</Form.Label>
-          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-            <Form.Control
-              type="password"
-              placeholder="Password"
-              name="password"
-              value={formData.password}
-              onChange={handleInputChange}
-              required
-            />
-            {voiceEnabled && (
-              <VoiceRecognition
-                onResult={(text) => {
-                  setFormData((prev) => ({
-                    ...prev,
-                    password: text,
-                  }));
-                }}
-              />
-            )}
-          </div>
+          <Form.Control
+            type="password"
+            placeholder="Password"
+            name="password"
+            value={formData.password}
+            onChange={handleInputChange}
+            required
+          />
         </Form.Group>
 
         <Button type="submit" fullWidth size="medium">
