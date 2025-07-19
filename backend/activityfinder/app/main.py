@@ -18,7 +18,11 @@ from app.routes import router
 
 setup_logging()
 
+# TODO both URLs should be in env variables or secrets
+DEV_ORIGINS = ["http://localhost:3000"]
+PROD_ORIGINS = []  # Firebase Hosting URL
 
+ALLOWED_ORIGINS = DEV_ORIGINS + PROD_ORIGINS
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -39,14 +43,8 @@ app.include_router(router)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"], # TODO for dev only
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Authorization", "Content-Type"], 
 )
-
-
-
-@app.get("/")
-def hello():
-    return {"message": "Hello from Activity Finder!"}
