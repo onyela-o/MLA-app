@@ -2,6 +2,7 @@ const express = require("express");
 const querystring = require("querystring");
 const crypto = require("crypto");
 const axios = require("axios");
+const { format } = require("date-fns");
 
 const router = express.Router();
 
@@ -142,6 +143,43 @@ router.get("/goals", async (req, res) => {
   }
 });
 
+const getTodayActivityValue = (data) => {
+  const todayStr = format(new Date(), "yyyy-MM-dd");
+  const item = data.find((entry) => entry.dateTime === todayStr);
+  if (!item) return null; // not found → null
+  const value = Number(item.value);
+  return isNaN(value) ? null : value; // if value is 0 or any number, return it as is
+};
+
+const summariseDailyActivity = (steps, floors, activeMinutes) => {
+  return {
+    steps: getTodayActivityValue(steps),
+    floors: getTodayActivityValue(floors),
+    activeMinutes: getTodayActivityValue(activeMinutes),
+  };
+};
+
+const calculateAverages = (weeklyData) => {
+  if (!weeklyData || weeklyData.length === 0) return null;
+  const total = weeklyData?.reduce((total, day) => {
+    total += day.value;
+    return total;
+  }, 0);
+  return Math.round(total / weeklyData.length);
+};
+
+const summariseWeeklyActivity = (activityData) => {
+  const { steps, floors, activeMinutes } = activityData;
+  const weeklySteps = calculateAverages(steps);
+  const weeklyFloors = calculateAverages(floors);
+  const weeklyActiveMinutes = calculateAverages(activeMinutes);
+  return {
+    steps: weeklySteps,
+    floors: weeklyFloors,
+    activeMinutes: weeklyActiveMinutes,
+  };
+};
+
 router.get("/weekly-activity", async (req, res) => {
   const accessToken = req.headers.authorization?.split(" ")[1];
 
@@ -190,12 +228,21 @@ router.get("/weekly-activity", async (req, res) => {
       value: String(parseInt(entry.value || "0", 10) + parseInt(very[i]?.value || "0", 10)),
     }));
 
-    res.json({
+    const weeklyActivity = summariseWeeklyActivity({
       steps: stepsRes.data["activities-steps"],
       floors: floorsRes.data["activities-floors"],
       activeMinutes,
-      startDate,
-      endDate,
+    });
+
+    const dailySummary = summariseDailyActivity(
+      stepsRes.data["activities-steps"],
+      floorsRes.data["activities-floors"],
+      activeMinutes
+    );
+
+    res.json({
+      weeklySummary: { ...weeklyActivity, startDate, endDate },
+      dailySummary,
     });
   } catch (err) {
     console.error("Error fetching weekly activity:", err.response?.data || err.message);

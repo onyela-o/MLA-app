@@ -4,31 +4,11 @@ import { Header } from "../../components/Header";
 import { PageContainer } from "../../components/PageContainer";
 import Button from "../../components/Button";
 import axios from "axios";
-import { Box, Typography } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import SleepSummary from "./SleepSummary";
 import { ActivitySummaryCard } from "./FitBitCards";
-import { SportsScore, ShowChart } from "@mui/icons-material";
-
-const calculateAverages = (weeklyData) => {
-  if (!weeklyData || weeklyData.length === 0) return null;
-  const total = weeklyData?.reduce((total, day) => {
-    total += day.value;
-    return total;
-  }, 0);
-  return Math.round(total / weeklyData.length);
-};
-
-const summariseWeeklyActivity = (activityData) => {
-  const { steps, floors, activeMinutes } = activityData;
-  const weeklySteps = calculateAverages(steps);
-  const weeklyFloors = calculateAverages(floors);
-  const weeklyActiveMinutes = calculateAverages(activeMinutes);
-  return {
-    steps: weeklySteps,
-    floors: weeklyFloors,
-    activeMinutes: weeklyActiveMinutes,
-  };
-};
+import { SportsScore, EventAvailable, ShowChart } from "@mui/icons-material";
+import { gridColumnStyles } from "./FitBit.styles";
 
 const FitBit = ({ currentUser }) => {
   const location = useLocation();
@@ -37,7 +17,8 @@ const FitBit = ({ currentUser }) => {
 
   const [sleepData, setSleepData] = useState(null);
   const [goalsData, setGoalsData] = useState(null);
-  const [activityData, setActivityData] = useState(null);
+  const [weeklyActivityData, setWeeklyActivityData] = useState(null);
+  const [dailyActivityData, setDailyActivityData] = useState(null);
 
   const calledOnce = useRef(false);
 
@@ -76,7 +57,9 @@ const FitBit = ({ currentUser }) => {
 
             setSleepData(sleepRes.data);
             setGoalsData(goalsRes.data);
-            setActivityData(summariseWeeklyActivity(activityRes.data));
+            setWeeklyActivityData(activityRes.data.weeklySummary);
+            setDailyActivityData(activityRes.data.dailySummary);
+            console.log(weeklyActivityData);
             setStatus("connected");
           } catch (err) {
             console.error("❌ Error fetching Fitbit data:", err.response?.data || err.message);
@@ -92,10 +75,10 @@ const FitBit = ({ currentUser }) => {
 
   // ✅ Clean URL after all data is loaded
   useEffect(() => {
-    if (sleepData && goalsData && activityData) {
+    if (sleepData && goalsData && weeklyActivityData && dailyActivityData) {
       navigate("/fitbit", { replace: true });
     }
-  }, [sleepData, goalsData, activityData, navigate]);
+  }, [sleepData, goalsData, weeklyActivityData, dailyActivityData, navigate]);
 
   return (
     <PageContainer>
@@ -125,16 +108,35 @@ const FitBit = ({ currentUser }) => {
             </Typography>
 
             <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
-              {goalsData && (
-                <ActivitySummaryCard
-                  title="Daily Goals"
-                  data={goalsData.goals}
-                  icon={SportsScore}
-                />
-              )}
-              {activityData && (
-                <ActivitySummaryCard title="Weekly Activity" data={activityData} icon={ShowChart} />
-              )}
+              <Grid container spacing={2} direction="row" justifyContent="space-between">
+                <Grid gridColumn={gridColumnStyles}>
+                  {goalsData && (
+                    <ActivitySummaryCard
+                      title="Daily Goals"
+                      data={goalsData.goals}
+                      icon={SportsScore}
+                    />
+                  )}
+                </Grid>
+                <Grid gridColumn={gridColumnStyles}>
+                  {dailyActivityData && (
+                    <ActivitySummaryCard
+                      title="Today's Activity"
+                      data={dailyActivityData}
+                      icon={EventAvailable}
+                    />
+                  )}
+                </Grid>
+                <Grid gridColumn={gridColumnStyles}>
+                  {weeklyActivityData && (
+                    <ActivitySummaryCard
+                      title="Weekly Activity"
+                      data={weeklyActivityData}
+                      icon={ShowChart}
+                    />
+                  )}
+                </Grid>
+              </Grid>
             </Box>
           </Box>
 
