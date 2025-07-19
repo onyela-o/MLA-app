@@ -44,5 +44,5 @@ describe("Journal component", () => {
     expect(await screen.findByText("60 mins")).toBeInTheDocument();
     expect(await screen.findByText("Running")).toBeInTheDocument();
     expect(await screen.findByText("30 mins")).toBeInTheDocument();
-  }, 20000);
+  });
 });
