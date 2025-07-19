@@ -4,11 +4,10 @@ import { Header } from "../../components/Header";
 import { PageContainer } from "../../components/PageContainer";
 import Button from "../../components/Button";
 import axios from "axios";
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import SleepSummary from "./SleepSummary";
 import { ActivitySummaryCard } from "./FitBitCards";
 import { SportsScore, EventAvailable, ShowChart } from "@mui/icons-material";
-import { gridColumnStyles } from "./FitBit.styles";
 
 const FitBit = ({ currentUser }) => {
   const location = useLocation();
@@ -59,7 +58,6 @@ const FitBit = ({ currentUser }) => {
             setGoalsData(goalsRes.data);
             setWeeklyActivityData(activityRes.data.weeklySummary);
             setDailyActivityData(activityRes.data.dailySummary);
-            console.log(weeklyActivityData);
             setStatus("connected");
           } catch (err) {
             console.error("❌ Error fetching Fitbit data:", err.response?.data || err.message);
@@ -107,36 +105,55 @@ const FitBit = ({ currentUser }) => {
               🏃 Activity Summary
             </Typography>
 
-            <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
-              <Grid container spacing={2} direction="row" justifyContent="space-between">
-                <Grid gridColumn={gridColumnStyles}>
-                  {goalsData && (
-                    <ActivitySummaryCard
-                      title="Daily Goals"
-                      data={goalsData.goals}
-                      icon={SportsScore}
-                    />
-                  )}
-                </Grid>
-                <Grid gridColumn={gridColumnStyles}>
-                  {dailyActivityData && (
-                    <ActivitySummaryCard
-                      title="Today's Activity"
-                      data={dailyActivityData}
-                      icon={EventAvailable}
-                    />
-                  )}
-                </Grid>
-                <Grid gridColumn={gridColumnStyles}>
-                  {weeklyActivityData && (
-                    <ActivitySummaryCard
-                      title="Weekly Activity"
-                      data={weeklyActivityData}
-                      icon={ShowChart}
-                    />
-                  )}
-                </Grid>
-              </Grid>
+            <Box
+              sx={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 2,
+                justifyContent: "flex-start",
+              }}
+            >
+              {goalsData && (
+                <Box
+                  sx={{
+                    flex: { xs: "1 1 100%", md: "1 1 30%" }, // full width on mobile, 3 per row on desktop
+                  }}
+                >
+                  <ActivitySummaryCard
+                    title="Daily Goals"
+                    data={goalsData.goals}
+                    icon={SportsScore}
+                  />
+                </Box>
+              )}
+
+              {dailyActivityData && (
+                <Box
+                  sx={{
+                    flex: { xs: "1 1 100%", md: "1 1 30%" },
+                  }}
+                >
+                  <ActivitySummaryCard
+                    title="Today's Activity"
+                    data={dailyActivityData}
+                    icon={EventAvailable}
+                  />
+                </Box>
+              )}
+
+              {weeklyActivityData && (
+                <Box
+                  sx={{
+                    flex: { xs: "1 1 100%", md: "1 1 30%" },
+                  }}
+                >
+                  <ActivitySummaryCard
+                    title="Weekly Activity"
+                    data={weeklyActivityData}
+                    icon={ShowChart}
+                  />
+                </Box>
+              )}
             </Box>
           </Box>
 
