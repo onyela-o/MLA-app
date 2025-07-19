@@ -27,7 +27,7 @@ export default function Layout({ children }) {
   // High-contrast toggle
   const { isHighContrast, toggleHighContrast } = useHighContrastMode();
   const activeTheme = isHighContrast ? contrastTheme : defaultTheme;
-  const muiBuiltTheme = makeMuiTheme;
+  const muiBuiltTheme = makeMuiTheme(activeTheme);
   return (
     <MuiThemeProvider theme={muiBuiltTheme}>
       <StyledThemeProvider theme={activeTheme}>
