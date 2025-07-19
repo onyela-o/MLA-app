@@ -19,6 +19,7 @@ import { exercises } from "../consts/exercises";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 import VoiceRecognition from "../components/VoiceRecognition";
 import VoiceInputGroup from "../components/VoiceInputGroup/VoiceInputGroup";
+import { handleVoiceInput as handleVoiceInputHelper } from "../helpers/handleVoiceInputHelper";
 
 const Profile = ({ currentUser }) => {
   const [profile, setProfile] = useState({
@@ -64,57 +65,12 @@ const Profile = ({ currentUser }) => {
   };
 
   const handleVoiceInput = (field, text) => {
-    if (!text || !text.trim()) {
-      alert("No speech detected.");
-      return;
-    }
-
-    if (field === "dateOfBirth") {
-      const cleaned = text.replace(/(\d+)(st|nd|rd|th)/gi, "$1");
-      const parsedDate = new Date(cleaned);
-      if (!isNaN(parsedDate)) {
-        setProfile((prev) => ({
-          ...prev,
-          dateOfBirth: parsedDate.toISOString().substring(0, 10),
-        }));
-        setMessage(`Date of Birth set to ${parsedDate.toDateString()}`);
-        setTimeout(() => setMessage(""), 3000);
-      } else {
-        alert(`Could not parse date from "${text}".`);
-      }
-    } else if (field === "exercisePreferences") {
-      const normalized = text
-        .toLowerCase()
-        .split(/[,;]/)
-        .map((t) => t.trim());
-
-      const ids = normalized
-        .map((name) =>
-          exercises.find((ex) => ex.id.toLowerCase() === name || ex.name.toLowerCase() === name)
-        )
-        .filter(Boolean)
-        .map((ex) => ex.id);
-
-      if (ids.length > 0) {
-        setProfile((prev) => ({
-          ...prev,
-          exercisePreferences: ids,
-        }));
-        setMessage(`Exercise preferences set to: ${ids.join(", ")}`);
-        setTimeout(() => setMessage(""), 3000);
-      } else {
-        alert(`No matching exercises found for "${text}".`);
-      }
-    } else if (["firstName", "lastName"].includes(field)) {
-      setProfile((prev) => ({
-        ...prev,
-        [field]: text.trim(),
-      }));
-      setMessage(`${field} set to ${text.trim()}`);
-      setTimeout(() => setMessage(""), 3000);
-    } else {
-      alert(`Voice input for field "${field}" is not supported.`);
-    }
+    handleVoiceInputHelper({
+      field,
+      text,
+      setProfile,
+      setMessage,
+    });
   };
 
   const handleEditToggle = () => {
