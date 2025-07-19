@@ -7,7 +7,7 @@ import {
   OutlinedInput,
   Chip,
 } from "@mui/material";
-import { exercises } from "../consts/exercises";
+import {exercises} from "../../consts/exercises";
 
 const ProfileForm = ({ profile, setProfile }) => {
   const handleChange = (e) => {

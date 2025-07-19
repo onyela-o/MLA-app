@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.authservice.auth.client.ProfileClient;
 
 import com.authservice.auth.exception.UserNotFoundException;
 import com.authservice.auth.model.entity.User;
@@ -27,6 +28,9 @@ public class UserService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private ProfileClient profileClient;
 
     /**
      * Ensures the user exists in the database. If not, creates a new entry.

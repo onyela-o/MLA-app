@@ -11,9 +11,9 @@ import {
   Box,
 } from "@mui/material";
 import Button from "../components/Button";
-import ProfileAvatar from "./ProfileAvatar";
-import ProfileForm from "./ProfileForm";
-import ProfileDisplay from "./ProfileDisplay";
+import ProfileAvatar from "../components/profile/ProfileAvatar";
+import ProfileForm from "../components/profile/ProfileForm";
+import ProfileDisplay from "../components/profile/ProfileDisplay";
 import { useProfile } from "../hooks/useProfile";
 
 const Profile = ({ currentUser }) => {
