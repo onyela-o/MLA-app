@@ -14,7 +14,7 @@ import {
   DateNav,
   DateText,
   Header,
-  Card,
+  JournalCard,
   IconWrapper,
   Info,
   ExerciseTitle,
@@ -88,6 +88,23 @@ const Journal = ({ currentUser }) => {
                         voiceEnabled={voiceEnabled}
                         onVoiceInput={(field, text) => handleVoiceInput(index, field, text)}
                       >
+      {fetchError && <p style={{ color: "red" }}>Failed to fetch: {fetchError.message}</p>}
+      {updateError && <p style={{ color: "red" }}>Failed to update: {updateError.message}</p>}
+
+      {exercises.length > 0
+        ? exercises.map((exercise, index) => {
+            const matchedExercise = exercisesConst.find(
+              (ex) => ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
+            );
+            const IconComponent = matchedExercise?.icon;
+
+            return (
+              <JournalCard key={`${exercise._id}-${exercise.date}-${index}`} index={index}>
+                <IconWrapper>{IconComponent && <IconComponent fontSize="large" />}</IconWrapper>
+                <Info>
+                  {exercise.isEditing ? (
+                    <>
+                      <FormField>
                         <TextField
                           label="Duration"
                           type="number"
@@ -97,6 +114,18 @@ const Journal = ({ currentUser }) => {
                           value={exercise.duration || ""}
                           onChange={(e) =>
                             updateField(index, "duration", parseInt(e.target.value, 10))
+                          variant="outlined"
+                          size="small"
+                          value={isNaN(exercise.duration) ? "" : exercise.duration}
+                          placeholder={
+                            exercise.duration ? `${exercise.duration} minutes` : "Enter duration"
+                          }
+                          onChange={(e) =>
+                            updateExerciseField(
+                              index,
+                              "duration",
+                              e.target.value === "" ? "" : parseInt(e.target.value, 10)
+                            )
                           }
                           InputProps={{
                             endAdornment: <InputAdornment position="end">mins</InputAdornment>,
@@ -120,12 +149,34 @@ const Journal = ({ currentUser }) => {
                       </VoiceInputGroup>
 
                       <Button size="small" onClick={() => save(index)} disabled={updateLoading}>
+                      </FormField>
+                      <FormField>
+                        <TextField
+                          label="Description"
+                          fullWidth
+                          variant="outlined"
+                          size="small"
+                          value={exercise.description || ""}
+                          placeholder={exercise.description || "Enter description"}
+                          onChange={(e) =>
+                            updateExerciseField(index, "description", e.target.value)
+                          }
+                        />
+                      </FormField>
+                      <Button
+                        size="small"
+                        onClick={() => saveExercise(index)}
+                        disabled={updateLoading}
+                      >
                         {updateLoading ? "Saving..." : "Save"}
                       </Button>
                     </>
                   ) : (
                     <>
                       <ExerciseTitle>{matched?.name ?? exercise.exerciseType}</ExerciseTitle>
+                      <ExerciseTitle>
+                        {matchedExercise?.name ?? exercise.exerciseType}
+                      </ExerciseTitle>
                       <Duration>
                         <strong>Duration:</strong> {exercise.duration} mins
                       </Duration>
@@ -142,6 +193,7 @@ const Journal = ({ currentUser }) => {
                   )}
                 </Info>
               </Card>
+              </JournalCard>
             );
           })
         : !fetchLoading && (
