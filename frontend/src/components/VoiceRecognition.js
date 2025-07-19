@@ -1,7 +1,9 @@
-import React, { useState, useEffect, useRef } from "react";
+import React from "react";
+import { useVoiceRecognition } from "../hooks/useVoiceRecognition";
 import MicIcon from "@mui/icons-material/Mic";
 import MicOffIcon from "@mui/icons-material/MicOff";
 import IconButton from "@mui/material/IconButton";
+import styled from "styled-components";
 
 const MicButton = styled(IconButton)`
   svg {
@@ -16,64 +18,9 @@ const ErrorMessage = styled.p`
 `;
 
 const VoiceRecognition = ({ onResult }) => {
-  const listeningRef = useRef(false);
-  const [listening, setListening] = useState(false);
-  const [recognition, setRecognition] = useState(null);
-  const [isSupported, setIsSupported] = useState(true);
-  const [errorMessage, setErrorMessage] = useState("");
-
-  useEffect(() => {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (!SpeechRecognition) {
-      console.warn("Speech recognition not supported in this browser.");
-      setIsSupported(false);
-      setErrorMessage("Your browser does not support voice input.");
-      return;
-    }
-
-    const recognitionInstance = new SpeechRecognition();
-    recognitionInstance.lang = "en-US";
-    recognitionInstance.interimResults = false;
-    recognitionInstance.maxAlternatives = 1;
-
-    recognitionInstance.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      onResult(transcript);
-      setListening(false);
-    };
-
-    recognitionInstance.onerror = (event) => {
-      console.error("Speech recognition error:", event.error);
-      let message = "Something went wrong with voice recognition.";
-      if (event.error === "not-allowed") {
-        message = "Microphone access is blocked. Please allow microphone permissions.";
-      } else if (event.error === "no-speech") {
-        message = "No speech detected. Try speaking more clearly.";
-      }
-      setErrorMessage(message);
-      setListening(false);
-    };
-
-    recognitionInstance.onend = () => {
-      setListening(false);
-    };
-
-    setRecognition(recognitionInstance);
-  }, [onResult]);
-
-  const toggleListening = () => {
-    if (!recognition) return;
-
-    setErrorMessage("");
-
-    if (listening) {
-      recognition.stop();
-    } else {
-      recognition.start();
-      setListening(true);
-    }
-  };
+  const { isSupported, listening, errorMessage, toggleListening } = useVoiceRecognition({
+    onResult,
+  });
 
   if (!isSupported) {
     return <ErrorMessage>{errorMessage}</ErrorMessage>;
@@ -83,7 +30,6 @@ const VoiceRecognition = ({ onResult }) => {
     <div>
       <MicButton
         onClick={toggleListening}
-        data-testid="mic-icon"
         aria-label={listening ? "Stop voice input" : "Start voice input"}
       >
         {listening ? <MicOffIcon /> : <MicIcon />}

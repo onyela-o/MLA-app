@@ -1,5 +1,4 @@
 import React from "react";
-import { Form } from "react-bootstrap";
 import { StyledFormCheck } from "./VoiceToggle.styles";
 
 const VoiceToggle = ({ voiceEnabled, setVoiceEnabled }) => {
@@ -9,6 +8,7 @@ const VoiceToggle = ({ voiceEnabled, setVoiceEnabled }) => {
         type="switch"
         id="voice-toggle"
         label={voiceEnabled ? "Disable Voice Input" : "Enable Voice Input"}
+        aria-label="Toggle voice input"
         checked={voiceEnabled}
         onChange={(e) => setVoiceEnabled(e.target.checked)}
       />
