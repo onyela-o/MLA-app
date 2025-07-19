@@ -1,18 +1,22 @@
 import { createTheme } from "@mui/material/styles";
 
-export const makeMuiTheme = (theme) =>
-  createTheme({
+export const makeMuiTheme = (theme = {}) => {
+  const colors = theme.colors || {};
+  const fonts = theme.fonts || {};
+
+  return createTheme({
     palette: {
       primary: {
-        main: theme.colors.primary,
-        contrastText: theme.colors.text,
+        main: colors.primary || "#6A1B9A",
+        contrastText: colors.text || "#ffffff",
       },
       background: {
-        default: theme.colors.background,
-        paper: theme.colors.surface,
+        default: colors.background || "#fafafa",
+        paper: colors.surface || "#ffffff",
       },
     },
     typography: {
-      fontFamily: theme.fonts?.base || "'Lexend', 'Arial', sans-serif'",
+      fontFamily: fonts.base || "'Lexend', 'Arial', sans-serif'",
     },
   });
+};
