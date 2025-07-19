@@ -20,7 +20,8 @@ import { exercises } from "../consts/exercises";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 import VoiceInputGroup from "../components/VoiceInputGroup/VoiceInputGroup";
 import { useVoiceForm } from "../hooks/useVoiceForm";
-import renderProfileField from "../helpers/renderProfileField";
+import { renderProfileField } from "../helpers/renderProfileField";
+import { renderEditableField } from "../helpers/renderEditableField";
 
 const Profile = ({ currentUser }) => {
   const {
@@ -92,23 +93,15 @@ const Profile = ({ currentUser }) => {
           <>
             <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
 
-            {["firstName", "lastName", "dateOfBirth"].map((field) => (
-              <VoiceInputGroup
-                key={field}
-                fieldName={field}
-                voiceEnabled={voiceEnabled}
-                onVoiceInput={handleVoiceInput}
-              >
-                <TextField
-                  fullWidth
-                  margin="normal"
-                  label={field.replace(/([A-Z])/g, " $1")}
-                  name={field}
-                  value={profile[field]}
-                  onChange={handleChange}
-                />
-              </VoiceInputGroup>
-            ))}
+            {["firstName", "lastName", "dateOfBirth"].map((field) =>
+              renderEditableField(
+                field,
+                profile[field],
+                handleChange,
+                handleVoiceInput,
+                voiceEnabled
+              )
+            )}
 
             <VoiceInputGroup
               fieldName="exercisePreferences"
