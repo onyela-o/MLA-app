@@ -8,7 +8,7 @@ import ActivitySummarySection from "./ActivitySummarySection";
 import { Box } from "@mui/material";
 import { gridContainerStyles } from "./FitBit.styles";
 
-const FitBit = ({ currentUser }) => {
+const FitBit = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [status, setStatus] = useState("awaiting_connection");
