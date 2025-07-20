@@ -92,16 +92,18 @@ const FitBit = () => {
 
       {status === "connected" && (
         <>
-          <Box sx={gridContainerStyles}>
-            <ActivitySummarySection
-              goalsData={goalsData}
-              dailyActivityData={dailyActivityData}
-              weeklyActivityData={weeklyActivityData}
-            />
-          </Box>
-          <Box sx={gridContainerStyles}>
-            {sleepData && <SleepSummarySection sleepData={sleepData} />}
-          </Box>
+          <div aria-live="polite">
+            <Box sx={gridContainerStyles}>
+              <ActivitySummarySection
+                goalsData={goalsData}
+                dailyActivityData={dailyActivityData}
+                weeklyActivityData={weeklyActivityData}
+              />
+            </Box>
+            <Box sx={gridContainerStyles}>
+              {sleepData && <SleepSummarySection sleepData={sleepData} />}
+            </Box>
+          </div>
         </>
       )}
     </>
