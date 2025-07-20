@@ -3,6 +3,7 @@ import { Box, CardContent, Divider, Typography } from "@mui/material";
 import { AccessTime, Bedtime, Timelapse, Today } from "@mui/icons-material";
 import { formatDurationFromMs } from "../../consts/dateFormats";
 
+// test
 export const SectionTitle = ({ title }) => {
   return (
     <Typography variant="h5" gutterBottom sx={{ mb: 2 }}>
