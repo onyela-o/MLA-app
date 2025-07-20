@@ -1,5 +1,14 @@
 const { format } = require("date-fns");
 
+const parseGoalsData = (data) => {
+  if (!data || Object.keys(data).length === 0) return null;
+  return {
+    activeMinutes: data.activeMinutes || null,
+    floors: data.floors || null,
+    steps: data.steps || null,
+  };
+};
+
 const getTodayActivityValue = (data) => {
   const todayStr = format(new Date(), "yyyy-MM-dd");
   const item = data.find((entry) => entry.dateTime === todayStr);
@@ -38,6 +47,7 @@ const summariseWeeklyActivity = (activityData) => {
 };
 
 module.exports = {
+  parseGoalsData,
   summariseDailyActivity,
   summariseWeeklyActivity,
 };

@@ -2,7 +2,11 @@ const express = require("express");
 const querystring = require("querystring");
 const crypto = require("crypto");
 const axios = require("axios");
-const { summariseDailyActivity, summariseWeeklyActivity } = require("./fitbit.utils");
+const {
+  parseGoalsData,
+  summariseDailyActivity,
+  summariseWeeklyActivity,
+} = require("./fitbit.utils");
 
 const router = express.Router();
 
@@ -136,7 +140,9 @@ router.get("/goals", async (req, res) => {
         },
       }
     );
-    res.json(goalsResponse.data);
+
+    const parsedGoalsData = parseGoalsData(goalsResponse.data.goals);
+    res.json(parsedGoalsData);
   } catch (err) {
     console.error("Fitbit goals fetch failed:", err.response?.data || err.message);
     res.status(err.response?.status || 500).json({ error: err.message });
