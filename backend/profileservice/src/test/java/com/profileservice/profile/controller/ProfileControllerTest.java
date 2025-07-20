@@ -27,67 +27,67 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(ProfileController.class)
 class ProfileControllerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
+        @Autowired
+        private MockMvc mockMvc;
 
-    @MockBean
-    private ProfileService profileService;
+        @MockBean
+        private ProfileService profileService;
 
-    @MockBean
-    private RestTemplate restTemplate;
+        @MockBean
+        private RestTemplate restTemplate;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+        @Autowired
+        private ObjectMapper objectMapper;
 
-    @Test
-    void shouldReturnProfileWhenUserIdExists() throws Exception {
-        Profile profile = Profile.builder().userId("user123").firstName("Angela").build();
+        @Test
+        void shouldReturnProfileWhenUserIdExists() throws Exception {
+                Profile profile = Profile.builder().userId("user123").firstName("Angela").build();
 
-        when(profileService.getProfileByUserId("user123")).thenReturn(profile);
+                when(profileService.getProfileByUserId("user123")).thenReturn(profile);
 
-        mockMvc.perform(get("/api/profile/user123"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.userId").value("user123"))
-                .andExpect(jsonPath("$.firstName").value("Angela"));
-    }
+                mockMvc.perform(get("/api/profile/user123"))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$.userId").value("user123"))
+                                .andExpect(jsonPath("$.firstName").value("Angela"));
+        }
 
-    @Test
-    void shouldCreateProfile() throws Exception {
-        Profile profile = Profile.builder()
-                .userId("user123")
-                .firstName("Angela")
-                .lastName("Smith")
-                .dateOfBirth(LocalDate.of(1995, 5, 20))
-                .exercisePreferences(List.of("running", "yoga"))
-                .build();
+        @Test
+        void shouldCreateProfile() throws Exception {
+                Profile profile = Profile.builder()
+                                .userId("user123")
+                                .firstName("Angela")
+                                .lastName("Smith")
+                                .dateOfBirth(LocalDate.of(1995, 5, 20))
+                                .exercisePreferences(List.of("running", "yoga"))
+                                .build();
 
-        when(profileService.createProfile(any(Profile.class))).thenReturn(profile);
+                when(profileService.createProfile(any(Profile.class))).thenReturn(profile);
 
-        mockMvc.perform(post("/api/profile")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(profile)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.userId").value("user123"));
-    }
+                mockMvc.perform(post("/api/profile")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(profile)))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$.userId").value("user123"));
+        }
 
-    @Test
-    void shouldUpdateExistingProfile() throws Exception {
-        Profile updatedProfile = Profile.builder()
-                .userId("user123")
-                .firstName("Angela")
-                .lastName("Smith")
-                .dateOfBirth(LocalDate.of(1995, 5, 20))
-                .exercisePreferences(List.of("running", "yoga"))
-                .build();
+        @Test
+        void shouldUpdateExistingProfile() throws Exception {
+                Profile updatedProfile = Profile.builder()
+                                .userId("user123")
+                                .firstName("Angela")
+                                .lastName("Smith")
+                                .dateOfBirth(LocalDate.of(1995, 5, 20))
+                                .exercisePreferences(List.of("running", "yoga"))
+                                .build();
 
-        when(profileService.updateProfile(any(Profile.class))).thenReturn(updatedProfile);
+                when(profileService.updateProfile(any(Profile.class))).thenReturn(updatedProfile);
 
-        mockMvc.perform(put("/api/profile")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(updatedProfile)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.userId").value("user123"))
-                .andExpect(jsonPath("$.firstName").value("Angela"))
-                .andExpect(jsonPath("$.lastName").value("Smith"));
-    }
+                mockMvc.perform(put("/api/profile")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(updatedProfile)))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$.userId").value("user123"))
+                                .andExpect(jsonPath("$.firstName").value("Angela"))
+                                .andExpect(jsonPath("$.lastName").value("Smith"));
+        }
 }

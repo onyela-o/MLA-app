@@ -41,19 +41,19 @@ public class ProfileController {
         }
     }
 
-@PutMapping("/{userId}")
-public ResponseEntity<Profile> updateProfile(
-        @PathVariable String userId,
-        @RequestBody Profile profile) {
+    @PutMapping("/{userId}")
+    public ResponseEntity<Profile> updateProfile(
+            @PathVariable String userId,
+            @RequestBody Profile profile) {
 
-    profile.setUserId(userId); 
-    logger.info("Received request to UPDATE profile for user: {}", userId);
+        profile.setUserId(userId);
+        logger.info("Received request to UPDATE profile for user: {}", userId);
 
-    try {
-        Profile updatedProfile = profileService.updateProfile(profile);
-        return ResponseEntity.ok(updatedProfile);
-    } catch (IllegalStateException e) {
-        return ResponseEntity.notFound().build();
+        try {
+            Profile updatedProfile = profileService.updateProfile(profile);
+            return ResponseEntity.ok(updatedProfile);
+        } catch (IllegalStateException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
-}
 }
