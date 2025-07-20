@@ -16,7 +16,7 @@ export const ActivitySummaryCard = ({ data, icon: Icon, title, noDataMessage }) 
       : "No data logged";
 
   return (
-    <Card sx={{ cardStyles }}>
+    <Card sx={cardStyles}>
       <CardContent>
         <CardHeaderWithIcon icon={Icon} title={title} />
         {isDataEmpty ? (
