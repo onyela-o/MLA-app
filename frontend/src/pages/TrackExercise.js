@@ -101,23 +101,6 @@ const TrackExercise = ({ currentUser }) => {
               </IconButton>
             </Tooltip>
           ))}
-          {state.exerciseType === "other" && (
-            <Form.Group controlId="customType" style={{ marginBottom: "20px" }}>
-              <Form.Label htmlFor="customType">Enter a custom activity type:</Form.Label>
-              <Form.Control
-                type="text"
-                id="customType"
-                placeholder="e.g. dance"
-                value={customExerciseType}
-                onChange={(e) => {
-                  const input = e.target.value;
-                  const capitalized = input.charAt(0).toUpperCase() + input.slice(1);
-                  setCustomExerciseType(capitalized);
-                }}
-                required
-              />
-            </Form.Group>
-          )}
         </div>
 
         {state.exerciseType === "other" && (
@@ -163,6 +146,7 @@ const TrackExercise = ({ currentUser }) => {
           Save activity
         </Button>
       </Form>
+
       {message && (
         <p data-testid="feedback-message" style={{ color: "green" }}>
           {message}
