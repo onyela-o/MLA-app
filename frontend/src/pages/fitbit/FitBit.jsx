@@ -3,8 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Header } from "../../components/Header";
 import Button from "../../components/Button";
 import axios from "axios";
-import SleepSummary from "./SleepSummary";
-import ActivitySummary from "./ActivitySummary";
+import SleepSummarySection from "./SleepSummarySection";
+import ActivitySummarySection from "./ActivitySummarySection";
 import { Box } from "@mui/material";
 import { gridContainerStyles } from "./FitBit.styles";
 
@@ -93,13 +93,15 @@ const FitBit = ({ currentUser }) => {
       {status === "connected" && (
         <>
           <Box sx={gridContainerStyles}>
-            <ActivitySummary
+            <ActivitySummarySection
               goalsData={goalsData}
               dailyActivityData={dailyActivityData}
               weeklyActivityData={weeklyActivityData}
             />
           </Box>
-          <Box sx={gridContainerStyles}>{sleepData && <SleepSummary sleepData={sleepData} />}</Box>
+          <Box sx={gridContainerStyles}>
+            {sleepData && <SleepSummarySection sleepData={sleepData} />}
+          </Box>
         </>
       )}
     </>

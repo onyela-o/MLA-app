@@ -9,7 +9,7 @@ import { LastNightSleepCardContent, WeeklySleepAverageCardContent } from "./FitB
 const findLastNight = (sleepData) =>
   sleepData?.find((entry) => isYesterday(new Date(entry.dateOfSleep))) || null;
 
-const SleepSummary = ({ sleepData }) => {
+const SleepSummarySection = ({ sleepData }) => {
   const sortedSleepData = [...sleepData].sort(
     (a, b) => new Date(b.dateOfSleep) - new Date(a.dateOfSleep)
   );
@@ -43,4 +43,4 @@ const SleepSummary = ({ sleepData }) => {
   );
 };
 
-export default SleepSummary;
+export default SleepSummarySection;

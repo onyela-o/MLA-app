@@ -5,7 +5,7 @@ import { gridColumnStyles } from "./FitBit.styles";
 import { ActivitySummaryCard } from "./FitBitCards";
 import { EventAvailable, ShowChart, SportsScore } from "@mui/icons-material";
 
-const ActivitySummary = ({ goalsData, dailyActivityData, weeklyActivityData }) => {
+const ActivitySummarySection = ({ goalsData, dailyActivityData, weeklyActivityData }) => {
   return (
     <Box>
       <SectionTitle title="🏃 Activity Summary" />
@@ -43,4 +43,4 @@ const ActivitySummary = ({ goalsData, dailyActivityData, weeklyActivityData }) =
   );
 };
 
-export default ActivitySummary;
+export default ActivitySummarySection;
