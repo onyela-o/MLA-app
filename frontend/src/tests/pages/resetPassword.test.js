@@ -1,6 +1,6 @@
 import React from "react";
 import { screen } from "@testing-library/react";
-import ResetPassword from "../../pages/password/ResetPassword";
+import ResetPassword from "../../pages/Password/ResetPassword";
 import { BrowserRouter } from "react-router-dom";
 import { render } from "@testing-library/react";
 import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
@@ -9,9 +9,15 @@ import { makeMuiTheme } from "../../styles/muiTheme";
 import { defaultTheme as styledTheme } from "../../styles/theme.default";
 import * as router from "react-router";
 
-const navigate = jest.fn();
+import { sendPasswordResetEmail } from "firebase/auth";
 
+const navigate = jest.fn();
 const muiTheme = makeMuiTheme(styledTheme);
+
+jest.mock("firebase/auth", () => ({
+  sendPasswordResetEmail: jest.fn(),
+  getAuth: () => ({}), // this can be empty as we are only mocking sending email
+}));
 
 describe("ResetPassword Component", () => {
   let consoleErrorSpy;
