@@ -1,6 +1,6 @@
 import React from "react";
 import { screen, render, fireEvent, waitFor } from "@testing-library/react";
-import ChangePassword from "../../pages/password/ChangePassword";
+import ChangePassword from "../../pages/Password/ChangePassword";
 import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
 import { ThemeProvider as StyledThemeProvider } from "styled-components";
@@ -81,7 +81,7 @@ describe("ChangePassword Component", () => {
     });
 
     fireEvent.change(screen.getByPlaceholderText(/Enter new password/i), {
-      target: { value: "newpassword456" },
+      target: { value: "Newpassword456" },
     });
 
     fireEvent.click(screen.getByText(/Update my password/i));
@@ -108,7 +108,7 @@ describe("ChangePassword Component", () => {
     });
 
     fireEvent.change(screen.getByPlaceholderText(/Enter new password/i), {
-      target: { value: "newpassword123" },
+      target: { value: "Newpassword123" },
     });
 
     fireEvent.click(screen.getByText(/Update my password/i));
@@ -137,7 +137,7 @@ describe("ChangePassword Component", () => {
     });
 
     fireEvent.change(screen.getByPlaceholderText(/Enter new password/i), {
-      target: { value: "newpassword123" },
+      target: { value: "Newpassword123" },
     });
 
     fireEvent.click(screen.getByText(/Update my password/i));
@@ -168,5 +168,23 @@ describe("ChangePassword Component", () => {
     fireEvent.click(screen.getByText(/Update my password/i));
 
     await waitFor(() => expect(screen.getByText(/User not authenticated/i)).toBeInTheDocument());
+  });
+
+  test("shows validation error if new password is too weak", async () => {
+    renderWithProviders(<ChangePassword />);
+
+    fireEvent.change(screen.getByPlaceholderText(/Enter current password/i), {
+      target: { value: "ValidCurrent123" },
+    });
+
+    fireEvent.change(screen.getByPlaceholderText(/Enter new password/i), {
+      target: { value: "abc" }, // too short, no uppercase, no number
+    });
+
+    fireEvent.click(screen.getByText(/Update my password/i));
+
+    await waitFor(() =>
+      expect(screen.getByText(/Password must be at least 6 characters/i)).toBeInTheDocument()
+    );
   });
 });
