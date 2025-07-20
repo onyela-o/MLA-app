@@ -21,12 +21,6 @@ jobs:
         working-directory: backend/authservice
 
     steps:
-      - name: Install Docker and start daemon
-        run: |
-          apk add --no-cache docker openrc
-          dockerd-entrypoint.sh & sleep 10
-          docker info
-
       - name: Checkout source code
         uses: actions/checkout@v4
 
