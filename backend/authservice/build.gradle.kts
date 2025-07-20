@@ -52,13 +52,16 @@ springBoot {
 }
 
 tasks.test {
-    testLogging {
-        events("passed", "failed", "skipped") 
-    }
-}
-
-tasks.withType<Test> {
     useJUnitPlatform()
+
+    jacoco {
+        includeNoLocationClasses = true
+        excludes = listOf("jdk.internal.*")
+    }
+
+    testLogging {
+        events("passed", "failed", "skipped")
+    }
 }
 
 tasks.jacocoTestReport {
