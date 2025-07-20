@@ -3,7 +3,7 @@ import { Card, Grid, Box } from "@mui/material";
 import { isYesterday } from "date-fns";
 import { formatDurationFromMs } from "../../consts/dateFormats";
 import { SectionTitle } from "./FitBitCardComponents";
-import { cardStyles, gridColumnStyles } from "./FitBit.styles";
+import { cardStyles, gridColumnStyles, gridInnerContainerStyles } from "./FitBit.styles";
 import { LastNightSleepCardContent, WeeklySleepAverageCardContent } from "./FitBitCards";
 
 const findLastNight = (sleepData) =>
@@ -21,7 +21,7 @@ const SleepSummarySection = ({ sleepData }) => {
   return (
     <Box>
       <SectionTitle title="💤 Sleep Summary" />
-      <Grid container spacing={2} direction="row" justifyContent="space-between">
+      <Grid container sx={gridInnerContainerStyles}>
         {/* Last Night’s Sleep Card */}
         <Grid gridColumn={gridColumnStyles}>
           <Card sx={cardStyles}>

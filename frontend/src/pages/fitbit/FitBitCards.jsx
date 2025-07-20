@@ -6,7 +6,7 @@ import { formatDurationFromMs } from "../../consts/dateFormats";
 import { ActivityStat, CardHeaderWithIcon, NoDataMessage } from "./FitBitCardComponents";
 import { cardStyles } from "./FitBit.styles";
 
-export const ActivitySummaryCard = ({ data, icon: Icon, title }) => {
+export const ActivitySummaryCard = ({ data, icon: Icon, title, noDataMessage }) => {
   const isDataEmpty = !data || Object.keys(data).length === 0; // Check if data is an empty object
 
   const { activeMinutes, floors, steps } = data;
@@ -20,7 +20,7 @@ export const ActivitySummaryCard = ({ data, icon: Icon, title }) => {
       <CardContent>
         <CardHeaderWithIcon icon={Icon} title={title} />
         {isDataEmpty ? (
-          <NoDataMessage message="No daily goals set." />
+          <NoDataMessage message={noDataMessage} />
         ) : (
           <>
             <ActivityStat statLabel="Active Minutes" statValue={activeMinutesFormatted} />

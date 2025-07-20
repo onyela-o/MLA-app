@@ -15,3 +15,11 @@ export const gridContainerStyles = {
   flexWrap: "wrap", // allows wrapping on small screens
   justifyContent: "start", // aligns left, or use center
 };
+
+export const gridInnerContainerStyles = {
+  spacing: 2,
+  direction: "row",
+  gap: 2,
+  justifyContent: "space-between",
+  marginBottom: 3,
+};
