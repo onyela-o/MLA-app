@@ -7,6 +7,19 @@ import Button from "../../components/Button";
 import { auth } from "../../firebase";
 import { sendPasswordResetEmail } from "firebase/auth";
 
+/**
+ * This component allows users to request a password reset via Firebase Authentication.
+ * It provides a form where the user enters their email address.
+ *
+ * When submitted, it triggers Firebase's `sendPasswordResetEmail` function to send
+ * a password reset link to the user's inbox.
+ *
+ * On success or failure, a message is displayed to inform the user.
+ * After a delay, the email field is cleared.
+ *
+ * This component is used as the first step in the password recovery flow,
+ * before the user sets a new password using a reset code from their email.
+ */
 const ResetPassword = () => {
   const [email, setEmail] = useState(""); // Replaced "username" with "email"
   const [successMessage, setSuccessMessage] = useState(null);

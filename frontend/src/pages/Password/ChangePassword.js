@@ -9,6 +9,17 @@ import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 
 
 import { validatePassword } from "./Validation";
 
+/**
+ * This component allows a logged-in user to update their password.
+ * It requires the user to re-authenticate using their current password,
+ * as Firebase enforces reauthentication before sensitive operations.
+ *
+ * The user must input their current password and a new one that passes
+ * the defined validation rules. On success, a confirmation message is shown,
+ * followed by a redirect to the profile page.
+ *
+ * This form is protected and should only be accessible to authenticated users.
+ */
 const ChangePassword = ({ currentUser }) => {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");

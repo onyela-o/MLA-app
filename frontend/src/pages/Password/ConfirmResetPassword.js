@@ -10,8 +10,6 @@ import { verifyPasswordResetCode, confirmPasswordReset } from "firebase/auth";
 import { validatePassword } from "./Validation";
 
 /**
- * ConfirmResetPassword
- *
  * This component handles the final step of the password reset process using Firebase Authentication.
  * It's shown when a user clicks the reset link sent to their email (containing an oobCode query parameter).
  *
