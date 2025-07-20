@@ -9,7 +9,7 @@ import {
   SectionTitle,
 } from "./FitBitCardComponents";
 
-const ActivitySummaryCard = ({ data, icon: Icon, title, noDataMessage }) => {
+export const ActivitySummaryCard = ({ data, icon: Icon, title, noDataMessage }) => {
   const isDataEmpty = !data || Object.keys(data).length === 0; // Check if data is an empty object
 
   const { activeMinutes, floors, steps } = data;
