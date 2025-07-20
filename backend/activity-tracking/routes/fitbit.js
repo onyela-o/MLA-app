@@ -6,7 +6,14 @@ const {
   parseGoalsData,
   summariseDailyActivity,
   summariseWeeklyActivity,
-} = require("./fitbit.utils");
+} = require("./fitbit-utils");
+const {
+  SCOPE,
+  FITBIT_AUTH_BASE_URL,
+  CLIENT_ID,
+  CLIENT_SECRET,
+  REDIRECT_URI,
+} = require("./fitbit-consts");
 
 const router = express.Router();
 
@@ -15,18 +22,18 @@ router.get("/test", (req, res) => {
 });
 
 // Utility to base64url-encode a buffer
-function base64urlEncode(buffer) {
+const base64urlEncode = (buffer) => {
   return buffer.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
+};
 
 // Generate code verifier and challenge
-function generatePKCE() {
+const generatePKCE = () => {
   const codeVerifier = base64urlEncode(crypto.randomBytes(32));
   const hash = crypto.createHash("sha256").update(codeVerifier).digest();
   const codeChallenge = base64urlEncode(hash);
 
   return { codeVerifier, codeChallenge };
-}
+};
 
 // Store verifiers in memory
 const verifierStore = {}; // { state: codeVerifier }
@@ -36,12 +43,11 @@ router.get("/connect", (req, res) => {
   const state = crypto.randomBytes(16).toString("hex");
   verifierStore[state] = codeVerifier;
 
-  const scope = "activity profile settings sleep";
-  const authUrl = `https://www.fitbit.com/oauth2/authorize?${querystring.stringify({
+  const authUrl = `${FITBIT_AUTH_BASE_URL}?${querystring.stringify({
     response_type: "code",
-    client_id: process.env.CLIENT_ID,
-    redirect_uri: process.env.REDIRECT_URI,
-    scope,
+    client_id: CLIENT_ID,
+    redirect_uri: REDIRECT_URI,
+    scope: SCOPE,
     state,
     code_challenge: codeChallenge,
     code_challenge_method: "S256",
@@ -66,18 +72,16 @@ router.post("/token", async (req, res) => {
     const response = await axios.post(
       "https://api.fitbit.com/oauth2/token",
       new URLSearchParams({
-        client_id: process.env.CLIENT_ID,
+        client_id: CLIENT_ID,
         grant_type: "authorization_code",
         code,
-        redirect_uri: process.env.REDIRECT_URI,
+        redirect_uri: REDIRECT_URI,
         code_verifier: codeVerifier,
       }),
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
-          Authorization:
-            "Basic " +
-            Buffer.from(`${process.env.CLIENT_ID}:${process.env.CLIENT_SECRET}`).toString("base64"),
+          Authorization: "Basic " + Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString("base64"),
         },
       }
     );
