@@ -3,6 +3,8 @@ const querystring = require("querystring");
 const crypto = require("crypto");
 const axios = require("axios");
 const {
+  getAfterDate,
+  getLast7DaysRange,
   parseGoalsData,
   summariseDailyActivity,
   summariseWeeklyActivity,
@@ -10,6 +12,7 @@ const {
 const {
   SCOPE,
   FITBIT_AUTH_BASE_URL,
+  FITBIT_API_BASE_URL,
   CLIENT_ID,
   CLIENT_SECRET,
   REDIRECT_URI,
@@ -70,7 +73,7 @@ router.post("/token", async (req, res) => {
 
   try {
     const response = await axios.post(
-      "https://api.fitbit.com/oauth2/token",
+      `${FITBIT_API_BASE_URL}/oauth2/token`,
       new URLSearchParams({
         client_id: CLIENT_ID,
         grant_type: "authorization_code",
@@ -97,22 +100,11 @@ router.get("/sleep", async (req, res) => {
   const { user_id } = req.query;
   const accessToken = req.headers.authorization?.split(" ")[1];
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0); // reset time to midnight start of today
-
-  // Get yesterday date as the end of the range
-  const yesterday = new Date(today);
-  yesterday.setDate(today.getDate() - 1);
-
-  // Get 7 days before yesterday as afterDate
-  const sevenDaysBeforeYesterday = new Date(yesterday);
-  sevenDaysBeforeYesterday.setDate(yesterday.getDate() - 7);
-
-  const afterDate = sevenDaysBeforeYesterday.toISOString().slice(0, 10);
+  const afterDate = getAfterDate();
 
   try {
     const sleepResponse = await axios.get(
-      `https://api.fitbit.com/1.2/user/${user_id}/sleep/list.json`,
+      `${FITBIT_API_BASE_URL}/1.2/user/${user_id}/sleep/list.json`,
       {
         headers: {
           Authorization: `Bearer ${accessToken}`,
@@ -137,7 +129,7 @@ router.get("/goals", async (req, res) => {
   const accessToken = req.headers.authorization?.split(" ")[1];
   try {
     const goalsResponse = await axios.get(
-      `https://api.fitbit.com/1/user/-/activities/goals/daily.json`,
+      `${FITBIT_API_BASE_URL}/1/user/${user_id}/activities/goals/daily.json`,
       {
         headers: {
           Authorization: `Bearer ${accessToken}`,
@@ -153,39 +145,34 @@ router.get("/goals", async (req, res) => {
   }
 });
 
-router.get("/weekly-activity", async (req, res) => {
+router.get("/activity", async (req, res) => {
+  const { user_id } = req.query;
   const accessToken = req.headers.authorization?.split(" ")[1];
 
-  // Calculate dates for last 7 days
-  const today = new Date();
-  const endDate = today.toISOString().slice(0, 10); // YYYY-MM-DD for today
-
-  const startDateObj = new Date(today);
-  startDateObj.setDate(today.getDate() - 6); // last 7 days includes today + 6 days before
-  const startDate = startDateObj.toISOString().slice(0, 10);
+  const { startDate, endDate } = getLast7DaysRange();
 
   try {
     const [stepsRes, floorsRes, fairlyActiveRes, veryActiveRes] = await Promise.all([
       axios.get(
-        `https://api.fitbit.com/1/user/-/activities/steps/date/${startDate}/${endDate}.json`,
+        `${FITBIT_API_BASE_URL}/1/user/${user_id}/activities/steps/date/${startDate}/${endDate}.json`,
         {
           headers: { Authorization: `Bearer ${accessToken}` },
         }
       ),
       axios.get(
-        `https://api.fitbit.com/1/user/-/activities/floors/date/${startDate}/${endDate}.json`,
+        `${FITBIT_API_BASE_URL}/1/user/${user_id}/activities/floors/date/${startDate}/${endDate}.json`,
         {
           headers: { Authorization: `Bearer ${accessToken}` },
         }
       ),
       axios.get(
-        `https://api.fitbit.com/1/user/-/activities/minutesFairlyActive/date/${startDate}/${endDate}.json`,
+        `${FITBIT_API_BASE_URL}/1/user/${user_id}/activities/minutesFairlyActive/date/${startDate}/${endDate}.json`,
         {
           headers: { Authorization: `Bearer ${accessToken}` },
         }
       ),
       axios.get(
-        `https://api.fitbit.com/1/user/-/activities/minutesVeryActive/date/${startDate}/${endDate}.json`,
+        `${FITBIT_API_BASE_URL}/1/user/${user_id}/activities/minutesVeryActive/date/${startDate}/${endDate}.json`,
         {
           headers: { Authorization: `Bearer ${accessToken}` },
         }

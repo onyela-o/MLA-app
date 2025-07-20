@@ -1,4 +1,21 @@
-const { format } = require("date-fns");
+const { startOfToday, subDays, format } = require("date-fns");
+
+const getAfterDate = () => {
+  const today = startOfToday();
+  const yesterday = subDays(today, 1);
+  const sevenDaysBeforeYesterday = subDays(yesterday, 7);
+  return format(sevenDaysBeforeYesterday, "yyyy-MM-dd");
+};
+
+const getLast7DaysRange = () => {
+  const today = startOfToday();
+  const startDate = subDays(today, 6); // today + 6 previous days = 7 days
+
+  return {
+    startDate: format(startDate, "yyyy-MM-dd"),
+    endDate: format(today, "yyyy-MM-dd"),
+  };
+};
 
 const parseGoalsData = (data) => {
   if (!data || Object.keys(data).length === 0) return null;
@@ -47,6 +64,8 @@ const summariseWeeklyActivity = (activityData) => {
 };
 
 module.exports = {
+  getAfterDate,
+  getLast7DaysRange,
   parseGoalsData,
   summariseDailyActivity,
   summariseWeeklyActivity,

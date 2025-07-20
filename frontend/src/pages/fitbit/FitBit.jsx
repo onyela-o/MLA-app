@@ -48,7 +48,7 @@ const FitBit = ({ currentUser }) => {
               axios.get(`/exercises/fitbit/goals?user_id=${user_id}`, {
                 headers: { Authorization: `Bearer ${access_token}` },
               }),
-              axios.get(`/exercises/fitbit/weekly-activity?user_id=${user_id}`, {
+              axios.get(`/exercises/fitbit/activity?user_id=${user_id}`, {
                 headers: { Authorization: `Bearer ${access_token}` },
               }),
             ]);
