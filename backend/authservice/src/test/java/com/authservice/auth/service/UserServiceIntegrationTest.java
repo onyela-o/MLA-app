@@ -30,8 +30,8 @@ import static org.mockito.Mockito.*;
 class UserServiceIntegrationTest {
 
     @Container
-    static MongoDBContainer mongo = new MongoDBContainer("mongo:6.0");
-
+    static MongoDBContainer mongo = new MongoDBContainer("mongo:4.4.3");
+    
     @DynamicPropertySource
     static void overrideMongoUri(DynamicPropertyRegistry registry) {
         registry.add("spring.data.mongodb.uri", mongo::getReplicaSetUrl);
