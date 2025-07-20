@@ -2,9 +2,12 @@ import React from "react";
 import { Card, Grid, Box } from "@mui/material";
 import { isYesterday } from "date-fns";
 import { formatDurationFromMs } from "../../consts/dateFormats";
-import { SectionTitle } from "./FitBitCardComponents";
+import {
+  LastNightSleepCardContent,
+  SectionTitle,
+  WeeklySleepAverageCardContent,
+} from "./FitBitCardComponents";
 import { cardStyles, gridColumnStyles, gridInnerContainerStyles } from "./FitBit.styles";
-import { LastNightSleepCardContent, WeeklySleepAverageCardContent } from "./FitBitCards";
 
 const findLastNight = (sleepData) =>
   sleepData?.find((entry) => isYesterday(new Date(entry.dateOfSleep))) || null;

@@ -1,9 +1,40 @@
 import React from "react";
-import { Grid, Box } from "@mui/material";
-import { SectionTitle } from "./FitBitCardComponents";
-import { gridColumnStyles, gridInnerContainerStyles } from "./FitBit.styles";
-import { ActivitySummaryCard } from "./FitBitCards";
+import { Box, CardContent, Card, Grid } from "@mui/material";
+import { cardStyles, gridColumnStyles, gridInnerContainerStyles } from "./FitBit.styles";
 import { EventAvailable, ShowChart, SportsScore } from "@mui/icons-material";
+import {
+  ActivityStat,
+  CardHeaderWithIcon,
+  NoDataMessage,
+  SectionTitle,
+} from "./FitBitCardComponents";
+
+const ActivitySummaryCard = ({ data, icon: Icon, title, noDataMessage }) => {
+  const isDataEmpty = !data || Object.keys(data).length === 0; // Check if data is an empty object
+
+  const { activeMinutes, floors, steps } = data;
+  const activeMinutesFormatted =
+    activeMinutes !== null && activeMinutes !== undefined && activeMinutes !== ""
+      ? activeMinutes + " mins"
+      : "No data logged";
+
+  return (
+    <Card sx={cardStyles}>
+      <CardContent>
+        <CardHeaderWithIcon icon={Icon} title={title} />
+        {isDataEmpty ? (
+          <NoDataMessage message={noDataMessage} />
+        ) : (
+          <>
+            <ActivityStat statLabel="Active Minutes" statValue={activeMinutesFormatted} />
+            <ActivityStat statLabel="Floors" statValue={floors} />
+            <ActivityStat statLabel="Steps" statValue={steps} />
+          </>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
 
 const ActivitySummarySection = ({ goalsData, dailyActivityData, weeklyActivityData }) => {
   return (
