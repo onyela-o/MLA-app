@@ -8,7 +8,6 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useTrackExercise } from "../hooks/useTrackExercise";
 import { exercises } from "../consts/exercises";
-import { PageContainer } from "../components/PageContainer";
 
 const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
@@ -81,7 +80,8 @@ const TrackExercise = ({ currentUser }) => {
   };
 
   return (
-    <PageContainer>
+    <div style={{ maxWidth: "400px", margin: "auto" }}>
+      <h3 style={{ marginBottom: "30px" }}>Track exercise</h3>
       <h3>Track exercise</h3>
       <Form onSubmit={onSubmit} style={{ maxWidth: "400px", margin: "auto" }}>
         <Form.Group controlId="formDate" className="form-margin">
@@ -169,7 +169,7 @@ const TrackExercise = ({ currentUser }) => {
           {message}
         </p>
       )}
-    </PageContainer>
+    </div>
   );
 };
 
