@@ -2,13 +2,13 @@ from enum import Enum
 
 
 class ActivityCategory(str, Enum):
-    sports = "sport"
-    dance = "dance"
-    yoga = "yoga"
-    pilates = "pilates"
-    strength = "strength"
-    cycling = "cycling"
-    running = "running"
+    sports = "Sport"
+    dance = "Dance"
+    yoga = "Yoga"
+    pilates = "Pilates"
+    strength = "Strength"
+    cycling = "Cycling"
+    running = "Running"
 
 
 class Weekday(str, Enum):

@@ -25,9 +25,7 @@ const Statistics = ({ currentUser }) => {
     try {
       const data = await fetchUserStats(currentUser);
       setExercises(data?.userStats || []);
-    } catch (err) {
-      console.error("Failed to fetch stats:", err?.message);
-    }
+    } catch (err) {}
   };
 
   useEffect(() => {

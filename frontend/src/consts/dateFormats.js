@@ -4,17 +4,17 @@ import moment from "moment";
 const startDateFormat = "MMM D";
 const endDateFormat = "MMM D, YYYY";
 
-const formatDate = (date) => {
+const formatDate = (date, isEnd = false) => {
   if (!date || !moment(date).isValid()) {
     return null;
   }
 
-  return moment(date).format(startDateFormat);
+  return moment(date).format(isEnd ? endDateFormat : startDateFormat);
 };
 
 export const formatDateRange = (start, end) => {
-  const startFormatted = formatDate(start);
-  const endFormatted = formatDate(end);
+  const startFormatted = formatDate(start, false);
+  const endFormatted = formatDate(end, true);
 
   if (!startFormatted || !endFormatted) {
     return null;

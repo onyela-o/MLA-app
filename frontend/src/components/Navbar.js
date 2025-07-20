@@ -8,7 +8,7 @@ import {
   BottomNavigationAction,
   Box,
 } from "@mui/material";
-import { FitnessCenter, BarChart, Book, Person, Logout, Watch } from "@mui/icons-material";
+import { TravelExplore, FitnessCenter, BarChart, Book, Person, Logout, Watch } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "styled-components";
 
@@ -36,6 +36,9 @@ const Navbar = ({ onLogout, isMobile }) => {
       case "Profile":
         navigate("/profile");
         break;
+      case "ActivityFinder":
+        navigate("/activityfinder");
+        break;
       default:
         navigate("/");
         break;
@@ -60,6 +63,7 @@ const Navbar = ({ onLogout, isMobile }) => {
             { label: "Journal", icon: <Book />, route: "Journal" },
             { label: "FitBit", icon: <Watch />, route: "FitBit" },
             { label: "Profile", icon: <Person />, route: "Profile" },
+            { label: "Find Activities", icon: <TravelExplore />, route: "ActivityFinder" },
             { label: "Logout", icon: <Logout />, route: "Logout" },
           ].map(({ label, icon, route }) => (
             <BottomNavigationAction
@@ -93,6 +97,7 @@ const Navbar = ({ onLogout, isMobile }) => {
           { label: "Journal", icon: <Book />, route: "Journal" },
           { label: "FitBit", icon: <Watch />, route: "FitBit" },
           { label: "Profile", icon: <Person />, route: "Profile" },
+          { label: "Find Activities", icon: <TravelExplore />, route: "ActivityFinder" },
           { label: "Logout", icon: <Logout />, route: "Logout" },
         ].map(({ label, icon, route }) => (
           <Stack

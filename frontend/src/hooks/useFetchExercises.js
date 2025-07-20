@@ -3,7 +3,7 @@ import { useApiRequest } from "./useApiRequest";
 
 export function useFetchExercises() {
   const { request, loading, error } = useApiRequest(() => ({
-    url: "/exercises", 
+    url: "/exercises",
   }));
 
   const fetchExercises = useCallback(
@@ -13,7 +13,9 @@ export function useFetchExercises() {
 
       const filtered = allExercises.filter((ex) => {
         const date = new Date(ex.date);
+
         return (
+          ex.username &&
           ex.username.toLowerCase() === username.toLowerCase() &&
           date >= new Date(startDate) &&
           date <= new Date(endDate)
@@ -35,6 +37,3 @@ export function useFetchExercises() {
     error,
   };
 }
-
-
-

@@ -5,13 +5,14 @@ import Layout from "../components/Layout/Layout";
 import MainLayout from "../layouts/MainLayout";
 import PublicLayout from "../layouts/PublicLayout";
 
-import Login from "../pages/Login";
+import Login from "../pages/Login/Login";
 import Signup from "../pages/Signup";
 import TrackExercise from "../pages/TrackExercise";
 import Statistics from "../pages/statistics/Statistics";
 import Journal from "../pages/journal/Journal";
 import Profile from "../pages/Profile";
 import FitBit from "../pages/fitbit/FitBit";
+import ActivityList from "../pages/activityfinder/ActivityListPage";
 
 export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }) {
   return (
@@ -33,6 +34,7 @@ export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }
               <Route path="/journal" element={<Journal currentUser={currentUser} />} />
               <Route path="/fitbit" element={<FitBit />} />
               <Route path="/profile" element={<Profile currentUser={currentUser} />} />
+              <Route path="/activityfinder" element={<ActivityList currentUser={currentUser} />} />
               <Route index element={<Navigate to="/trackExercise" />} />
               <Route path="*" element={<Navigate to="/trackExercise" />} />
             </Route>
