@@ -117,7 +117,18 @@ router.get("/sleep", async (req, res) => {
         },
       }
     );
-    res.json(sleepResponse.data.sleep);
+    // Return just duration and dateOfSleep and startTime, endTime
+    const parsedSleepData =
+      Array.isArray(sleepResponse.data.sleep) && sleepResponse.data.sleep.length
+        ? sleepResponse.data.sleep.map((entry) => ({
+            dateOfSleep: entry.dateOfSleep,
+            duration: entry.duration,
+            startTime: entry.startTime,
+            endTime: entry.endTime,
+          }))
+        : [];
+
+    res.json(parsedSleepData);
   } catch (err) {
     console.error("Fitbit sleep fetch failed:", err.response?.data || err.message);
     res.status(err.response?.status || 500).json({ error: err.message });

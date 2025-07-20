@@ -13,13 +13,18 @@ const findLastNight = (sleepData) =>
   sleepData?.find((entry) => isYesterday(new Date(entry.dateOfSleep))) || null;
 
 const SleepSummarySection = ({ sleepData }) => {
-  const sortedSleepData = [...sleepData].sort(
-    (a, b) => new Date(b.dateOfSleep) - new Date(a.dateOfSleep)
-  );
-  const lastNight = findLastNight(sortedSleepData);
-  const averageMs =
-    sortedSleepData.reduce((acc, entry) => acc + entry.duration, 0) / sortedSleepData.length;
-  const weeklyAverage = formatDurationFromMs(averageMs);
+  const sortedSleepData =
+    Array.isArray(sleepData) && sleepData.length
+      ? [...sleepData].sort((a, b) => new Date(b.dateOfSleep) - new Date(a.dateOfSleep))
+      : [];
+
+  const lastNight = sortedSleepData.length ? findLastNight(sortedSleepData) : null;
+
+  const averageMs = sortedSleepData.length
+    ? sortedSleepData.reduce((acc, entry) => acc + entry.duration, 0) / sortedSleepData.length
+    : null;
+
+  const weeklyAverage = averageMs !== null ? formatDurationFromMs(averageMs) : null;
 
   return (
     <Box>
