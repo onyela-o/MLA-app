@@ -11,9 +11,10 @@ jobs:
   authservice-test:
     name: Authservice Tests & Coverage Enforcement
     runs-on: ubuntu-latest
-    container:
-      image: docker:24.0.2
-      options: --privileged
+    services:
+      docker:
+        image: docker:24.0.2
+        options: --privileged
 
     defaults:
       run:
