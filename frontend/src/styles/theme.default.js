@@ -29,6 +29,7 @@ export const defaultTheme = {
     toggleLabelChecked: "hotpink",
     toggleFocusShadow: "rgba(245, 90, 155, 0.5)",
     voiceMic: "#c93678",
+    selectedExercise: "#F4EEFB",
   },
   fonts: { base: "'Lexend', 'Arial', sans-serif" },
   spacing: { xs: "4px", sm: "10px", md: "20px", lg: "40px" },
