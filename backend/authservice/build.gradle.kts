@@ -39,6 +39,9 @@ dependencies {
 		exclude(group = "org.yaml", module = "snakeyaml")
 	}
 
+    testImplementation("org.testcontainers:junit-jupiter:1.19.3")
+testImplementation("org.testcontainers:mongodb:1.19.3")
+
 	compileOnly("org.projectlombok:lombok:1.18.38")
 	annotationProcessor("org.projectlombok:lombok:1.18.38")
 
