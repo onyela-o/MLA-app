@@ -11,7 +11,6 @@ import { validatePassword } from "./Validation";
 
 const ConfirmResetPassword = () => {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
 
   const [newPassword, setNewPassword] = useState("");
   const [email, setEmail] = useState("");
@@ -21,35 +20,45 @@ const ConfirmResetPassword = () => {
 
   const [isValid, setIsValid] = useState(false);
 
+  // Get the reset code (oobCode) from the URL parameters
   const oobCode = searchParams.get("oobCode");
 
+  // Watch the new password input and validate it
   useEffect(() => {
     const { valid } = validatePassword(newPassword);
+    // Updates the isValid state so that submit button can be enabled/disabled accordingly
     setIsValid(valid);
   }, [newPassword]);
 
+  // When the component renders, verify the password reset code from the URL
   useEffect(() => {
-    const verifyCode = async () => {
-      try {
-        const emailFromCode = await verifyPasswordResetCode(auth, oobCode);
-        setEmail(emailFromCode);
+    const verifyResetCode = async () => {
+      // If there is no code in the URL, show an error and stop loading
+      if (!oobCode) {
+        setErrorMessage("No reset code found.");
         setLoading(false);
+        return;
+      }
+      try {
+        // Attempt to verify the code with Firebase
+        const emailFromCode = await verifyPasswordResetCode(auth, oobCode);
+        // If valid, store the email linked to the code
+        setEmail(emailFromCode);
       } catch (error) {
         setErrorMessage("Invalid or expired reset code.");
+      } finally {
         setLoading(false);
       }
     };
-
-    if (oobCode) verifyCode();
-    else {
-      setErrorMessage("No reset code found.");
-      setLoading(false);
-    }
+    // Run the verification
+    verifyResetCode();
   }, [oobCode]);
 
+  // Handles form submission to confirm the password reset
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Double-check that the password is valid before proceeding
     const { valid, error } = validatePassword(newPassword);
     if (!valid) {
       setErrorMessage(error);
@@ -57,12 +66,9 @@ const ConfirmResetPassword = () => {
     }
 
     try {
+      // Submit the new password to Firebase using the reset code
       await confirmPasswordReset(auth, oobCode, newPassword);
       setSuccessMessage("Password has been reset successfully!");
-
-      setTimeout(() => {
-        navigate("/login");
-      }, 1500);
     } catch (error) {
       console.error("Reset error:", error);
       setErrorMessage(error.message || "Could not reset password.");
