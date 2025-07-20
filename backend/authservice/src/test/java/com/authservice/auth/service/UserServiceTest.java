@@ -19,6 +19,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.authservice.auth.exception.UserNotFoundException;
 import com.authservice.auth.model.entity.User;
 import com.authservice.auth.repository.UserRepository;
+import static org.mockito.Mockito.doNothing;
+import com.authservice.auth.client.ProfileClient;
+
 
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
@@ -28,6 +31,9 @@ class UserServiceTest {
 
     @InjectMocks
     private UserService userService;
+
+    @Mock
+    private ProfileClient profileClient;
 
     @Test
     void shouldReturnExistingUser_WhenUserAlreadyExists() {
@@ -45,26 +51,29 @@ class UserServiceTest {
         verify(userRepository, never()).save(any());
     }
 
-    @Test
-    void shouldCreateNewUser_WhenUserDoesNotExist() {
-        String uid = "new-uid";
-        String email = "new@example.com";
+@Test
+void shouldCreateNewUser_WhenUserDoesNotExist() {
+    String uid = "new-uid";
+    String email = "new@example.com";
 
-        when(userRepository.findByUid(uid)).thenReturn(Optional.empty());
+    when(userRepository.findByUid(uid)).thenReturn(Optional.empty());
+    ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
+    when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+    doNothing().when(profileClient).createProfile(any(User.class));
 
-        User result = userService.syncUserFromFirebase(uid, email);
+    User result = userService.syncUserFromFirebase(uid, email);
 
-        ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
-        verify(userRepository).save(captor.capture());
+    verify(userRepository).save(captor.capture());
+    User savedUser = captor.getValue();
 
-        User savedUser = captor.getValue();
-        assertEquals(uid, savedUser.getUid());
-        assertEquals(email, savedUser.getEmail());
-        assertEquals("user", savedUser.getRole());
-        assertFalse(savedUser.isOnboardingComplete());
+    assertEquals(uid, savedUser.getUid());
+    assertEquals(email, savedUser.getEmail());
+    assertEquals("user", savedUser.getRole());
+    assertFalse(savedUser.isOnboardingComplete());
 
-        assertEquals(savedUser, result);
-    }
+    verify(profileClient).createProfile(savedUser);
+    assertEquals(savedUser, result);
+}
 
     @Test
     void shouldReturnUser_WhenUserExistsByUid() {

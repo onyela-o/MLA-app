@@ -1,0 +1,10 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/ignored-in-tests
+  main:
+    allow-bean-definition-overriding: true
+logging:
+  level:
+    root: WARN
+    com.authservice: DEBUG
