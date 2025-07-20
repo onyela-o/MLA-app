@@ -8,3 +8,10 @@ export const gridColumnStyles = {
   sm: "span 6",
   md: "span 5",
 };
+
+export const gridContainerStyles = {
+  display: "flex",
+  gap: 2, // space between cards
+  flexWrap: "wrap", // allows wrapping on small screens
+  justifyContent: "start", // aligns left, or use center
+};

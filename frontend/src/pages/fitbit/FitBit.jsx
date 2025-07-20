@@ -3,10 +3,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Header } from "../../components/Header";
 import Button from "../../components/Button";
 import axios from "axios";
-import { Box, Typography } from "@mui/material";
 import SleepSummary from "./SleepSummary";
-import { ActivitySummaryCard } from "./FitBitCards";
-import { SportsScore, EventAvailable, ShowChart } from "@mui/icons-material";
+import ActivitySummary from "./ActivitySummary";
+import { Box } from "@mui/material";
+import { gridContainerStyles } from "./FitBit.styles";
 
 const FitBit = ({ currentUser }) => {
   const location = useLocation();
@@ -91,61 +91,16 @@ const FitBit = ({ currentUser }) => {
       </div>
 
       {status === "connected" && (
-        <Box
-          sx={{
-            display: "flex",
-            gap: 2, // space between cards
-            flexWrap: "wrap", // allows wrapping on small screens
-            justifyContent: "start", // aligns left, or use center
-          }}
-        >
-          <Box sx={{ mt: 4 }}>
-            <Typography variant="h5" gutterBottom sx={{ mb: 2 }}>
-              🏃 Activity Summary
-            </Typography>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 2,
-                justifyContent: "flex-start",
-              }}
-            >
-              {goalsData && (
-                <Box>
-                  <ActivitySummaryCard
-                    title="Daily Goals"
-                    data={goalsData.goals}
-                    icon={SportsScore}
-                  />
-                </Box>
-              )}
-
-              {dailyActivityData && (
-                <Box>
-                  <ActivitySummaryCard
-                    title="Today's Activity"
-                    data={dailyActivityData}
-                    icon={EventAvailable}
-                  />
-                </Box>
-              )}
-
-              {weeklyActivityData && (
-                <Box>
-                  <ActivitySummaryCard
-                    title="Weekly Activity"
-                    data={weeklyActivityData}
-                    icon={ShowChart}
-                  />
-                </Box>
-              )}
-            </Box>
+        <>
+          <Box sx={gridContainerStyles}>
+            <ActivitySummary
+              goalsData={goalsData}
+              dailyActivityData={dailyActivityData}
+              weeklyActivityData={weeklyActivityData}
+            />
           </Box>
-
-          {sleepData && <SleepSummary sleepData={sleepData} />}
-        </Box>
+          <Box sx={gridContainerStyles}>{sleepData && <SleepSummary sleepData={sleepData} />}</Box>
+        </>
       )}
     </>
   );
