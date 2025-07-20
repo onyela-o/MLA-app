@@ -9,6 +9,18 @@ import { verifyPasswordResetCode, confirmPasswordReset } from "firebase/auth";
 
 import { validatePassword } from "./Validation";
 
+/**
+ * ConfirmResetPassword
+ *
+ * This component handles the final step of the password reset process using Firebase Authentication.
+ * It's shown when a user clicks the reset link sent to their email (containing an oobCode query parameter).
+ *
+ * When the component renders, it verifies the reset code in the URL.
+ * If the code is valid, the user can enter and submit a new password.
+ * The save button is only enabled if the password is valid.
+ *
+ * Once the new password is submitted and accepted in Firebase, a success message is shown.
+ */
 const ConfirmResetPassword = () => {
   const [searchParams] = useSearchParams();
 
