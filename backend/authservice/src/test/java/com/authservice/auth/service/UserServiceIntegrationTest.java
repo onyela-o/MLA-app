@@ -3,6 +3,7 @@ package com.authservice.auth.service;
 import com.authservice.auth.client.ProfileClient;
 import com.authservice.auth.model.entity.User;
 import com.authservice.auth.repository.UserRepository;
+import com.authservice.config.MongoTestConfig;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -11,12 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-
-import org.testcontainers.containers.MongoDBContainer;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
+import org.springframework.test.context.ContextConfiguration;
 
 import java.util.Optional;
 
@@ -24,18 +20,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @SpringBootTest
+@ContextConfiguration(initializers = MongoTestConfig.class)
 @ActiveProfiles("test")
-@Testcontainers
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class UserServiceIntegrationTest {
-
-    @Container
-    static MongoDBContainer mongo = new MongoDBContainer("mongo:4.4.3");
-    
-    @DynamicPropertySource
-    static void overrideMongoUri(DynamicPropertyRegistry registry) {
-        registry.add("spring.data.mongodb.uri", mongo::getReplicaSetUrl);
-    }
 
     @Autowired
     private UserService userService;
@@ -57,7 +45,6 @@ class UserServiceIntegrationTest {
         String uid = "test-uid";
         String email = "test@example.com";
 
-        // profileClient is external, mock the call
         doNothing().when(profileClient).createProfile(any(User.class));
 
         // When
@@ -90,7 +77,6 @@ class UserServiceIntegrationTest {
         assertEquals(uid, result.getUid());
         assertEquals(email, result.getEmail());
 
-        // Should NOT create a profile again
         verify(profileClient, never()).createProfile(any());
     }
 }
