@@ -16,6 +16,7 @@ services:
       - activity-tracking
       - analytics
       - authservice
+      - activityfinder
       - profileservice
     networks:
       - app-network
