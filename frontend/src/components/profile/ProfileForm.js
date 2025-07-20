@@ -7,16 +7,53 @@ import {
   OutlinedInput,
   Chip,
 } from "@mui/material";
-import VoiceInputGroup from "../VoiceInputGroup/VoiceInputGroup"; // import your wrapper
+import { useState } from "react";
+import VoiceInputGroup from "../VoiceInputGroup/VoiceInputGroup";
 import { exercises } from "../../consts/exercises";
+
+const validateName = (name) => /^[A-Za-z]{2,50}$/.test(name);
+const validateDateOfBirth = (dob) => {
+  const date = new Date(dob);
+  const now = new Date();
+  const min = new Date();
+  const max = new Date();
+  min.setFullYear(now.getFullYear() - 120);
+  max.setFullYear(now.getFullYear() - 13);
+  return date >= min && date <= max;
+};
 
 const ProfileForm = ({
   profile,
   setProfile,
   voiceEnabled = false,
   handleVoiceInput = () => {},
-  handleChange,
 }) => {
+  const [errors, setErrors] = useState({
+    firstName: "",
+    lastName: "",
+    dateOfBirth: "",
+  });
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    let error = "";
+
+    if ((name === "firstName" || name === "lastName") && !validateName(value)) {
+      error = `${name === "firstName" ? "First" : "Last"} name must be 2–50 alphabetic characters.`;
+    }
+
+    if (name === "dateOfBirth" && !validateDateOfBirth(value)) {
+      error = "Date of birth must be between age 13 and 120.";
+    }
+
+    setErrors((prev) => ({ ...prev, [name]: error }));
+
+    setProfile((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
   const handleExerciseChange = (e) => {
     const value = e.target.value;
     setProfile((prev) => ({
@@ -24,6 +61,12 @@ const ProfileForm = ({
       exercisePreferences: typeof value === "string" ? value.split(",") : value,
     }));
   };
+
+  const today = new Date();
+  const maxDate = new Date(today.setFullYear(today.getFullYear() - 13)).toISOString().split("T")[0];
+  const minDate = new Date(today.setFullYear(today.getFullYear() - 107))
+    .toISOString()
+    .split("T")[0]; // 120 - 13
 
   return (
     <>
@@ -37,12 +80,19 @@ const ProfileForm = ({
           <TextField
             fullWidth
             margin="normal"
-            label={field === "dateOfBirth" ? "Date of Birth" : field.replace(/^\w/, (c) => c.toUpperCase())}
+            label={
+              field === "dateOfBirth"
+                ? "Date of birth"
+                : field.charAt(0).toUpperCase() + field.slice(1)
+            }
             name={field}
             type={field === "dateOfBirth" ? "date" : "text"}
             InputLabelProps={field === "dateOfBirth" ? { shrink: true } : {}}
+            inputProps={field === "dateOfBirth" ? { min: minDate, max: maxDate } : {}}
             value={profile[field]}
-            onChange={handleChange}
+            onChange={handleInputChange}
+            error={!!errors[field]}
+            helperText={errors[field]}
           />
         </VoiceInputGroup>
       ))}

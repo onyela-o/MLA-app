@@ -31,7 +31,7 @@ export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }
               <Route path="/trackExercise" element={<TrackExercise currentUser={currentUser} />} />
               <Route path="/statistics" element={<Statistics currentUser={currentUser} />} />
               <Route path="/journal" element={<Journal currentUser={currentUser} />} />
-              <Route path="/profile" element={<Profile currentUser={currentUser} />} />
+              <Route path="/myProfile" element={<Profile currentUser={currentUser} />} />
               <Route path="/activityfinder" element={<ActivityList currentUser={currentUser} />} />
               <Route index element={<Navigate to="/trackExercise" />} />
               <Route path="*" element={<Navigate to="/trackExercise" />} />
