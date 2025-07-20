@@ -107,6 +107,10 @@ export const StreaksData = styled.div`
   overflow-x: auto;
   padding: 1rem;
   gap: 1rem;
+
+  @media (max-width: 600px) {
+    flex-direction: column; /* Stack cards vertically on small screens */
+  }
 `;
 
 export const StreakCard = styled.div`
