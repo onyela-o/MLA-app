@@ -15,7 +15,11 @@ import VoiceInputGroup from "../components/VoiceInputGroup/VoiceInputGroup";
 
 import { exercises } from "../consts/exercises";
 
+import { useTheme } from "styled-components";
+
 const TrackExercise = ({ currentUser }) => {
+  const theme = useTheme();
+
   const [voiceEnabled, setVoiceEnabled] = useState(false);
 
   const {
@@ -103,13 +107,27 @@ const TrackExercise = ({ currentUser }) => {
         </Form.Group>
 
         <div className="d-flex flex-wrap gap-2 mb-3 align-items-center">
-          {exercises.map(({ id, name, icon: Icon }) => (
-            <Tooltip key={id} title={name}>
-              <IconButton onClick={() => handleSelect(id)}>
-                <Icon />
-              </IconButton>
-            </Tooltip>
-          ))}
+          {exercises.map(({ id, name, icon: Icon }) => {
+            const isSelected = state.exerciseType === id;
+
+            return (
+              <Tooltip key={id} title={name}>
+                <IconButton
+                  onClick={() => handleSelect(id)}
+                  style={{
+                    backgroundColor: isSelected ? theme.colors.selectedExercise : "transparent",
+                    border: isSelected
+                      ? `2px solid ${theme.colors.primary}`
+                      : "2px solid transparent",
+                    borderRadius: "50%",
+                    transition: "background-color 0.3s, border 0.3s",
+                  }}
+                >
+                  <Icon />
+                </IconButton>
+              </Tooltip>
+            );
+          })}
           {voiceEnabled && (
             <VoiceRecognition onResult={(text) => handleVoiceInput("exerciseType", text)} />
           )}
