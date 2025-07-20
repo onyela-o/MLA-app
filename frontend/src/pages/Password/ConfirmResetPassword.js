@@ -19,7 +19,14 @@ const ConfirmResetPassword = () => {
   const [successMessage, setSuccessMessage] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const [isValid, setIsValid] = useState(false);
+
   const oobCode = searchParams.get("oobCode");
+
+  useEffect(() => {
+    const { valid } = validatePassword(newPassword);
+    setIsValid(valid);
+  }, [newPassword]);
 
   useEffect(() => {
     const verifyCode = async () => {
@@ -85,11 +92,14 @@ const ConfirmResetPassword = () => {
                 onChange={(e) => setNewPassword(e.target.value)}
                 value={newPassword || ""}
                 required
+                minLength={6}
+                pattern="(?=.*[A-Z])(?=.*\d).{6,}"
+                title="Must be at least 6 characters, with one uppercase letter and one number"
               />
             </div>
 
             <div style={{ marginTop: "1.5rem" }}>
-              <Button type="submit" fullWidth size="medium">
+              <Button type="submit" fullWidth size="medium" disabled={!isValid}>
                 Set new password
               </Button>
             </div>
