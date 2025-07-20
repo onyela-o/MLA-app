@@ -59,11 +59,7 @@ const Navbar = ({ onLogout, isMobile }) => {
             { label: "Stats", icon: <BarChart />, route: "Statistics" },
             { label: "Journal", icon: <Book />, route: "Journal" },
             { label: "Profile", icon: <Person />, route: "Profile" },
-            {
-              label: "Change Password",
-              icon: <LockReset />,
-              route: "ChangePassword",
-            },
+            { label: "Change Password", icon: <LockReset />, route: "ChangePassword" },
             { label: "Logout", icon: <Logout />, route: "Logout" },
           ].map(({ label, icon, route }) => (
             <BottomNavigationAction
@@ -96,11 +92,7 @@ const Navbar = ({ onLogout, isMobile }) => {
           { label: "Stats", icon: <BarChart />, route: "Statistics" },
           { label: "Journal", icon: <Book />, route: "Journal" },
           { label: "Profile", icon: <Person />, route: "Profile" },
-          {
-            label: "Change Password",
-            icon: <LockReset />,
-            route: "ChangePassword",
-          },
+          { label: "Change Password", icon: <LockReset />, route: "ChangePassword" },
           { label: "Logout", icon: <Logout />, route: "Logout" },
         ].map(({ label, icon, route }) => (
           <Stack
