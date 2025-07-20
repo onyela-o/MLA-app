@@ -3,7 +3,6 @@ import { ActivityStat } from "../../pages/fitbit/FitBitCardComponents";
 import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 import { defaultTheme } from "../../styles/theme";
-import { te } from "date-fns/locale";
 
 const mockStatLabel = "Test Stat";
 const mockStatValue = "100";
