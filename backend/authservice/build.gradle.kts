@@ -2,6 +2,7 @@ import org.gradle.api.tasks.testing.Test
 import java.io.ByteArrayOutputStream
 import java.io.File
 import org.gradle.api.tasks.Exec
+import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
 
 plugins {
     java
@@ -56,7 +57,7 @@ tasks.test {
 
     extensions.configure(JacocoTaskExtension::class) {
         isIncludeNoLocationClasses = true
-        excludes.set(setOf("jdk.internal.*"))
+        excludes = mutableListOf("jdk.internal.*")
     }
 
     testLogging {
