@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from fastapi.middleware.cors import CORSMiddleware
 
 import redis.asyncio as redis
 from fastapi import FastAPI
@@ -17,6 +18,11 @@ from app.routes import router
 
 setup_logging()
 
+# TODO both URLs should be in env variables or secrets
+DEV_ORIGINS = ["http://localhost:3000"]
+PROD_ORIGINS = ["https://mla-fitness-tracker.web.app"]
+
+ALLOWED_ORIGINS = DEV_ORIGINS + PROD_ORIGINS
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -35,7 +41,10 @@ app.add_exception_handler(Exception, internal_server_error_handler)
 
 app.include_router(router)
 
-
-@app.get("/")
-def hello():
-    return {"message": "Hello from Activity Finder!"}
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Authorization", "Content-Type"], 
+)
