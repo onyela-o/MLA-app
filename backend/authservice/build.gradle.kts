@@ -54,9 +54,9 @@ springBoot {
 tasks.test {
     useJUnitPlatform()
 
-    jacoco {
-        includeNoLocationClasses = true
-        excludes = listOf("jdk.internal.*")
+    extensions.configure(JacocoTaskExtension::class) {
+        isIncludeNoLocationClasses = true
+        excludes.set(setOf("jdk.internal.*"))
     }
 
     testLogging {
