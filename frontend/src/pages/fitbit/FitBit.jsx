@@ -120,7 +120,7 @@ const FitBit = ({ currentUser }) => {
                   }}
                 >
                   <ActivitySummaryCard
-                    title="Daily Goals"
+                    title="Overall Daily Goals"
                     data={goalsData.goals}
                     icon={SportsScore}
                   />
@@ -134,7 +134,7 @@ const FitBit = ({ currentUser }) => {
                   }}
                 >
                   <ActivitySummaryCard
-                    title="Today's Activity"
+                    title="Activity for today"
                     data={dailyActivityData}
                     icon={EventAvailable}
                   />
@@ -148,7 +148,7 @@ const FitBit = ({ currentUser }) => {
                   }}
                 >
                   <ActivitySummaryCard
-                    title="Weekly Activity"
+                    title="Activity for the week"
                     data={weeklyActivityData}
                     icon={ShowChart}
                   />
