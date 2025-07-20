@@ -11,8 +11,8 @@ import TrackExercise from "../pages/TrackExercise";
 import Statistics from "../pages/statistics/Statistics";
 import Journal from "../pages/journal/Journal";
 import Profile from "../pages/Profile";
-import ResetPassword from "../pages/ResetPassword";
-import ChangePassword from "../pages/ChangePassword";
+import ResetPassword from "../pages/Password/ResetPassword";
+import ChangePassword from "../pages/Password/ChangePassword";
 
 export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }) {
   return (
