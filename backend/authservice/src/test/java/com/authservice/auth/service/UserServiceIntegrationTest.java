@@ -24,6 +24,14 @@ import static org.mockito.Mockito.*;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class UserServiceIntegrationTest {
 
+    @Container
+    static MongoDBContainer mongo = new MongoDBContainer("mongo:6.0");
+
+    @DynamicPropertySource
+    static void overrideMongoUri(DynamicPropertyRegistry registry) {
+        registry.add("spring.data.mongodb.uri", mongo::getReplicaSetUrl);
+    }
+
     @Autowired
     private UserService userService;
 
@@ -37,7 +45,7 @@ class UserServiceIntegrationTest {
     void cleanUp() {
         userRepository.deleteAll();
     }
-
+    
     @Test
     void shouldCreateUserAndCallProfileClient_WhenUserDoesNotExist() {
         // Given
