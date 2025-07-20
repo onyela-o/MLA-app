@@ -24,6 +24,6 @@ export const contrastTheme = {
       "#CC79A7",
       "#000000",
     ],
-    selectedExercise: "#F4EEFB	",
+    selectedExercise: "#F4EEFB",
   },
 };
