@@ -7,12 +7,14 @@ import SleepSummarySection from "./SleepSummarySection";
 import ActivitySummarySection from "./ActivitySummarySection";
 import { Box } from "@mui/material";
 import { gridContainerStyles } from "./FitBit.styles";
+import { getReadableDate } from "../../consts/dateFormats";
 
 const FitBit = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [status, setStatus] = useState("awaiting_connection");
 
+  const [lastFetched, setLastFetched] = useState(null);
   const [sleepData, setSleepData] = useState(null);
   const [goalsData, setGoalsData] = useState(null);
   const [weeklyActivityData, setWeeklyActivityData] = useState(null);
@@ -57,6 +59,7 @@ const FitBit = () => {
             setGoalsData(goalsRes.data);
             setWeeklyActivityData(activityRes.data.weeklySummary);
             setDailyActivityData(activityRes.data.dailySummary);
+            setLastFetched(getReadableDate());
             setStatus("connected");
           } catch (err) {
             console.error("❌ Error fetching Fitbit data:", err.response?.data || err.message);
@@ -72,21 +75,30 @@ const FitBit = () => {
 
   // ✅ Clean URL after all data is loaded
   useEffect(() => {
-    if (sleepData && goalsData && weeklyActivityData && dailyActivityData) {
+    if (sleepData && goalsData && weeklyActivityData && dailyActivityData && lastFetched) {
       navigate("/fitbit", { replace: true });
     }
-  }, [sleepData, goalsData, weeklyActivityData, dailyActivityData, navigate]);
+  }, [sleepData, goalsData, weeklyActivityData, dailyActivityData, lastFetched, navigate]);
 
   return (
     <>
       <div aria-live="polite">
-        {(status === "awaiting_connection" || status === "connecting") && (
-          <Header>Weekly FitBit Data</Header>
+        <Header>Weekly FitBit Data</Header>
+        <Button onClick={handleConnect} style={{ marginBottom: "16px" }}>
+          Get the latest data from your FitBit Account
+        </Button>
+        {lastFetched && <p>Last fetched at: {lastFetched}</p>}
+
+        {status === "connecting" && (
+          <p>
+            <span aria-hidden="true">🔄</span> Connecting to Fitbit...
+          </p>
         )}
-        {status === "connecting" && <p>🔄 Connecting to Fitbit...</p>}
-        {status === "error" && <p>❌ Something went wrong. Please try again.</p>}
-        {status === "awaiting_connection" && (
-          <Button onClick={handleConnect}>Get the latest data from your FitBit Account</Button>
+
+        {status === "error" && (
+          <p>
+            <span aria-hidden="true">❌</span> Something went wrong. Please try again.
+          </p>
         )}
       </div>
 
