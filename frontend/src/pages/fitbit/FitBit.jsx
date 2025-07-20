@@ -62,18 +62,18 @@ const FitBit = () => {
             setLastFetched(getReadableDate());
             setStatus("connected");
           } catch (err) {
-            console.error("❌ Error fetching Fitbit data:", err.response?.data || err.message);
+            console.error("Error fetching Fitbit data:", err.response?.data || err.message);
             setStatus("error");
           }
         })
         .catch((err) => {
-          console.error("❌ Fitbit token exchange failed:", err);
+          console.error("Fitbit token exchange failed:", err);
           setStatus("error");
         });
     }
   }, [location.search]);
 
-  // ✅ Clean URL after all data is loaded
+  // Clean URL after all data is loaded
   useEffect(() => {
     if (sleepData && goalsData && weeklyActivityData && dailyActivityData && lastFetched) {
       navigate("/fitbit", { replace: true });
