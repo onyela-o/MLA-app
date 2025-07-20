@@ -8,6 +8,7 @@ import RugbyIcon from "@mui/icons-material/SportsRugby"; // for Rugby
 import SelfImprovementIcon from "@mui/icons-material/SelfImprovement"; // for Yoga
 import AccessibilityNewIcon from "@mui/icons-material/AccessibilityNew"; // for Pilates
 import HelpOutlineIcon from "@mui/icons-material/HelpOutline"; // fallback
+import SportsIcon from "@mui/icons-material/SportsGymnastics";
 
 export const exercises = [
   {
@@ -25,7 +26,7 @@ export const exercises = [
   {
     id: "gym",
     name: "Gym",
-    icon: FitnessCenterIcon,
+    icon: SportsIcon,
   },
   {
     id: "weightlifting",
