@@ -79,3 +79,25 @@ describe("SleepSummarySection when sleep was logged last night", () => {
     expect(screen.getByText(/Average Duration:/i)).toBeInTheDocument();
   });
 });
+
+const emptySleepData = [];
+
+describe("SleepSummarySection with empty sleep data", () => {
+  test("should render Sleep Summary Section with no data message", () => {
+    render(
+      <ThemeProvider theme={defaultTheme}>
+        <SleepSummarySection sleepData={emptySleepData} />
+      </ThemeProvider>
+    );
+
+    expect(screen.getByText(/💤 Sleep Summary/i)).toBeInTheDocument();
+    expect(screen.getByText(/Last Night’s Sleep/i)).toBeInTheDocument();
+    expect(
+      screen.getByText((content) => content.includes("You didn't log any sleep last night"))
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Weekly Sleep Average/i)).toBeInTheDocument();
+    expect(
+      screen.getByText((content) => content.includes("You haven't logged any sleep all week"))
+    ).toBeInTheDocument();
+  });
+});
