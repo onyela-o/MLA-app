@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Header } from "../../components/Header";
-import { PageContainer } from "../../components/PageContainer";
 import Button from "../../components/Button";
 import axios from "axios";
 import { Box, Typography } from "@mui/material";
@@ -79,7 +78,7 @@ const FitBit = ({ currentUser }) => {
   }, [sleepData, goalsData, weeklyActivityData, dailyActivityData, navigate]);
 
   return (
-    <PageContainer>
+    <>
       <div aria-live="polite">
         {(status === "awaiting_connection" || status === "connecting") && (
           <Header>Weekly FitBit Data</Header>
@@ -114,13 +113,9 @@ const FitBit = ({ currentUser }) => {
               }}
             >
               {goalsData && (
-                <Box
-                  sx={{
-                    flex: { xs: "1 1 100%", md: "1 1 30%" }, // full width on mobile, 3 per row on desktop
-                  }}
-                >
+                <Box>
                   <ActivitySummaryCard
-                    title="Overall Daily Goals"
+                    title="Daily Goals"
                     data={goalsData.goals}
                     icon={SportsScore}
                   />
@@ -128,13 +123,9 @@ const FitBit = ({ currentUser }) => {
               )}
 
               {dailyActivityData && (
-                <Box
-                  sx={{
-                    flex: { xs: "1 1 100%", md: "1 1 30%" },
-                  }}
-                >
+                <Box>
                   <ActivitySummaryCard
-                    title="Activity for today"
+                    title="Today's Activity"
                     data={dailyActivityData}
                     icon={EventAvailable}
                   />
@@ -142,13 +133,9 @@ const FitBit = ({ currentUser }) => {
               )}
 
               {weeklyActivityData && (
-                <Box
-                  sx={{
-                    flex: { xs: "1 1 100%", md: "1 1 30%" },
-                  }}
-                >
+                <Box>
                   <ActivitySummaryCard
-                    title="Activity for the week"
+                    title="Weekly Activity"
                     data={weeklyActivityData}
                     icon={ShowChart}
                   />
@@ -160,7 +147,7 @@ const FitBit = ({ currentUser }) => {
           {sleepData && <SleepSummary sleepData={sleepData} />}
         </Box>
       )}
-    </PageContainer>
+    </>
   );
 };
 

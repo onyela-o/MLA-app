@@ -4,6 +4,7 @@ import { AccessTime, Bedtime, Timelapse, Today } from "@mui/icons-material";
 
 import { formatDurationFromMs } from "../../consts/dateFormats";
 import { ActivityStat, CardHeaderWithIcon, NoDataMessage } from "./FitBitCardComponents";
+import { cardStyles } from "./FitBit.styles";
 
 export const ActivitySummaryCard = ({ data, icon: Icon, title }) => {
   const isDataEmpty = !data || Object.keys(data).length === 0; // Check if data is an empty object
@@ -15,7 +16,7 @@ export const ActivitySummaryCard = ({ data, icon: Icon, title }) => {
       : "No data logged";
 
   return (
-    <Card sx={{ maxWidth: 250, marginBottom: 3 }}>
+    <Card sx={{ cardStyles }}>
       <CardContent>
         <CardHeaderWithIcon icon={Icon} title={title} />
         {isDataEmpty ? (
