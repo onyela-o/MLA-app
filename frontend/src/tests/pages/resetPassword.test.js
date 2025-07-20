@@ -1,14 +1,17 @@
 import React from "react";
-import { screen, fireEvent, waitFor } from "@testing-library/react";
-import axios from "axios";
-import ResetPassword from "../../pages/ResetPassword";
+import { screen } from "@testing-library/react";
+import ResetPassword from "../../pages/password/ResetPassword";
 import { BrowserRouter } from "react-router-dom";
-import { renderWithTheme } from "../utils/renderWithTheme";
+import { render } from "@testing-library/react";
+import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
+import { ThemeProvider as StyledThemeProvider } from "styled-components";
+import { makeMuiTheme } from "../../styles/muiTheme";
+import { defaultTheme as styledTheme } from "../../styles/theme.default";
 import * as router from "react-router";
 
-jest.mock("axios");
-
 const navigate = jest.fn();
+
+const muiTheme = makeMuiTheme(styledTheme);
 
 describe("ResetPassword Component", () => {
   let consoleErrorSpy;
@@ -35,70 +38,21 @@ describe("ResetPassword Component", () => {
     jest.useRealTimers();
   });
 
-  const renderWithRouterAndTheme = (ui) => {
-    return renderWithTheme(<BrowserRouter>{ui}</BrowserRouter>);
-  };
+  const renderWithRouterAndTheme = (ui) =>
+    render(
+      <MuiThemeProvider theme={muiTheme}>
+        <StyledThemeProvider theme={styledTheme}>
+          <BrowserRouter>{ui}</BrowserRouter>
+        </StyledThemeProvider>
+      </MuiThemeProvider>
+    );
 
   test("renders ResetPassword component correctly", () => {
     renderWithRouterAndTheme(<ResetPassword />);
 
     expect(screen.getByText(/Reset Password/i)).toBeInTheDocument();
-    expect(screen.getByPlaceholderText(/Enter username/i)).toBeInTheDocument();
-    expect(
-      screen.getByPlaceholderText(/Enter new password/i)
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Reset my password/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Enter your email/i)).toBeInTheDocument();
+    expect(screen.getByText(/Send reset email/i)).toBeInTheDocument();
     expect(screen.getByText(/Remembered your password\?/i)).toBeInTheDocument();
-  });
-
-  test("displays success message and navigates to login on successful password reset after a 1 second delay", async () => {
-    axios.post.mockResolvedValueOnce({ data: { resetToken: "mockToken" } });
-    axios.post.mockResolvedValueOnce({
-      data: { message: "Password reset successfully" },
-    });
-
-    renderWithRouterAndTheme(<ResetPassword />);
-
-    fireEvent.change(screen.getByPlaceholderText(/Enter username/i), {
-      target: { value: "testuser" },
-    });
-    fireEvent.change(screen.getByPlaceholderText(/Enter new password/i), {
-      target: { value: "newpassword123" },
-    });
-    fireEvent.click(screen.getByText(/Reset my password/i));
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/Password reset successfully/i)
-      ).toBeInTheDocument();
-    });
-
-    jest.advanceTimersByTime(3000);
-
-    await waitFor(() => {
-      expect(navigate).toHaveBeenCalledWith("/login");
-    });
-  });
-
-  test("displays error message on failed password reset", async () => {
-    axios.post.mockRejectedValueOnce({
-      response: { data: { message: "Invalid username" } },
-    });
-
-    renderWithRouterAndTheme(<ResetPassword />);
-
-    fireEvent.change(screen.getByPlaceholderText(/Enter username/i), {
-      target: { value: "invaliduser" },
-    });
-    fireEvent.change(screen.getByPlaceholderText(/Enter new password/i), {
-      target: { value: "newpassword123" },
-    });
-    fireEvent.click(screen.getByText(/Reset my password/i));
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/Failed to reset password - Invalid username/i)
-      ).toBeInTheDocument();
-    });
   });
 });
