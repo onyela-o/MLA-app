@@ -52,6 +52,7 @@ def search_activities(
         if category:
             query_set = query_set.filter(models.Activity.category == category)
         if day:
+            day = day.capitalize()
             query_set = query_set.filter(models.Activity.day.contains([day]))
         if query:
             query_set = query_set.filter(
