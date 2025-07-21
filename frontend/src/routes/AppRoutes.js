@@ -10,9 +10,11 @@ import Signup from "../pages/Signup";
 import TrackExercise from "../pages/TrackExercise";
 import Statistics from "../pages/statistics/Statistics";
 import Journal from "../pages/journal/Journal";
-import Profile from "../pages/Profile";
 import FitBit from "../pages/fitbit/FitBit";
 import ActivityList from "../pages/activityfinder/ActivityListPage";
+import Profile from "../pages/Profile";
+import ResetPassword from "../pages/Password/ResetPassword";
+import ChangePassword from "../pages/Password/ChangePassword";
 
 export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }) {
   return (
@@ -23,6 +25,7 @@ export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }
             <Route element={<PublicLayout />}>
               <Route path="/login" element={<Login onLogin={onLogin} />} />
               <Route path="/signup" element={<Signup onSignup={onLogin} />} />
+              <Route path="/resetPassword" element={<ResetPassword />} />
             </Route>
             <Route path="*" element={<Navigate to="/login" />} />
           </>
@@ -33,8 +36,12 @@ export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }
               <Route path="/statistics" element={<Statistics currentUser={currentUser} />} />
               <Route path="/journal" element={<Journal currentUser={currentUser} />} />
               <Route path="/fitbit" element={<FitBit />} />
-              <Route path="/profile" element={<Profile currentUser={currentUser} />} />
               <Route path="/activityfinder" element={<ActivityList currentUser={currentUser} />} />
+              <Route path="/myProfile" element={<Profile currentUser={currentUser} />} />
+              <Route
+                path="/changePassword"
+                element={<ChangePassword currentUser={currentUser} />}
+              />
               <Route index element={<Navigate to="/trackExercise" />} />
               <Route path="*" element={<Navigate to="/trackExercise" />} />
             </Route>

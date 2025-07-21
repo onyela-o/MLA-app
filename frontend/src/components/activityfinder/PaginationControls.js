@@ -17,7 +17,7 @@ const PaginationControls = ({ skip, limit, total, onNext, onPrevious }) => {
           color: atStart ? "#888" : "#2d004d",
           fontWeight: 500,
           cursor: atStart ? "not-allowed" : "pointer",
-          transition: "all 0.2s ease-in-out"
+          transition: "all 0.2s ease-in-out",
         }}
       >
         Previous
@@ -38,7 +38,7 @@ const PaginationControls = ({ skip, limit, total, onNext, onPrevious }) => {
           color: atEnd ? "#888" : "#2d004d",
           fontWeight: 500,
           cursor: atEnd ? "not-allowed" : "pointer",
-          transition: "all 0.2s ease-in-out"
+          transition: "all 0.2s ease-in-out",
         }}
       >
         Next

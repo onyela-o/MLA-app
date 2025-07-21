@@ -4,6 +4,8 @@ import { StreaksData, StreakCard } from "./Statistics.styles";
 import { useStreaksStats } from "../../hooks/useStreaksStats";
 import { isToday, isYesterday } from "date-fns";
 
+import { BadgesContainer } from "./Badges";
+
 const EncouragingMessage = ({ lastDateInStreak }) => {
   const isTodayIncludedInStreak = isToday(new Date(lastDateInStreak ?? ""));
   const isYesterdayIncludedInStreak = isYesterday(new Date(lastDateInStreak ?? ""));
@@ -68,6 +70,7 @@ export const Streaks = ({ currentUser }) => {
       <h2>Workout Streaks</h2>
       {streakData && <EncouragingMessage lastDateInStreak={streakData.lastDateInStreak} />}
       {streakData ? <StreakCards streakSummary={streakData} /> : <p>No data available</p>}
+      {streakData && <BadgesContainer currentStreak={streakData.currentStreak} />}
     </div>
   );
 };

@@ -8,7 +8,7 @@ import {
   BottomNavigationAction,
   Box,
 } from "@mui/material";
-import { TravelExplore, FitnessCenter, BarChart, Book, Person, Logout, Watch } from "@mui/icons-material";
+import { TravelExplore, FitnessCenter, LockReset, BarChart, Book, Person, Logout, Watch } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "styled-components";
 
@@ -32,9 +32,11 @@ const Navbar = ({ onLogout, isMobile }) => {
         break;
       case "FitBit":
         navigate("/fitbit");
+      case "ChangePassword":
+        navigate("/changePassword");
         break;
       case "Profile":
-        navigate("/profile");
+        navigate("/myProfile");
         break;
       case "ActivityFinder":
         navigate("/activityfinder");
@@ -62,8 +64,9 @@ const Navbar = ({ onLogout, isMobile }) => {
             { label: "Stats", icon: <BarChart />, route: "Statistics" },
             { label: "Journal", icon: <Book />, route: "Journal" },
             { label: "FitBit", icon: <Watch />, route: "FitBit" },
-            { label: "Profile", icon: <Person />, route: "Profile" },
             { label: "Find Activities", icon: <TravelExplore />, route: "ActivityFinder" },
+            { label: "Profile", icon: <Person />, route: "Profile" },
+            { label: "Change Password", icon: <LockReset />, route: "ChangePassword" },
             { label: "Logout", icon: <Logout />, route: "Logout" },
           ].map(({ label, icon, route }) => (
             <BottomNavigationAction
@@ -96,8 +99,9 @@ const Navbar = ({ onLogout, isMobile }) => {
           { label: "Stats", icon: <BarChart />, route: "Statistics" },
           { label: "Journal", icon: <Book />, route: "Journal" },
           { label: "FitBit", icon: <Watch />, route: "FitBit" },
-          { label: "Profile", icon: <Person />, route: "Profile" },
           { label: "Find Activities", icon: <TravelExplore />, route: "ActivityFinder" },
+          { label: "Profile", icon: <Person />, route: "Profile" },
+          { label: "Change Password", icon: <LockReset />, route: "ChangePassword" },
           { label: "Logout", icon: <Logout />, route: "Logout" },
         ].map(({ label, icon, route }) => (
           <Stack
