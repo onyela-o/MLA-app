@@ -37,7 +37,11 @@ export const useExerciseEntries = (username, startDate, endDate) => {
 
   const save = async (index) => {
     const success = await updateExercise(exercises[index]);
-    if (success) toggleEdit(index);
+    if (success) {
+      toggleEdit(index);
+      const updatedExercises = await fetchExercises(username, startDate, endDate);
+      setExercises(updatedExercises);
+    }
   };
 
   const deleteAnExercise = async (index) => {
