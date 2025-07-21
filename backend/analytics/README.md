@@ -5,8 +5,6 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.110.0-green?logo=fastapi)
 ![Strawberry GraphQL](https://img.shields.io/badge/GraphQL-Strawberry%20%F0%9F%8D%93-purple)
 
-**Last Updated Commit:** `[automatically updated commit hash]`  
-**Version:** `0.1.0`
 
 ---
 
@@ -126,23 +124,17 @@ query {
   }
 }
 
-userStats(username: String): aggregated duration by exercise type for a user.
+**userStats(username: String):** aggregated duration by exercise type for a user.
 
-usersStats: aggregated stats for all users, grouped by exercise type.
+**usersStats:** aggregated stats for all users, grouped by exercise type.
 
-weeklyUserStats(username: String, startDate: String, endDate: String): weekly summaries within a date range.
+**weeklyUserStats(username: String, startDate: String, endDate: String):** weekly summaries within a date range.
 
-userActivities(username: String): all activity entries for a specific user.
+**userActivities(username: String):** all activity entries for a specific user.
 
-userStreakSummary(username: String): returns:
+**userStreakSummary(username: String):** returns:
 
-totalDays
-
-longestStreak
-
-currentStreak
-
-lastDateInStreak
+totalDays, longestStreak, currentStreak, lastDateInStreak
 ```
 
 ## Running Tests
