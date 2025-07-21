@@ -35,6 +35,7 @@ const Journal = ({ currentUser }) => {
     exercises,
     toggleEdit,
     updateField,
+    deleteExercise,
     save,
     fetchLoading,
     fetchError,
@@ -145,6 +146,19 @@ const Journal = ({ currentUser }) => {
                     <Button size="small" onClick={() => toggleEdit(index)}>
                       Edit
                     </Button>
+                    <Button
+                      size="small"
+                      onClick={() => {
+                        if (window.confirm("Are you sure you want to delete this exercise?")) {
+                          // Call the delete mutation here
+                          // Assuming a deleteExercise function is available
+                          deleteExercise(exercise._id);
+                        }
+                      }}
+                      style={{ marginLeft: "0.5rem" }}
+                    >
+                      Delete
+                    </Button>  
                   </>
                 )}
               </Info>

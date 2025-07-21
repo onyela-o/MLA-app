@@ -129,6 +129,12 @@ class Query:
             lastDateInStreak=streaks["lastDateInStreak"],
     )
 
+    @strawberry.field
+    def delete_user_exercise(self, username: str, exercise_id: str) -> bool:
+        """Mutation to delete a specific exercise for a user."""
+        stats_service = StatsService(ExerciseDB.get_exercises_collection())
+        return stats_service.delete_user_exercise(username, exercise_id)
+
 
 
 

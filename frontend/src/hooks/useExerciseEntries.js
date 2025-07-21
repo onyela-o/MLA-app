@@ -38,11 +38,20 @@ export const useExerciseEntries = (username, startDate, endDate) => {
     if (success) toggleEdit(index);
   };
 
+  const deleteExercise = async (index) => {
+    const exerciseId = exercises[index]._id;
+    const success = await updateExercise({ _id: exerciseId, deleted: true });
+    if (success) {
+      setExercises((prev) => prev.filter((_, i) => i !== index));
+    }
+  };
+
   return {
     exercises,
     setExercises,
     toggleEdit,
     updateField,
+    deleteExercise,
     save,
     fetchLoading,
     fetchError,

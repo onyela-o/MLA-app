@@ -117,10 +117,16 @@ class StatsService:
             return start_date, end_date
         except ValueError as e:
             raise ValueError("Invalid date format") from e
-
-
-   
-
+    
+    def delete_user_exercise(self, username: str, exercise_id: str):
+        """
+        Delete a specific exercise for a user by username and exercise ID.
+        """
+        result = self.collection.delete_one({
+            USERNAME: username,
+            "_id": exercise_id
+        })
+        return result.deleted_count > 0
 
     
         
