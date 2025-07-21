@@ -2,6 +2,7 @@ import org.gradle.api.tasks.testing.Test
 import java.io.ByteArrayOutputStream
 import java.io.File
 import org.gradle.api.tasks.Exec
+import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
 
 plugins {
     java
@@ -39,6 +40,9 @@ dependencies {
 		exclude(group = "org.yaml", module = "snakeyaml")
 	}
 
+    testImplementation("org.testcontainers:junit-jupiter:1.19.3")
+testImplementation("org.testcontainers:mongodb:1.19.3")
+
 	compileOnly("org.projectlombok:lombok:1.18.38")
 	annotationProcessor("org.projectlombok:lombok:1.18.38")
 
@@ -49,13 +53,16 @@ springBoot {
 }
 
 tasks.test {
-    testLogging {
-        events("passed", "failed", "skipped") 
-    }
-}
-
-tasks.withType<Test> {
     useJUnitPlatform()
+
+    extensions.configure(JacocoTaskExtension::class) {
+        isIncludeNoLocationClasses = true
+        excludes = mutableListOf("jdk.internal.*")
+    }
+
+    testLogging {
+        events("passed", "failed", "skipped")
+    }
 }
 
 tasks.jacocoTestReport {
