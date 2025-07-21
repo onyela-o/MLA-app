@@ -10,6 +10,7 @@ import Signup from "../pages/Signup";
 import TrackExercise from "../pages/TrackExercise";
 import Statistics from "../pages/statistics/Statistics";
 import Journal from "../pages/journal/Journal";
+import FitBit from "../pages/fitbit/FitBit";
 import ActivityList from "../pages/activityfinder/ActivityListPage";
 import Profile from "../pages/Profile";
 import ResetPassword from "../pages/Password/ResetPassword";
@@ -34,6 +35,7 @@ export default function AppRoutes({ isLoggedIn, currentUser, onLogin, onLogout }
               <Route path="/trackExercise" element={<TrackExercise currentUser={currentUser} />} />
               <Route path="/statistics" element={<Statistics currentUser={currentUser} />} />
               <Route path="/journal" element={<Journal currentUser={currentUser} />} />
+              <Route path="/fitbit" element={<FitBit />} />
               <Route path="/activityfinder" element={<ActivityList currentUser={currentUser} />} />
               <Route path="/myProfile" element={<Profile currentUser={currentUser} />} />
               <Route
