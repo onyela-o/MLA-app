@@ -134,9 +134,7 @@ query {
 
 **userActivities(username: String):** all activity entries for a specific user.
 
-**userStreakSummary(username: String):** returns:
-
-totalDays, longestStreak, currentStreak, lastDateInStreak
+**userStreakSummary(username: String):** returns: totalDays, longestStreak, currentStreak, lastDateInStreak
 ```
 
 ## Running Tests
