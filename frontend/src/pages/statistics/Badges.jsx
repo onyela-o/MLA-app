@@ -11,7 +11,7 @@ const getBadgeMessage = (currentStreak, numberOfBadges) => {
     return `No streak yet — today's a great day to start! Add a workout today and earn your first badge!`;
   }
 
-  return `You've worked out ${currentStreak} day${currentStreak !== 1 ? "s" : ""} in a row! That’s earned you ${numberOfBadges} badge${numberOfBadges !== 1 ? "s" : ""} so far — well done!`;
+  return `You've worked out ${currentStreak} day${currentStreak !== 1 ? "s" : ""} in a row! That’s earned you ${numberOfBadges} badge${numberOfBadges !== 1 ? "s" : ""} — well done!`;
 };
 
 export const IndividualBadge = ({ number, backgroundColor, iconColor, numberColor }) => {
