@@ -82,32 +82,6 @@ describe('ResetPassword Component', () => {
     })
   })
 
-  //   test('displays error message on failed password reset', async () => {
-  //     axios.post.mockRejectedValueOnce({
-  //       response: { data: { message: 'Invalid username' } },
-  //     })
-
-  //     render(
-  //       <BrowserRouter>
-  //         <ResetPassword />
-  //       </BrowserRouter>
-  //     )
-
-  //     fireEvent.change(screen.getByPlaceholderText(/Enter username/i), {
-  //       target: { value: 'invaliduser' },
-  //     })
-  //     fireEvent.change(screen.getByPlaceholderText(/Enter new password/i), {
-  //       target: { value: 'newpassword123' },
-  //     })
-  //     fireEvent.click(screen.getByText(/Reset my password/i))
-
-  //     await waitFor(() => {
-  //       expect(
-  //         screen.getByText(/Failed to reset password - Invalid username/i)
-  //       ).toBeInTheDocument()
-  //     })
-  //   })
-
   test('displays error message on failed password reset', async () => {
     // Mock console.error and console.warn to no-op
     const consoleErrorSpy = jest
@@ -141,7 +115,6 @@ describe('ResetPassword Component', () => {
       ).toBeInTheDocument()
     })
 
-    // Restore original console methods after test finishes
     consoleErrorSpy.mockRestore()
     consoleWarnSpy.mockRestore()
   })
