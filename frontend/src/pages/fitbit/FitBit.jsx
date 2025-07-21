@@ -39,6 +39,8 @@ const FitBit = () => {
         .post("/exercises/fitbit/token", { code, state })
         .then(async (res) => {
           const { access_token, user_id } = res.data;
+          console.log("Access Token:", access_token);
+          console.log("User ID:", user_id);
 
           try {
             const [sleepRes, goalsRes, activityRes] = await Promise.all([
