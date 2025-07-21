@@ -2,7 +2,10 @@ import React, { useState } from "react";
 import moment from "moment";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import SentimentDissatisfiedIcon from "@mui/icons-material/SentimentDissatisfied";
-import { useTheme, useMediaQuery, TextField, InputAdornment } from "@mui/material";
+import { useTheme, useMediaQuery, TextField, InputAdornment, Box, Chip } from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
+import SaveIcon from "@mui/icons-material/Save";
 
 import Button from "../../components/Button";
 import VoiceToggle from "../../components/VoiceToggle/VoiceToggle";
@@ -135,10 +138,25 @@ const Journal = ({ currentUser }) => {
                         onChange={(e) => updateField(index, "description", e.target.value)}
                       />
                     </VoiceInputGroup>
-
-                    <Button size="small" onClick={() => save(index)} disabled={updateLoading}>
-                      {updateLoading ? "Saving..." : "Save"}
-                    </Button>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "flex-end", // push to right side
+                        gap: 1,
+                        mt: 1, // optional margin-top
+                        flexWrap: "wrap", // prevents overflow on small screens
+                      }}
+                    >
+                      <Chip
+                        label={updateLoading ? "Saving..." : "Save"}
+                        icon={<SaveIcon />}
+                        onClick={() => save(index)}
+                        size="small"
+                        variant="outlined"
+                        sx={{ height: 24, fontSize: "0.75rem" }}
+                        disabled={updateLoading}
+                      />
+                    </Box>
                   </>
                 ) : (
                   <>
@@ -152,17 +170,42 @@ const Journal = ({ currentUser }) => {
                         <strong>Description:</strong> {exercise.description}
                       </div>
                     )}
-                    <Button size="small" onClick={() => toggleEdit(index)}>
-                      Edit
-                    </Button>
-                    <Button
-                      size="small"
-                      onClick={() => handleDelete(index)}
-                      disabled={deleteLoading}
-                      style={{ backgroundColor: "red", color: "white" }}
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "flex-end", // push to right side
+                        gap: 1,
+                        mt: 1, // optional margin-top
+                        flexWrap: "wrap", // prevents overflow on small screens
+                        padding: 0, // remove padding if any
+                        margin: 0, // remove margin if any
+                      }}
                     >
-                      Delete
-                    </Button>
+                      <Chip
+                        label="Edit"
+                        icon={<EditIcon />}
+                        onClick={() => toggleEdit(index)}
+                        size="small"
+                        variant="outlined"
+                        sx={{ height: 24, fontSize: "0.75rem" }}
+                      />
+
+                      <Chip
+                        label="Delete"
+                        icon={<DeleteIcon />}
+                        onClick={() => handleDelete(index)}
+                        size="small"
+                        disabled={deleteLoading}
+                        sx={{
+                          height: 24,
+                          fontSize: "0.75rem",
+                          "& .MuiChip-icon": { color: "white" },
+                          "&:hover": {
+                            backgroundColor: "#cc0000",
+                          },
+                        }}
+                      />
+                    </Box>
                   </>
                 )}
               </Info>

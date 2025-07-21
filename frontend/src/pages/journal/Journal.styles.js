@@ -52,7 +52,7 @@ export const JournalCard = styled.div`
       const colors = [theme.colors.coral, theme.colors.peach];
       return colors[index % colors.length];
     }};
-  padding: ${({ theme }) => theme.spacing.lg}; /* increased from md */
+  padding: ${({ theme }) => theme.spacing.md};
   border-radius: ${({ theme }) => theme.borderRadius};
   margin-bottom: ${({ theme }) => theme.spacing.md};
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
