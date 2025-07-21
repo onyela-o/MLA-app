@@ -42,20 +42,17 @@ const summariseDailyActivity = (steps, floors, activeMinutes) => {
   };
 };
 
-const calculateAverages = (weeklyData) => {
-  if (!weeklyData || weeklyData.length === 0) return null;
-  const total = weeklyData?.reduce((total, day) => {
-    total += day.value;
-    return total;
-  }, 0);
-  return Math.round(total / weeklyData.length);
+const calculateTotal = (data) => {
+  if (!data || data.length === 0) return null;
+
+  return data.reduce((sum, entry) => sum + Number(entry.value), 0);
 };
 
 const summariseWeeklyActivity = (activityData) => {
   const { steps, floors, activeMinutes } = activityData;
-  const weeklySteps = calculateAverages(steps);
-  const weeklyFloors = calculateAverages(floors);
-  const weeklyActiveMinutes = calculateAverages(activeMinutes);
+  const weeklySteps = calculateTotal(steps);
+  const weeklyFloors = calculateTotal(floors);
+  const weeklyActiveMinutes = calculateTotal(activeMinutes);
   return {
     steps: weeklySteps,
     floors: weeklyFloors,
@@ -67,6 +64,7 @@ module.exports = {
   getAfterDate,
   getLast7DaysRange,
   parseGoalsData,
+  calculateTotal,
   summariseDailyActivity,
   summariseWeeklyActivity,
 };

@@ -6,6 +6,7 @@ const {
   getAfterDate,
   getLast7DaysRange,
   parseGoalsData,
+  calculateTotal,
   summariseDailyActivity,
   summariseWeeklyActivity,
 } = require("./fitbit-utils");

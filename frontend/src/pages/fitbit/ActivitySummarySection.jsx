@@ -65,11 +65,11 @@ const ActivitySummarySection = ({ goalsData, dailyActivityData, weeklyActivityDa
           </Grid>
         )}
 
-        {/*Weekly Activity Card*/}
+        {/*Weekly Average Card*/}
         {weeklyActivityData && (
           <Grid gridColumn={gridColumnStyles}>
             <ActivitySummaryCard
-              title="Weekly Activity"
+              title="Weekly Total"
               data={weeklyActivityData}
               icon={ShowChart}
               noDataMessage="No activity logged for the week."
