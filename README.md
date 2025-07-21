@@ -1,6 +1,6 @@
 # Paceful
 
-[![Build Status](https://github.com/hibs28/MLA-app/actions/workflows/update-auth-readme.yml/badge.svg)](https://github.com/hibs28/MLA-app/actions/workflows/update-auth-readme.yml)
+[![Build Status](https://github.com/hibs28/MLA-app/actions/workflows/update-main-readme.yml/badge.svg)](https://github.com/hibs28/MLA-app/actions/workflows/update-main-readme.yml)
 ![Java](https://img.shields.io/badge/java-21-red?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.0-blue.svg?logo=spring&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
