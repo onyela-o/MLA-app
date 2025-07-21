@@ -20,7 +20,7 @@ The **Analytics Service** provides a high-performance API to analyze user workou
 - Personalized streak analytics
 - Aggregated exercise summaries by type and user
 
-It uses:
+**Tech Stack:**
 
 - **FastAPI + Strawberry GraphQL** for the API layer
 - **MongoDB** for data persistence
@@ -33,10 +33,10 @@ It uses:
 
 - GraphQL endpoint for easy querying (`/graphql`)
 - Aggregated stats per user and per exercise type
-- Weekly stat summaries with date range filtering
+- Weekly statistics summaries with date range filtering
 - Streak computation for motivational tracking
 - MongoDB-backed data store
-- Built-in test suite via `pytest`
+- Built-in test suite using `pytest`
 
 ---
 
@@ -66,31 +66,34 @@ analytics/
 
 **Required Python packages:**
 
-```bash
-pip install -r requirements.txt
-Includes:
-
-pymongo
-
-uvicorn[standard]
-
-strawberry-graphql[fastapi]
-
-pandas
-
-freezegun
-
-python-dotenv
 ```
+pip install -r requirements.txt
+```
+
+This includes the following dependencies:
+
+* pymongo
+
+* uvicorn[standard]
+
+* strawberry-graphql[fastapi]
+
+* pandas
+
+* freezegun
+
+* python-dotenv
 
 
 ## Running the Application
 
 Clone the Repo
+
 ```
 git clone https://github.com/hibs28/MLA-app.git
 ```
 cd MLA-app/backend/analytics
+
 
 Start MongoDB with Docker
 ```
