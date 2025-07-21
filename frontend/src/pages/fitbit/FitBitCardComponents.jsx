@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, CardContent, Divider, Typography } from "@mui/material";
-import { AccessTime, Bedtime, Timelapse, Today } from "@mui/icons-material";
-import { formatDurationFromMs } from "../../consts/dateFormats";
+import { Bedtime, Timelapse, Today } from "@mui/icons-material";
+import { formatMinutes } from "../../consts/dateFormats";
 
 export const SectionTitle = ({ title }) => {
   return (
@@ -54,25 +54,9 @@ export const LastNightSleepCardContent = ({ lastNight }) => {
         <CardHeaderWithIcon icon={Bedtime} title="Last Night’s Sleep" />
         {lastNight ? (
           <>
-            <Box sx={{ mb: 1 }}>
-              <AccessTime sx={{ fontSize: 20, mr: 1 }} />
-              <strong>Start:</strong>{" "}
-              {new Date(lastNight.startTime).toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
-            </Box>
-            <Box sx={{ mb: 1 }}>
-              <AccessTime sx={{ fontSize: 20, mr: 1 }} />
-              <strong>End:</strong>{" "}
-              {new Date(lastNight.endTime).toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
-            </Box>
             <Box>
               <Timelapse sx={{ fontSize: 20, mr: 1 }} />
-              <strong>Duration:</strong> {formatDurationFromMs(lastNight.duration)}
+              <strong>Duration:</strong> {formatMinutes(lastNight.duration)}
             </Box>
           </>
         ) : (

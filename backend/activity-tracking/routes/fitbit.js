@@ -122,9 +122,7 @@ router.get("/sleep", async (req, res) => {
       Array.isArray(sleepResponse.data.sleep) && sleepResponse.data.sleep.length
         ? sleepResponse.data.sleep.map((entry) => ({
             dateOfSleep: entry.dateOfSleep,
-            duration: entry.duration,
-            startTime: entry.startTime,
-            endTime: entry.endTime,
+            duration: entry.minutesAsleep,
           }))
         : [];
 

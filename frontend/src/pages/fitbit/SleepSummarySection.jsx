@@ -1,7 +1,7 @@
 import React from "react";
 import { Card, Grid, Box } from "@mui/material";
 import { isYesterday } from "date-fns";
-import { formatDurationFromMs } from "../../consts/dateFormats";
+import { formatMinutes } from "../../consts/dateFormats";
 import {
   LastNightSleepCardContent,
   SectionTitle,
@@ -20,11 +20,11 @@ const SleepSummarySection = ({ sleepData }) => {
 
   const lastNight = sortedSleepData.length ? findLastNight(sortedSleepData) : null;
 
-  const averageMs = sortedSleepData.length
+  const averageMinutes = sortedSleepData.length
     ? sortedSleepData.reduce((acc, entry) => acc + entry.duration, 0) / sortedSleepData.length
     : null;
 
-  const weeklyAverage = averageMs !== null ? formatDurationFromMs(averageMs) : null;
+  const weeklyAverage = averageMinutes !== null ? formatMinutes(averageMinutes) : null;
 
   return (
     <Box>
