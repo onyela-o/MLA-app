@@ -8,7 +8,16 @@ import {
   BottomNavigationAction,
   Box,
 } from "@mui/material";
-import { TravelExplore, FitnessCenter, LockReset, BarChart, Book, Person, Logout } from "@mui/icons-material";
+import {
+  TravelExplore,
+  FitnessCenter,
+  LockReset,
+  BarChart,
+  Book,
+  Person,
+  Logout,
+  Watch,
+} from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "styled-components";
 
@@ -29,6 +38,9 @@ const Navbar = ({ onLogout, isMobile }) => {
         break;
       case "Journal":
         navigate("/journal");
+        break;
+      case "FitBit":
+        navigate("/fitbit");
         break;
       case "ChangePassword":
         navigate("/changePassword");
@@ -61,6 +73,7 @@ const Navbar = ({ onLogout, isMobile }) => {
             { label: "Track", icon: <FitnessCenter />, route: "TrackExercise" },
             { label: "Stats", icon: <BarChart />, route: "Statistics" },
             { label: "Journal", icon: <Book />, route: "Journal" },
+            { label: "FitBit", icon: <Watch />, route: "FitBit" },
             { label: "Find Activities", icon: <TravelExplore />, route: "ActivityFinder" },
             { label: "Profile", icon: <Person />, route: "Profile" },
             { label: "Change Password", icon: <LockReset />, route: "ChangePassword" },
@@ -95,6 +108,7 @@ const Navbar = ({ onLogout, isMobile }) => {
           { label: "Track", icon: <FitnessCenter />, route: "TrackExercise" },
           { label: "Stats", icon: <BarChart />, route: "Statistics" },
           { label: "Journal", icon: <Book />, route: "Journal" },
+          { label: "FitBit", icon: <Watch />, route: "FitBit" },
           { label: "Find Activities", icon: <TravelExplore />, route: "ActivityFinder" },
           { label: "Profile", icon: <Person />, route: "Profile" },
           { label: "Change Password", icon: <LockReset />, route: "ChangePassword" },
