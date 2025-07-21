@@ -77,7 +77,7 @@ const Signup = ({ onSignup }) => {
         </Button>
       </Form>
 
-      <GoogleAuthButton onClick={handleGoogleSignup} />
+      <GoogleAuthButton mode="signup" onClick={handleGoogleSignup} />
 
       <p className="mt-3 text-center">
         Already have an account? <Link to="/login">Login</Link>
