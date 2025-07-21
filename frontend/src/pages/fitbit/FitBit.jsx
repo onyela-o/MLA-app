@@ -10,6 +10,8 @@ import { gridContainerStyles } from "./FitBit.styles";
 import { getReadableDate } from "../../consts/dateFormats";
 
 const FitBit = () => {
+  // TODO: At present this component does not use any custom hooks, and if I had longer, I would refactor it to use them for better separation of concerns.
+  // This would make the component cleaner and easier to test.
   const location = useLocation();
   const navigate = useNavigate();
   const [status, setStatus] = useState("awaiting_connection");
