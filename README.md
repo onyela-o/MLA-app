@@ -1,35 +1,43 @@
-# MLA Fitness App
+# Paceful
 
-A simple and interactive fitness tracking application built with multiple microservices and programming languages. This application allows users to track their exercises and monitor their progress over time.
+[![Build Status](https://github.com/hibs28/MLA-app/actions/workflows/update-auth-readme.yml/badge.svg)](https://github.com/hibs28/MLA-app/actions/workflows/update-auth-readme.yml)
+![Java](https://img.shields.io/badge/java-21-red?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.0-blue.svg?logo=spring&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
 
-The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, React, Node.js), the Analytics service uses Python/FastAPI and the Authentication Microservice using Java.
+**Last Updated Commit:** `[automatically updated commit hash]`
+**Version:** `[automatically updated version]`
 
-![Screenshot](screenshots/frontpage.png)  
+[Project Documentation Link](https://www.notion.so/Fitness-Tracker-App-1d7cb210c05880aba968f5f8c0e817f7?source=copy_link)
 
-### Project Setup Instructions
+The system is designed to be a simple and user-friendly fitness tracker application. It will allow users to track their workouts, set goals, and monitor their progress.
 
-- One fork per group: Before you begin, one member of your group should fork this repository.
-- Each group member should clone the forked version of the repository to their local environment or GitHub Codespace.
-- All project work should be done in your group's fork.
+## System Overview
 
-### Current Features
+![System Overview Design](screenshots/SOA_V1.jpg)
 
-- User registration for personalized tracking
-- Log various types of exercises with descriptions, duration, and date
-- See weekly and overall statistics
-- Interactive UI with Material-UI components
-- Real-time data persistence with MongoDB
+This diagram outlines the architecture of the Fitness Tracker App. Users interact with the system through **Client** applications, including a **Website** and a **Mobile App**. All client requests are routed through an **API Gateway**, which integrates with **Firebase** for OAuth token verification.
 
-### Prerequisites
+The core of the system is comprised of several **Backend Services**. An **Auth Service** handles authentication. For authenticated users, dedicated services manage different functionalities: a **Profile Service**, **Image Service** (which integrates with **Cloudinary** for cloud storage), **Activity Finder**, **Analytics Service**, and **Activity Tracker**.
+
+These backend services interact with various **Databases**: NoSQL databases are used for the Auth, Profile, Image, and Analytics services, while a SQL (Postgres) database is used for the Activity Finder. The system also leverages **External APIs** such as **Google Maps** (for the Activity Finder) and the **Fitbit API** (likely for the Activity Tracker).
+
+> **Note:** For detailed information on each service, please refer to their individual README files linked in the "Running Locally in Github Codespaces" section.
+
+---
+## Current Features
+
+## Prerequisites
 
 - Node.js
 - MongoDB
 - npm or yarn
 - Python FastAPI
-- Java 8
-(all already installed in the devcontainer)
+- Java 21
+- Gradle
+- Spring Boot 3.2.0
 
-## Development in Github Codespaces
+## Running Locally in Github Codespaces
 
 #### Starting a new Devcontainer
 
@@ -74,101 +82,27 @@ Gradle 4.4.1
 Done checking installations.
 ```
 
-if you're missing any version, please contact your course administrator. 
-
 
 ### Building entire project with Docker (+ starting containers up)
-```sh
+```bash
 docker-compose up --build
 ```
 
 ### Start existing containers (no rebuild of images)
-```sh
+```bash
 docker-compose up
 ```
 
 #### Spinning up a single service
-```sh
-docker-compose up [servicename]
-```
+Please refer to the individual service documentation for how to start it.
+- [Activity Finder Service](./backend/activityfinder/README.md)
+- [Activity Tracking Service](./backend/activity-tracker/README.md)
+- [Analytics Service](./backend/analytics/README.md)
+- [Image Service](./backend/imageservice/README.md)
+- [Frontend Service](./backend/frontend/README.md)
+- [Nginx Service](./backend/nginx/README.md)
+- [Profile Service](./backend/profileservice/README.md)
 
-#### Shutting down a service
-```sh
-docker-compose down [servicename]
-```
-
-
-## Development without using Docker-Compose
-
-#### Running Node.js Activity Tracker
-
-```sh
-cd activity-tracking
-npm install
-nodemon server
-```
-
-#### Running FastAPI application
-```sh
-cd analytics
-uvicorn app:app --reload
-
-#### Running Java application
-```sh
-cd authservice
-./gradlew clean build
-./gradlew bootRun
-```
-
-#### Start the Frontend 
-
-```sh
-cd frontend
-npm install
-npm start
-```
-
-#### spin up MongoDB without docker-compose:
-```
-docker run --name mongodb -d -p 27017:27017 -v mongodbdata:/data/db mongo:latest
-```
-
-### Connect to MongoDB
-
-```
-mongosh -u root -p cfgmla23 --authenticationDatabase admin --host localhost --port 27017
-```
-
-show registered activities:
-```
-db.exercises.find()
-```
-
-show registered users:
-```
-db.users.find()
-```
-
-### Check Test Coverage - Backend
-Currently the required threshold for test coverage is 70%.
-To check for authservice
-
-```bash
-./gradlew checkInstructionCoverage
-```
-
-**Example Output:**
-
-```
-🔍 Instruction Coverage: 65.43%
-⚠️ Coverage below threshold! Current coverage: 65.43%. Minimum required: 70%.
-```
-
-If the coverage is sufficient, you will see something like:
-
-```
-🔍 Instruction Coverage: 75.00%
-```
 
 
 ## Deployment
