@@ -37,22 +37,20 @@ const StreakCards = ({ streakSummary }) => {
   ];
 
   return (
-    <>
-      <StreaksData>
-        {cardData.map((data, index) => (
-          <StreakCard key={index}>
-            <CardContent sx={{ padding: 1.5 }}>
-              <Typography variant="subtitle1" fontWeight="bold">
-                {data.label}
-              </Typography>
-              <Typography variant="h6" fontWeight="bold" textAlign="center">
-                {data.value}
-              </Typography>
-            </CardContent>
-          </StreakCard>
-        ))}
-      </StreaksData>
-    </>
+    <StreaksData>
+      {cardData.map((data, index) => (
+        <StreakCard key={index}>
+          <CardContent sx={{ padding: 1.5 }}>
+            <Typography variant="subtitle1" fontWeight="bold">
+              {data.label}
+            </Typography>
+            <Typography variant="h6" fontWeight="bold" textAlign="center">
+              {data.value}
+            </Typography>
+          </CardContent>
+        </StreakCard>
+      ))}
+    </StreaksData>
   );
 };
 
