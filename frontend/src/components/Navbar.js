@@ -14,7 +14,6 @@ import {
   LockReset,
   BarChart,
   Book,
-  Person,
   Logout,
   Watch,
 } from "@mui/icons-material";
