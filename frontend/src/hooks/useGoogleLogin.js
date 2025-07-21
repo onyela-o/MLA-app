@@ -28,7 +28,7 @@ export function useGoogleLogin() {
       }
     } catch (err) {
       await auth.signOut();
-      if (err.response?.status == 404) {
+      if (err.response?.status === 404) {
         console.warn("[GoogleLogin] Backend responded with error status:", err.response.status);
         return { error: "Your account isn't registered. Please sign-up first." };
       } else {
