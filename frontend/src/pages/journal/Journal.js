@@ -29,6 +29,7 @@ import {
 import { useJournalDateRange } from "../../hooks/useJournalDateRange";
 import { useExerciseEntries } from "../../hooks/useExerciseEntries";
 import { useVoiceExerciseInput } from "../../hooks/useVoiceExerciseInput";
+import ActionChip from "./ActionChip";
 
 const Journal = ({ currentUser }) => {
   const theme = useTheme();
@@ -140,18 +141,11 @@ const Journal = ({ currentUser }) => {
                       />
                     </VoiceInputGroup>
                     <Box sx={ActionIconBoxStyles}>
-                      <Chip
+                      <ActionChip
                         label={updateLoading ? "Saving..." : "Save"}
                         icon={<SaveIcon />}
                         onClick={() => save(index)}
-                        size="small"
-                        sx={{
-                          height: 24,
-                          fontSize: "0.75rem",
-                          "&:hover": {
-                            backgroundColor: "#88E788", // light green for hover effect
-                          },
-                        }}
+                        hoverColor="#88E788" // light green
                         disabled={updateLoading}
                       />
                     </Box>
@@ -169,33 +163,20 @@ const Journal = ({ currentUser }) => {
                       </div>
                     )}
                     <Box sx={ActionIconBoxStyles}>
-                      <Chip
+                      <ActionChip
                         label="Edit"
                         icon={<EditIcon />}
                         onClick={() => toggleEdit(index)}
-                        size="small"
-                        sx={{
-                          height: 24,
-                          fontSize: "0.75rem",
-                          "&:hover": {
-                            backgroundColor: "#90D5FF", // light blue for hover effect
-                          },
-                        }}
+                        hoverColor="#87CEEB" // light blue
+                        disabled={updateLoading}
                       />
 
-                      <Chip
+                      <ActionChip
                         label="Delete"
                         icon={<DeleteIcon />}
                         onClick={() => handleDelete(index)}
-                        size="small"
+                        hoverColor="#cc0000" // red
                         disabled={deleteLoading}
-                        sx={{
-                          height: 24,
-                          fontSize: "0.75rem",
-                          "&:hover": {
-                            backgroundColor: "#cc0000", // red for hover effect
-                          },
-                        }}
                       />
                     </Box>
                   </>
