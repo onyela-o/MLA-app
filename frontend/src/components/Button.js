@@ -18,7 +18,8 @@ const Button = styled(({ outlined, type, size = "medium", ...rest }) => (
     border-radius: 6px;
     box-shadow: none;
 
-    color: ${({ outlined, theme }) => (outlined ? theme.colors.text : theme.colors.background)};
+    color: ${({ outlined, theme }) =>
+      outlined ? theme.colors.text : theme.colors.buttonBackground};
     background-color: ${({ outlined, theme }) => (outlined ? "transparent" : theme.colors.text)};
     border: 1px solid ${({ theme }) => theme.colors.text};
 

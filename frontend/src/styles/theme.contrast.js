@@ -39,7 +39,7 @@ export const contrastTheme = {
       "#A66E00", // Darker Peach (high contrast)
       "#27418F", // Dark Blue
       "#207B8C", // Dark Teal
-      "#BFA83A", // Mustard Yellow
+      "#CCA64F", // Darker Yellow
       "#2B703E", // Dark Green
       "#A33939", // Deep Rose
       "#3449A9", // Strong Blue
