@@ -1,14 +1,19 @@
 import { defaultTheme } from "./theme.default";
+
 export const contrastTheme = {
   ...defaultTheme,
   colors: {
+    ...defaultTheme.colors, // ensure fallback to any missing keys
     primary: "#0072B2", // blue
     primaryHover: "#005A9C",
     background: "#FFFFFF",
     cardBackground: "#FFFFFF",
-    buttonBackground: "#E69F00", // mustard
     surface: "#F7F7F7",
     text: "#000000",
+    buttonBackground: "#E69F00", // mustard
+    buttonText: "#000000", // black
+    buttonBackgroundHover: "#C28800", // darker mustard
+    buttonTextHover: "#000000", // black
     success: "#009E73", // teal
     muted: "#666666",
     coral: "#E69F00", // mustard

@@ -3,6 +3,7 @@ import { defaultTheme } from "./theme.default";
 export const darkTheme = {
   ...defaultTheme,
   colors: {
+    ...defaultTheme.colors,
     primary: "#F54996",
     primaryHover: "#D12978",
     background: "#0A0A23",
@@ -10,6 +11,9 @@ export const darkTheme = {
     surface: "#1B1464",
     text: "#FFFFFF",
     buttonBackground: "#D773A2", // Lighter pink
+    buttonText: "#0A0A23", // Dark text
+    buttonBackgroundHover: "#C35F90", // Slightly darker than base
+    buttonTextHover: "#0A0A23", // Keeps contrast on hover
     success: "#4CAF50",
     muted: "#8A8AFF",
     coral: "#ff3d6a",
