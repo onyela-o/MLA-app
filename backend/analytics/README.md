@@ -42,7 +42,7 @@ It uses:
 
 ##  Folder Structure
 
-Folder Structure
+```
 
 analytics/
 ├── app.py # FastAPI entry point
@@ -54,9 +54,7 @@ analytics/
 ├── tests/
 │ └── test_*.py # Unit tests
 
-yaml
-Copy
-Edit
+```
 
 ---
 
@@ -83,41 +81,39 @@ pandas
 freezegun
 
 python-dotenv
+```
 
-Running the Application
+
+## Running the Application
+
 Clone the Repo
-bash
-Copy
-Edit
+```
 git clone https://github.com/hibs28/MLA-app.git
+```
 cd MLA-app/backend/analytics
+
 Start MongoDB with Docker
-bash
-Copy
-Edit
+```
 docker run --name mongodb -d -p 27017:27017 -v mongodbdata:/data/db mongo:latest
+```
 Set up .env
 Create a .env file:
 
-env
-Copy
-Edit
+```
 MONGO_URI=mongodb://localhost:27017
 MONGO_DB=mla
-Start the Analytics Service
-bash
-Copy
-Edit
+```
+
+## Start the Analytics Service
+```
 uvicorn analytics.app:app --reload --port 6000
+```
 Visit GraphQL UI: http://localhost:6000/graphql
 
-Available GraphQL Queries
+## Available GraphQL Queries
 exercises
 Get all exercise entries.
-
-graphql
-Copy
-Edit
+```
 query {
   exercises {
     username
@@ -148,32 +144,30 @@ longestStreak
 currentStreak
 
 lastDateInStreak
+```
 
-Running Tests
-Make sure your test dependencies are installed:
+## Running Tests
+Ensure the test dependencies are installed:
 
-bash
-Copy
-Edit
+```
 pip install -r requirements.txt
+```
 Then run:
 
-bash
-Copy
-Edit
+```
 PYTHONPATH=src pytest src/analytics/tests
+```
 Example: Streak Output
-json
-Copy
-Edit
+```
 {
   "totalDays": 7,
   "longestStreak": 4,
   "currentStreak": 2,
   "lastDateInStreak": "2025-07-19T00:00:00"
 }
+```
 
-Development Tips
+## Development Tips
 All date formats use YYYY-MM-DD
 
 Customize streak logic in utils/streaks.py
