@@ -18,6 +18,9 @@ export const ContrastContainer = styled(FloatingContainer)`
   top: 140px;
 `;
 
+export const ModeContainer = styled(FloatingContainer)`
+  top: 200px;
+`;
 export const ZoomButton = styled.button`
   background: #b57edc;
   color: #fff;
@@ -38,7 +41,7 @@ export const ZoomText = styled.span`
   color: #333;
 `;
 
-export const ToggleButton = styled.button`
+export const HighContrastToggleButton = styled.button`
   background-color: ${({ theme }) => theme.colors.primary};
   color: ${({ theme }) => theme.colors.background};
   border: none;

@@ -4,6 +4,7 @@ import { createAuthenticatedApi } from "../api/createAuthenticatedApi";
 export function useApiRequest(configBuilder, apiInstance = createAuthenticatedApi()) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [response, setResponse] = useState(null);
 
   const request = useCallback(
     async (...args) => {
@@ -20,7 +21,7 @@ export function useApiRequest(configBuilder, apiInstance = createAuthenticatedAp
 
         const { method = "get", url, data, params, headers } = config;
 
-        const response = await apiInstance.request({
+        const apiResponse = await apiInstance.request({
           method,
           url,
           data,
@@ -28,7 +29,8 @@ export function useApiRequest(configBuilder, apiInstance = createAuthenticatedAp
           headers,
         });
 
-        return response.data;
+        setResponse(apiResponse.data);
+        return apiResponse.data;
       } catch (err) {
         setError(err);
         return null;
@@ -39,5 +41,5 @@ export function useApiRequest(configBuilder, apiInstance = createAuthenticatedAp
     [configBuilder, apiInstance]
   );
 
-  return { request, loading, error };
+  return { request, response, loading, error };
 }

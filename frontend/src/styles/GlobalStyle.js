@@ -43,7 +43,7 @@ export const GlobalStyle = createGlobalStyle`
     text-align: center;
     padding: 10px;
     font-size: 12px;
-    color: lightgrey;
+    color: #FFFFFF;
     position: relative;
     bottom: 0;
     width: 100%;

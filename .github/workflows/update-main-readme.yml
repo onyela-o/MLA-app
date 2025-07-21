@@ -1,0 +1,47 @@
+name: Update Auth Service README
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/update-main-readme.yml' # Trigger if this workflow changes
+      - '!README.md' # Don't trigger if only this README changes (bot update)
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Get latest commit hash
+        id: get_commit
+        run: echo "COMMIT_HASH=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Get version from Auth Service's build.gradle.kts
+        id: get_version
+        run: |
+          # Note the specific path for auth-service's build.gradle.kts
+          AUTH_SERVICE_GRADLE_PATH="backend/auth-service/build.gradle.kts"
+          PROJECT_VERSION=$(grep 'version =' "$AUTH_SERVICE_GRADLE_PATH" | head -n 1 | sed 's/.*"\(.*\)"/\1/')
+          echo "PROJECT_VERSION=$PROJECT_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Update Auth Service README.md
+        run: |
+          # Note the specific path for auth-service's README.md
+          AUTH_SERVICE_README_PATH="backend/auth-service/README.md"
+          sed -i "s|Last Updated Commit: \`.*\`|Last Updated Commit: \`${{ steps.get_commit.outputs.COMMIT_HASH }}\`|" "$AUTH_SERVICE_README_PATH"
+          sed -i "s|Version: \`.*\`|Version: \`${{ steps.get_version.outputs.PROJECT_VERSION }}\`|" "$AUTH_SERVICE_README_PATH"
+
+      - name: Commit and push changes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Docs: Auto-update Auth Service README"
+          file_pattern: backend/auth-service/README.md # Specify the file pattern
+          commit_user_name: 'github-actions[bot]'
+          commit_user_email: 'github-actions[bot]@users.noreply.github.com'
+          commit_author: 'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'

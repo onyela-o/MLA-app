@@ -2,11 +2,9 @@
   "[python]": {
     "editor.defaultFormatter": "ms-python.autopep8"
   },
-  "[java]": {
-  "editor.defaultFormatter": "redhat.java",
-  "editor.formatOnSave": true
-  },
   "python.formatting.provider": "none",
-  "cSpell.words": ["jsonify", "profileservice"],
+  "cSpell.words": [
+    "jsonify"
+  ],
   "java.compile.nullAnalysis.mode": "automatic"
 }

@@ -8,7 +8,15 @@ import {
   BottomNavigationAction,
   Box,
 } from "@mui/material";
-import { TravelExplore, FitnessCenter, LockReset, BarChart, Book, Person, Logout } from "@mui/icons-material";
+import {
+  TravelExplore,
+  FitnessCenter,
+  LockReset,
+  BarChart,
+  Book,
+  Logout,
+  Watch,
+} from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "styled-components";
 
@@ -18,6 +26,8 @@ const Navbar = ({ onLogout, isMobile }) => {
 
   const iconColor = theme.colors.text;
   const fontFamily = theme.fonts.base;
+  const backgroundColor = theme.colors.background;
+  const surfaceColor = theme.colors.surface;
 
   const onNavigate = (route) => {
     switch (route) {
@@ -30,11 +40,11 @@ const Navbar = ({ onLogout, isMobile }) => {
       case "Journal":
         navigate("/journal");
         break;
+      case "FitBit":
+        navigate("/fitbit");
+        break;
       case "ChangePassword":
         navigate("/changePassword");
-        break;
-      case "Profile":
-        navigate("/myProfile");
         break;
       case "ActivityFinder":
         navigate("/activityfinder");
@@ -56,13 +66,13 @@ const Navbar = ({ onLogout, isMobile }) => {
           zIndex: 1201,
         }}
       >
-        <BottomNavigation showLabels>
+        <BottomNavigation showLabels sx={{ backgroundColor: surfaceColor }}>
           {[
             { label: "Track", icon: <FitnessCenter />, route: "TrackExercise" },
             { label: "Stats", icon: <BarChart />, route: "Statistics" },
             { label: "Journal", icon: <Book />, route: "Journal" },
+            { label: "FitBit", icon: <Watch />, route: "FitBit" },
             { label: "Find Activities", icon: <TravelExplore />, route: "ActivityFinder" },
-            { label: "Profile", icon: <Person />, route: "Profile" },
             { label: "Change Password", icon: <LockReset />, route: "ChangePassword" },
             { label: "Logout", icon: <Logout />, route: "Logout" },
           ].map(({ label, icon, route }) => (
@@ -71,7 +81,7 @@ const Navbar = ({ onLogout, isMobile }) => {
               label={label}
               icon={React.cloneElement(icon, { htmlColor: iconColor })}
               onClick={route === "Logout" ? onLogout : () => onNavigate(route)}
-              sx={{ fontFamily }}
+              ssx={{ fontFamily, color: iconColor }}
             />
           ))}
         </BottomNavigation>
@@ -86,7 +96,7 @@ const Navbar = ({ onLogout, isMobile }) => {
       sx={{
         top: 0,
         bottom: "auto",
-        backgroundColor: "#fff",
+        backgroundColor: backgroundColor,
         boxShadow: "0 0 8px rgba(0,0,0,0.1)",
       }}
     >
@@ -95,8 +105,8 @@ const Navbar = ({ onLogout, isMobile }) => {
           { label: "Track", icon: <FitnessCenter />, route: "TrackExercise" },
           { label: "Stats", icon: <BarChart />, route: "Statistics" },
           { label: "Journal", icon: <Book />, route: "Journal" },
+          { label: "FitBit", icon: <Watch />, route: "FitBit" },
           { label: "Find Activities", icon: <TravelExplore />, route: "ActivityFinder" },
-          { label: "Profile", icon: <Person />, route: "Profile" },
           { label: "Change Password", icon: <LockReset />, route: "ChangePassword" },
           { label: "Logout", icon: <Logout />, route: "Logout" },
         ].map(({ label, icon, route }) => (

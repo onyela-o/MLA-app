@@ -1,1 +1,1 @@
-rootProject.name = "mla-profile"
+rootProject.name = "mla-app"
