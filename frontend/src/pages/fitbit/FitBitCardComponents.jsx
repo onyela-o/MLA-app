@@ -2,6 +2,7 @@ import React from "react";
 import { Box, CardContent, Divider, Typography } from "@mui/material";
 import { Bedtime, Timelapse, Today } from "@mui/icons-material";
 import { formatMinutes } from "../../consts/dateFormats";
+import { useTheme } from "styled-components";
 
 export const SectionTitle = ({ title }) => {
   return (
@@ -24,8 +25,10 @@ export const CardHeaderWithIcon = ({ icon: Icon, title }) => {
 };
 
 export const NoDataMessage = ({ message }) => {
+  const theme = useTheme();
+
   return (
-    <Typography variant="body2" color="text.secondary">
+    <Typography variant="body2" sx={{ color: theme.colors.text }}>
       {message}
     </Typography>
   );

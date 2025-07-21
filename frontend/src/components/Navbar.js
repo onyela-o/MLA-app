@@ -27,6 +27,8 @@ const Navbar = ({ onLogout, isMobile }) => {
 
   const iconColor = theme.colors.text;
   const fontFamily = theme.fonts.base;
+  const backgroundColor = theme.colors.background;
+  const surfaceColor = theme.colors.surface;
 
   const onNavigate = (route) => {
     switch (route) {
@@ -65,7 +67,7 @@ const Navbar = ({ onLogout, isMobile }) => {
           zIndex: 1201,
         }}
       >
-        <BottomNavigation showLabels>
+        <BottomNavigation showLabels sx={{ backgroundColor: surfaceColor }}>
           {[
             { label: "Track", icon: <FitnessCenter />, route: "TrackExercise" },
             { label: "Stats", icon: <BarChart />, route: "Statistics" },
@@ -80,7 +82,7 @@ const Navbar = ({ onLogout, isMobile }) => {
               label={label}
               icon={React.cloneElement(icon, { htmlColor: iconColor })}
               onClick={route === "Logout" ? onLogout : () => onNavigate(route)}
-              sx={{ fontFamily }}
+              ssx={{ fontFamily, color: iconColor }}
             />
           ))}
         </BottomNavigation>
@@ -95,7 +97,7 @@ const Navbar = ({ onLogout, isMobile }) => {
       sx={{
         top: 0,
         bottom: "auto",
-        backgroundColor: "#fff",
+        backgroundColor: backgroundColor,
         boxShadow: "0 0 8px rgba(0,0,0,0.1)",
       }}
     >
