@@ -5,9 +5,6 @@
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.0-blue.svg?logo=spring&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
 
-**Last Updated Commit:** `[automatically updated commit hash]`
-**Version:** `[automatically updated version]`
-
 [Project Documentation Link](https://www.notion.so/Fitness-Tracker-App-1d7cb210c05880aba968f5f8c0e817f7?source=copy_link)
 
 The system is designed to be a simple and user-friendly fitness tracker application. It will allow users to track their workouts, set goals, and monitor their progress.
