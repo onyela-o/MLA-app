@@ -39,14 +39,56 @@ cp .env.example .env
 You'll need to fill in your Fitbit credentials such as `CLIENT_ID`, `CLIENT_SECRET`. These can be found in GCP Secret Manager or you can message Onyela.
 
 3. **Start the service**  
-   Start the server using your chosen method (e.g. locally or via Docker).  
-   If running in Docker, remember: the service does not auto-reload. Restart the container if you make code changes.
+   Start the server using Docker.  
+   Remember: the service does not auto-reload. Restart the container if you make code changes.
 
 ```
 docker restart mla-app-activity-tracking-1
 ```
 
 That’s it — the service should now be ready to use.
+
+4. **To run tests**
+
+### ✅ Available Scripts
+
+Here are the main commands you can run during development:
+
+- **Run unit tests with Jest**
+
+  ```bash
+  npm run test
+  ```
+
+- **Open Cypress test runner**
+
+  ```bash
+  npm run cy:open
+  ```
+
+- **Run Cypress tests headlessly**
+
+  ```bash
+  npm run cy:run
+  ```
+
+- **Run BDD tests using Cucumber.js**
+
+  ```bash
+  npm run bdd
+  ```
+
+- **Format all files with Prettier**
+
+  ```bash
+  npm run format
+  ```
+
+- **Check if files are correctly formatted**
+
+  ```bash
+  npm run format:check
+  ```
 
 ---
 
