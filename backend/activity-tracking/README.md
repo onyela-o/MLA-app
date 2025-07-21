@@ -6,11 +6,9 @@ It enables users to add, edit, delete and fetch exercises as well as connecting 
 Recording of this functionality from the front-end is below:
 
 <video width="640" height="360" controls>
-  <source src="../../frontend/public/activity-tracking-demo2.mp4" type="video/mp4">
+  <source src="./activity-tracking-demo.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
-
-🎥 [Click here to watch the video](.activity-tracking-demo.mp4)
 
 ---
 
@@ -52,6 +50,10 @@ That’s it — the service should now be ready to use.
 
 4. **To run tests**
 
+### ✅ Available Scripts
+
+Here are the main commands you can run during development:
+
 - **Run unit tests with Jest**
 
   ```bash
@@ -75,8 +77,6 @@ That’s it — the service should now be ready to use.
   ```bash
   npm run bdd
   ```
-
-5. ** To run Prettier **
 
 - **Format all files with Prettier**
 
