@@ -47,9 +47,6 @@ const Navbar = ({ onLogout, isMobile }) => {
       case "ChangePassword":
         navigate("/changePassword");
         break;
-      case "Profile":
-        navigate("/myProfile");
-        break;
       case "ActivityFinder":
         navigate("/activityfinder");
         break;
@@ -77,7 +74,6 @@ const Navbar = ({ onLogout, isMobile }) => {
             { label: "Journal", icon: <Book />, route: "Journal" },
             { label: "FitBit", icon: <Watch />, route: "FitBit" },
             { label: "Find Activities", icon: <TravelExplore />, route: "ActivityFinder" },
-            { label: "Profile", icon: <Person />, route: "Profile" },
             { label: "Change Password", icon: <LockReset />, route: "ChangePassword" },
             { label: "Logout", icon: <Logout />, route: "Logout" },
           ].map(({ label, icon, route }) => (
@@ -112,7 +108,6 @@ const Navbar = ({ onLogout, isMobile }) => {
           { label: "Journal", icon: <Book />, route: "Journal" },
           { label: "FitBit", icon: <Watch />, route: "FitBit" },
           { label: "Find Activities", icon: <TravelExplore />, route: "ActivityFinder" },
-          { label: "Profile", icon: <Person />, route: "Profile" },
           { label: "Change Password", icon: <LockReset />, route: "ChangePassword" },
           { label: "Logout", icon: <Logout />, route: "Logout" },
         ].map(({ label, icon, route }) => (

@@ -2,13 +2,13 @@ import React, { useMemo } from "react";
 import { BrowserRouter as Router } from "react-router-dom";
 import AppRoutes from "./routes/AppRoutes";
 import { auth } from "./firebase";
-import { useAuth } from "./context/AuthContext";
+import { useAuthState } from "./hooks/useAuthState";
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import { makeMuiTheme } from "./styles/muiTheme";
 import { defaultTheme } from "./styles/theme";
 
 function App() {
-  const { firebaseUser, loading } = useAuth();
+  const { user, loading } = useAuthState();
   const muiTheme = useMemo(() => makeMuiTheme(defaultTheme), []);
 
   if (loading) return <div style={{ textAlign: "center", marginTop: "4rem" }}>Loading...</div>;
@@ -18,8 +18,8 @@ function App() {
       <CssBaseline />
       <Router>
         <AppRoutes
-          isLoggedIn={!!firebaseUser}
-          currentUser={firebaseUser?.email || ""}
+          isLoggedIn={!!user}
+          currentUser={user?.email || ""}
           onLogin={() => {}}
           onLogout={() => auth.signOut()}
         />
