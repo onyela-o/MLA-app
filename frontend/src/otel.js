@@ -31,8 +31,7 @@ registerInstrumentations({
   tracerProvider: provider,
 });
 
-// could export a tracer
-//export const tracer = provider.getTracer('react-app');
+
 
 
 
