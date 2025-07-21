@@ -124,7 +124,7 @@ query {
   }
 }
 
-*userStats(username: String):* aggregated duration by exercise type for a user.
+**userStats(username: String):** aggregated duration by exercise type for a user.
 
 *usersStats:* aggregated stats for all users, grouped by exercise type.
 
