@@ -25,7 +25,7 @@ const Button = styled(({ outlined, type, size = "medium", ...rest }) => (
 
     &:hover {
       background-color: ${({ outlined, theme }) =>
-        outlined ? theme.colors.text : theme.colors.primaryHover};
+        outlined ? theme.colors.buttonBackground : theme.colors.primaryHover};
       color: #fff;
       border-color: ${({ theme }) => theme.colors.text};
     }
