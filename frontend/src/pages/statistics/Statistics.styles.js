@@ -124,3 +124,15 @@ export const StreakCard = styled.div`
   padding: 1rem;
   text-align: center;
 `;
+
+export const MascotImage = styled.img`
+  width: 200px;
+  height: auto;
+  max-width: 100%;
+  display: block;
+  margin: 1rem auto;
+
+  @media (max-width: 600px) {
+    width: 150px;
+  }
+`;

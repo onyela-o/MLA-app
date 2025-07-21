@@ -4,6 +4,8 @@ import { StreaksData, StreakCard } from "./Statistics.styles";
 import { useStreaksStats } from "../../hooks/useStreaksStats";
 import { isToday, isYesterday } from "date-fns";
 
+import { BadgesContainer } from "./Badges";
+
 const EncouragingMessage = ({ lastDateInStreak }) => {
   const isTodayIncludedInStreak = isToday(new Date(lastDateInStreak ?? ""));
   const isYesterdayIncludedInStreak = isYesterday(new Date(lastDateInStreak ?? ""));
@@ -35,20 +37,22 @@ const StreakCards = ({ streakSummary }) => {
   ];
 
   return (
-    <StreaksData>
-      {cardData.map((data, index) => (
-        <StreakCard key={index}>
-          <CardContent sx={{ padding: 1.5 }}>
-            <Typography variant="subtitle1" fontWeight="bold">
-              {data.label}
-            </Typography>
-            <Typography variant="h6" fontWeight="bold" textAlign="center">
-              {data.value}
-            </Typography>
-          </CardContent>
-        </StreakCard>
-      ))}
-    </StreaksData>
+    <>
+      <StreaksData>
+        {cardData.map((data, index) => (
+          <StreakCard key={index}>
+            <CardContent sx={{ padding: 1.5 }}>
+              <Typography variant="subtitle1" fontWeight="bold">
+                {data.label}
+              </Typography>
+              <Typography variant="h6" fontWeight="bold" textAlign="center">
+                {data.value}
+              </Typography>
+            </CardContent>
+          </StreakCard>
+        ))}
+      </StreaksData>
+    </>
   );
 };
 
@@ -68,6 +72,8 @@ export const Streaks = ({ currentUser }) => {
       <h2>Workout Streaks</h2>
       {streakData && <EncouragingMessage lastDateInStreak={streakData.lastDateInStreak} />}
       {streakData ? <StreakCards streakSummary={streakData} /> : <p>No data available</p>}
+      <h2>Badges</h2>
+      {streakData && <BadgesContainer currentStreak={streakData.currentStreak} />}
     </div>
   );
 };
