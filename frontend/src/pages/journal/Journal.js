@@ -152,8 +152,13 @@ const Journal = ({ currentUser }) => {
                         icon={<SaveIcon />}
                         onClick={() => save(index)}
                         size="small"
-                        variant="outlined"
-                        sx={{ height: 24, fontSize: "0.75rem" }}
+                        sx={{
+                          height: 24,
+                          fontSize: "0.75rem",
+                          "&:hover": {
+                            backgroundColor: "#88E788", // light green for hover effect
+                          },
+                        }}
                         disabled={updateLoading}
                       />
                     </Box>
@@ -186,8 +191,13 @@ const Journal = ({ currentUser }) => {
                         icon={<EditIcon />}
                         onClick={() => toggleEdit(index)}
                         size="small"
-                        variant="outlined"
-                        sx={{ height: 24, fontSize: "0.75rem" }}
+                        sx={{
+                          height: 24,
+                          fontSize: "0.75rem",
+                          "&:hover": {
+                            backgroundColor: "#90D5FF", // light blue for hover effect
+                          },
+                        }}
                       />
 
                       <Chip
@@ -199,9 +209,8 @@ const Journal = ({ currentUser }) => {
                         sx={{
                           height: 24,
                           fontSize: "0.75rem",
-                          "& .MuiChip-icon": { color: "white" },
                           "&:hover": {
-                            backgroundColor: "#cc0000",
+                            backgroundColor: "#cc0000", // red for hover effect
                           },
                         }}
                       />
