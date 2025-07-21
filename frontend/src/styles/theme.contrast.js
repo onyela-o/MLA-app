@@ -1,13 +1,19 @@
 import { defaultTheme } from "./theme.default";
+
 export const contrastTheme = {
   ...defaultTheme,
   colors: {
+    ...defaultTheme.colors, // ensure fallback to any missing keys
     primary: "#0072B2", // blue
     primaryHover: "#005A9C",
     background: "#FFFFFF",
     cardBackground: "#FFFFFF",
     surface: "#F7F7F7",
     text: "#000000",
+    buttonBackground: "#E69F00", // mustard
+    buttonText: "#000000", // black
+    buttonBackgroundHover: "#C28800", // darker mustard
+    buttonTextHover: "#000000", // black
     success: "#009E73", // teal
     muted: "#666666",
     coral: "#E69F00", // mustard
@@ -38,7 +44,7 @@ export const contrastTheme = {
       "#A66E00", // Darker Peach (high contrast)
       "#27418F", // Dark Blue
       "#207B8C", // Dark Teal
-      "#BFA83A", // Mustard Yellow
+      "#CCA64F", // Darker Yellow
       "#2B703E", // Dark Green
       "#A33939", // Deep Rose
       "#3449A9", // Strong Blue
