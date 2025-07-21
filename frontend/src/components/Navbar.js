@@ -8,7 +8,16 @@ import {
   BottomNavigationAction,
   Box,
 } from "@mui/material";
-import { TravelExplore, FitnessCenter, LockReset, BarChart, Book, Person, Logout, Watch } from "@mui/icons-material";
+import {
+  TravelExplore,
+  FitnessCenter,
+  LockReset,
+  BarChart,
+  Book,
+  Person,
+  Logout,
+  Watch,
+} from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "styled-components";
 
@@ -32,6 +41,7 @@ const Navbar = ({ onLogout, isMobile }) => {
         break;
       case "FitBit":
         navigate("/fitbit");
+        break;
       case "ChangePassword":
         navigate("/changePassword");
         break;
