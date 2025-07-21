@@ -116,7 +116,7 @@ Please refer to the individual service documentation for how to start it.
 - [Activity Finder Service](backend/activityfinder/README.md)
 - [Activity Tracking Service](./backend/activity-tracker/README.md)
 - [Analytics Service](backend/analytics/README.md)
-- [Analytics Service](backend/authservice/README.md)
+- [Authentication Service](backend/authservice/README.md)
 - [Image Service](backend/imageservice/README.md)
 - [Frontend Service](backend/frontend/README.md)
 - [Nginx Service](backend/nginx/README.md)
