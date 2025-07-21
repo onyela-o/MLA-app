@@ -106,11 +106,12 @@ const GoogleButtonWrapper = styled.div`
   justify-content: center;
 `;
 
-export const GoogleAuthButton = ({ onClick }) => {
+export const GoogleAuthButton = ({ onClick, mode = "login" }) => {
   const [imageLoaded, setImageLoaded] = useState(true);
   const handleImageError = () => setImageLoaded(false);
   if (!imageLoaded) return null;
 
+  const labelText = mode === "signup" ? "Sign up with Google" : "Sign in with Google";
   return (
     <GoogleButtonWrapper>
       <GsiButton onClick={onClick}>
@@ -121,7 +122,7 @@ export const GoogleAuthButton = ({ onClick }) => {
             className="icon"
             onError={handleImageError}
           />
-          <Label className="label">Sign in with Google</Label>
+          <Label className="label">{labelText}</Label>
           <StateOverlay className="state" />
         </ContentWrapper>
       </GsiButton>
