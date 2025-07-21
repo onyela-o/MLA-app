@@ -52,7 +52,7 @@ export const JournalCard = styled.div`
       const colors = [theme.colors.coral, theme.colors.peach];
       return colors[index % colors.length];
     }};
-  padding: ${({ theme }) => theme.spacing.lg}; /* increased from md */
+  padding: ${({ theme }) => theme.spacing.md};
   border-radius: ${({ theme }) => theme.borderRadius};
   margin-bottom: ${({ theme }) => theme.spacing.md};
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
@@ -80,3 +80,13 @@ export const NoData = styled.div`
   align-items: center;
   justify-content: center;
 `;
+
+export const ActionIconBoxStyles = {
+  display: "flex",
+  justifyContent: "flex-end",
+  gap: 1,
+  mt: 1,
+  flexWrap: "wrap",
+  padding: 0,
+  margin: 0,
+};
