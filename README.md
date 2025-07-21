@@ -67,7 +67,7 @@ These backend services interact with various **Databases**: NoSQL databases are 
 <img src="screenshots/codespaces2.png" width="300"/>
 
 
-Walktrough:
+Walkthrough:
 
 https://docs.github.com/en/codespaces/developing-in-a-codespace/using-github-codespaces-in-visual-studio-code
 
@@ -116,4 +116,4 @@ Please refer to the individual service documentation for how to start it.
 - [Authentication Service](backend/authservice/README.md)
 
 ## Deployment
-The application is containerised using Docker and some of the backend services are deployed in Google CLoud PLatform (GCP) and the frontend is deployed in Firebase. Currently are in work in progress, more details in the [notion page](https://www.notion.so/Fitness-Tracker-App-1d7cb210c05880aba968f5f8c0e817f7?source=copy_link#1d7cb210c05880eda6c5e5e57249a584).
+The application is containerised using Docker and some of the backend services are deployed in Google Cloud Platform (GCP) and the frontend is deployed in Firebase. Currently are in work in progress, more details in the [notion page](https://www.notion.so/Fitness-Tracker-App-1d7cb210c05880aba968f5f8c0e817f7?source=copy_link#1d7cb210c05880eda6c5e5e57249a584).
