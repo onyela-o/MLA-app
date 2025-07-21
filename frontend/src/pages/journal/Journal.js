@@ -49,7 +49,10 @@ const Journal = ({ currentUser }) => {
   const [voiceEnabled, setVoiceEnabled] = useState(false);
 
   const handleDelete = (index) => {
-    deleteAnExercise(index);
+    const confirmed = window.confirm("Are you sure you want to delete this?");
+    if (confirmed) {
+      deleteAnExercise(index);
+    }
   };
 
   return (
@@ -133,11 +136,7 @@ const Journal = ({ currentUser }) => {
                       />
                     </VoiceInputGroup>
 
-                    <Button
-                      size="small"
-                      onClick={() => handleDelete(index)}
-                      disabled={updateLoading}
-                    >
+                    <Button size="small" onClick={() => save(index)} disabled={updateLoading}>
                       {updateLoading ? "Saving..." : "Save"}
                     </Button>
                   </>
@@ -158,7 +157,7 @@ const Journal = ({ currentUser }) => {
                     </Button>
                     <Button
                       size="small"
-                      onClick={() => deleteAnExercise(index)}
+                      onClick={() => handleDelete(index)}
                       disabled={deleteLoading}
                       style={{ backgroundColor: "red", color: "white" }}
                     >
