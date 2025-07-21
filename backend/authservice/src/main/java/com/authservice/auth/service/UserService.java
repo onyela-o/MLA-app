@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.authservice.auth.client.ProfileClient;
 
 import com.authservice.auth.exception.UserNotFoundException;
 import com.authservice.auth.model.entity.User;
@@ -28,6 +29,9 @@ public class UserService {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private ProfileClient profileClient;
+
     /**
      * Ensures the user exists in the database. If not, creates a new entry.
      * Called after Firebase token is verified.
@@ -39,9 +43,17 @@ public class UserService {
                     User newUser = new User();
                     newUser.setUid(uid);
                     newUser.setEmail(email);
-                    userRepository.save(newUser);
-                    logger.info("Created new user with uid: {}", uid);
-                    return newUser;
+                    User savedUser = userRepository.save(newUser);
+                    if (profileClient != null) {
+                        try {
+                            profileClient.createProfile(savedUser);
+                        } catch (Exception e) {
+                            logger.error("[UserService] Failed to create profile for uid={}", uid, e);
+                        }
+                    } else {
+                        logger.warn("[UserService] ProfileClient was not injected — skipping profile creation for uid={}", uid);
+                    }                
+                    return savedUser;
                 });
     }
 

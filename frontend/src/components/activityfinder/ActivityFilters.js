@@ -2,7 +2,7 @@ import React from "react";
 
 const ActivityFilters = ({ filters, onChange }) => {
   const handleInputChange = (e) => {
-    const { name, value } = e.target
+    const { name, value } = e.target;
     onChange({
       ...filters,
       [name]: value,
@@ -37,7 +37,12 @@ const ActivityFilters = ({ filters, onChange }) => {
         onChange={handleInputChange}
         style={{ ...inputStyle, flexGrow: 1 }}
       />
-      <select name="category" value={filters.category} onChange={handleInputChange} style={inputStyle}>
+      <select
+        name="category"
+        value={filters.category}
+        onChange={handleInputChange}
+        style={inputStyle}
+      >
         <option value="">All Categories</option>
         <option value="Yoga">Yoga</option>
         <option value="Pilates">Pilates</option>

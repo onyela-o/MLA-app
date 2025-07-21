@@ -1,35 +1,33 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
+  Typography,
   CardHeader,
   CardActions,
-  Typography,
-  TextField,
-  Avatar,
-  Select,
-  MenuItem,
-  InputLabel,
-  FormControl,
-  Chip,
-  OutlinedInput,
+  Snackbar,
+  Alert,
+  CircularProgress,
+  Box,
 } from "@mui/material";
-
 import Button from "../components/Button";
-import { exercises } from "../consts/exercises";
+import ProfileAvatar from "../components/profile/ProfileAvatar";
+import ProfileForm from "../components/profile/ProfileForm";
+import ProfileDisplay from "../components/profile/ProfileDisplay";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
-import VoiceInputGroup from "../components/VoiceInputGroup/VoiceInputGroup";
+import { useProfile } from "../hooks/useProfile";
 import { useVoiceForm } from "../hooks/useVoiceForm";
-import { renderProfileField } from "../helpers/renderProfileField";
-import { renderEditableField } from "../helpers/renderEditableField";
 
-const Profile = ({ currentUser }) => {
+const Profile = () => {
+  const [editing, setEditing] = useState(false);
+  const [successSnackbarOpen, setSuccessSnackbarOpen] = useState(false);
+  const { getProfile, saveProfile, loading, error: profileError } = useProfile();
+
   const {
     formData: profile,
     setFormData: setProfile,
     voiceEnabled,
     setVoiceEnabled,
-    message,
     handleChange,
     handleVoiceInput,
   } = useVoiceForm({
@@ -40,130 +38,107 @@ const Profile = ({ currentUser }) => {
     profilePictureUrl: "",
   });
 
-  const [editing, setEditing] = React.useState(false);
+  useEffect(() => {
+    const loadProfile = async () => {
+      const data = await getProfile();
+      if (data) {
+        setProfile({
+          firstName: data.firstName || "",
+          lastName: data.lastName || "",
+          dateOfBirth: data.dateOfBirth?.split("T")[0] || "",
+          exercisePreferences: data.exercisePreferences || [],
+          profilePictureUrl: data.profilePictureUrl || "",
+        });
+      }
+    };
+    loadProfile();
+  }, []);
 
-  const handleExerciseChange = (e) => {
-    const { value } = e.target;
-    setProfile((prev) => ({
-      ...prev,
-      exercisePreferences: typeof value === "string" ? value.split(",") : value,
-    }));
-  };
-
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setProfile((prev) => ({
-          ...prev,
-          profilePictureUrl: reader.result,
-        }));
-      };
-      reader.readAsDataURL(file);
+  const handleSave = async () => {
+    const success = await saveProfile(profile);
+    if (success) {
+      setEditing(false);
+      setSuccessSnackbarOpen(true);
     }
   };
 
-  const handleSave = () => {
-    setEditing(false);
+  const handleSnackbarClose = (_, reason) => {
+    if (reason !== "clickaway") setSuccessSnackbarOpen(false);
   };
 
+  if (loading && !profile) {
+    return (
+      <Box sx={{ display: "flex", justifyContent: "center", mt: 8 }}>
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  if (profileError && !profile) {
+    return (
+      <Box sx={{ textAlign: "center", mt: 8 }}>
+        <Typography color="error" variant="body1">
+          Failed to load profile. Please try again later.
+        </Typography>
+      </Box>
+    );
+  }
+
+  if (!profile) return null;
+
   return (
-    <Card sx={{ maxWidth: 600, margin: "auto", mt: 5, p: 2 }}>
+    <Card sx={{ maxWidth: 600, margin: "auto", p: 2 }}>
       <CardHeader title="Profile" sx={{ textAlign: "center" }} />
       <CardContent>
-        {/* Avatar & Upload */}
-        <div style={{ textAlign: "center", marginBottom: "16px" }}>
-          <Avatar
-            src={profile.profilePictureUrl}
-            alt="Profile"
-            sx={{ width: 100, height: 100, margin: "auto", mb: 2 }}
-          >
-            {!profile.profilePictureUrl && "N/A"}
-          </Avatar>
-          {editing && (
-            <Button variant="contained" component="label">
-              Upload New Picture
-              <input type="file" accept="image/*" hidden onChange={handleFileChange} />
-            </Button>
-          )}
-        </div>
-
-        {editing ? (
-          <>
-            <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
-
-            {["firstName", "lastName", "dateOfBirth"].map((field) =>
-              renderEditableField(
-                field,
-                profile[field],
-                handleChange,
-                handleVoiceInput,
-                voiceEnabled
-              )
-            )}
-
-            <VoiceInputGroup
-              fieldName="exercisePreferences"
-              voiceEnabled={voiceEnabled}
-              onVoiceInput={handleVoiceInput}
-            >
-              <FormControl fullWidth margin="normal">
-                <InputLabel>Preferred Exercises</InputLabel>
-                <Select
-                  multiple
-                  value={profile.exercisePreferences}
-                  onChange={handleExerciseChange}
-                  input={<OutlinedInput label="Preferred Exercises" />}
-                  renderValue={(selected) => (
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                      {selected.map((id) => {
-                        const option = exercises.find((opt) => opt.id === id);
-                        return option ? <Chip key={id} label={option.name} /> : null;
-                      })}
-                    </div>
-                  )}
-                >
-                  {exercises.map((exercise) => (
-                    <MenuItem key={exercise.id} value={exercise.id}>
-                      {exercise.name}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </VoiceInputGroup>
-          </>
-        ) : (
-          <>
-            {["firstName", "lastName", "dateOfBirth"].map((field) =>
-              renderProfileField(field, profile[field])
-            )}
-
-            <Typography variant="body1">
-              <strong>Preferred Exercises:</strong>{" "}
-              {profile.exercisePreferences.length > 0
-                ? profile.exercisePreferences
-                    .map((id) => exercises.find((ex) => ex.id === id)?.name || id)
-                    .join(", ")
-                : "Not set"}
-            </Typography>
-          </>
+        {profileError && (
+          <Typography color="error" align="center" mb={2}>
+            {profileError.message || "Something went wrong."}
+          </Typography>
         )}
 
-        {message && (
-          <Typography sx={{ mt: 2, color: "green", textAlign: "center" }}>{message}</Typography>
+        <ProfileAvatar
+          profilePictureUrl={profile.profilePictureUrl}
+          onImageUpload={(url) => setProfile((prev) => ({ ...prev, profilePictureUrl: url }))}
+          editable={editing}
+        />
+
+        {editing && <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />}
+
+        {editing ? (
+          <ProfileForm
+            profile={profile}
+            setProfile={setProfile}
+            voiceEnabled={voiceEnabled}
+            handleVoiceInput={handleVoiceInput}
+            handleChange={handleChange}
+          />
+        ) : (
+          <ProfileDisplay profile={profile} />
         )}
       </CardContent>
 
       <CardActions sx={{ justifyContent: "center" }}>
-        <Button
-          variant={editing ? "contained" : "outlined"}
-          color="primary"
-          onClick={editing ? handleSave : () => setEditing(true)}
-        >
-          {editing ? "Save" : "Edit"}
-        </Button>
+        {editing ? (
+          <Button onClick={handleSave} loading={loading}>
+            Save
+          </Button>
+        ) : (
+          <Button variant="outlined" onClick={() => setEditing(true)}>
+            Edit
+          </Button>
+        )}
       </CardActions>
+
+      <Snackbar
+        open={successSnackbarOpen}
+        autoHideDuration={3000}
+        onClose={handleSnackbarClose}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert severity="success" onClose={handleSnackbarClose} sx={{ width: "100%" }}>
+          Profile saved successfully!
+        </Alert>
+      </Snackbar>
     </Card>
   );
 };

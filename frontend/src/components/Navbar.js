@@ -34,7 +34,7 @@ const Navbar = ({ onLogout, isMobile }) => {
         navigate("/changePassword");
         break;
       case "Profile":
-        navigate("/profile");
+        navigate("/myProfile");
         break;
       case "ActivityFinder":
         navigate("/activityfinder");

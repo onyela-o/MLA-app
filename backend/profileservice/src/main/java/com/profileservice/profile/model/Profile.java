@@ -10,6 +10,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import javax.validation.constraints.NotBlank;
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.List;
 
 @Data
 @Builder
@@ -27,7 +28,7 @@ public class Profile {
     private String firstName;
     private String lastName;
     private LocalDate dateOfBirth;
-    private String exercisePreferences;
+    private List<String> exercisePreferences;
     private String profilePictureUrl;
 
     public Profile updateFrom(Profile newData) {
@@ -50,9 +51,12 @@ public class Profile {
     }
 
     public String getFullName() {
-        if (firstName == null && lastName == null) return "";
-        if (firstName == null) return lastName;
-        if (lastName == null) return firstName;
+        if (firstName == null && lastName == null)
+            return "";
+        if (firstName == null)
+            return lastName;
+        if (lastName == null)
+            return firstName;
         return firstName + " " + lastName;
     }
 
@@ -61,5 +65,13 @@ public class Profile {
             return null;
         }
         return Period.between(dateOfBirth, LocalDate.now()).getYears();
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        if (dateOfBirth != null) {
+            this.dateOfBirth = dateOfBirth;
+        } else {
+            this.dateOfBirth = null;
+        }
     }
 }

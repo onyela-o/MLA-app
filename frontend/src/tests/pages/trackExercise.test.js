@@ -1,7 +1,7 @@
 import React from "react";
 import { renderWithTheme } from "../utils/renderWithTheme";
 import TrackExercise from "../../pages/TrackExercise";
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 
 const currentUser = "testUser";
 
@@ -30,9 +30,7 @@ describe("TrackExercise Component", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /save activity/i }));
 
-    await waitFor(() =>
-      expect(screen.getByText(/please enter a custom activity name/i)).toBeInTheDocument()
-    );
+    await screen.findByText(/please enter a custom activity name/i);
   });
 
   test("voice toggle defaults to off and no icons are shown", () => {

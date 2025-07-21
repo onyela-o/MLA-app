@@ -2,17 +2,18 @@ import React from "react";
 import { BrowserRouter as Router } from "react-router-dom";
 import AppRoutes from "./routes/AppRoutes";
 import { auth } from "./firebase";
-import { useAuthState } from "./hooks/useAuthState";
+import { useAuth } from "./context/AuthContext";
 
 function App() {
-  const { user, loading } = useAuthState();
+  const { firebaseUser, loading } = useAuth();
+  
   if (loading) return <div style={{ textAlign: "center", marginTop: "4rem" }}>Loading...</div>;
 
   return (
     <Router>
       <AppRoutes
-        isLoggedIn={!!user}
-        currentUser={user?.email || ""}
+        isLoggedIn={!!firebaseUser}
+        currentUser={firebaseUser?.email || ""}
         onLogin={() => {}}
         onLogout={() => auth.signOut()}
       />
