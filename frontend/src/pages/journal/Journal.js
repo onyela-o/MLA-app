@@ -2,7 +2,10 @@ import React, { useState } from "react";
 import moment from "moment";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import SentimentDissatisfiedIcon from "@mui/icons-material/SentimentDissatisfied";
-import { useTheme, useMediaQuery, TextField, InputAdornment } from "@mui/material";
+import { useTheme, useMediaQuery, TextField, InputAdornment, Box, Chip } from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
+import SaveIcon from "@mui/icons-material/Save";
 
 import Button from "../../components/Button";
 import VoiceToggle from "../../components/VoiceToggle/VoiceToggle";
@@ -20,11 +23,13 @@ import {
   ExerciseTitle,
   Duration,
   NoData,
+  ActionIconBoxStyles,
 } from "./Journal.styles";
 
 import { useJournalDateRange } from "../../hooks/useJournalDateRange";
 import { useExerciseEntries } from "../../hooks/useExerciseEntries";
 import { useVoiceExerciseInput } from "../../hooks/useVoiceExerciseInput";
+import ActionChip from "./ActionChip";
 
 const Journal = ({ currentUser }) => {
   const theme = useTheme();
@@ -40,10 +45,20 @@ const Journal = ({ currentUser }) => {
     fetchError,
     updateLoading,
     updateError,
+    deleteAnExercise,
+    deleteLoading,
+    deleteError,
   } = useExerciseEntries(currentUser, startDate, endDate);
   const { handleVoiceInput } = useVoiceExerciseInput({ updateField });
 
   const [voiceEnabled, setVoiceEnabled] = useState(false);
+
+  const handleDelete = (index) => {
+    const confirmed = window.confirm("Are you sure you want to delete this?");
+    if (confirmed) {
+      deleteAnExercise(index);
+    }
+  };
 
   return (
     <JournalContainer>
@@ -125,10 +140,15 @@ const Journal = ({ currentUser }) => {
                         onChange={(e) => updateField(index, "description", e.target.value)}
                       />
                     </VoiceInputGroup>
-
-                    <Button size="small" onClick={() => save(index)} disabled={updateLoading}>
-                      {updateLoading ? "Saving..." : "Save"}
-                    </Button>
+                    <Box sx={ActionIconBoxStyles}>
+                      <ActionChip
+                        label={updateLoading ? "Saving..." : "Save"}
+                        icon={<SaveIcon />}
+                        onClick={() => save(index)}
+                        hoverColor="#88E788" // light green
+                        disabled={updateLoading}
+                      />
+                    </Box>
                   </>
                 ) : (
                   <>
@@ -142,9 +162,23 @@ const Journal = ({ currentUser }) => {
                         <strong>Description:</strong> {exercise.description}
                       </div>
                     )}
-                    <Button size="small" onClick={() => toggleEdit(index)}>
-                      Edit
-                    </Button>
+                    <Box sx={ActionIconBoxStyles}>
+                      <ActionChip
+                        label="Edit"
+                        icon={<EditIcon />}
+                        onClick={() => toggleEdit(index)}
+                        hoverColor="#87CEEB" // light blue
+                        disabled={updateLoading}
+                      />
+
+                      <ActionChip
+                        label="Delete"
+                        icon={<DeleteIcon />}
+                        onClick={() => handleDelete(index)}
+                        hoverColor="#cc0000" // red
+                        disabled={deleteLoading}
+                      />
+                    </Box>
                   </>
                 )}
               </Info>
