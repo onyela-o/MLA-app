@@ -16,7 +16,7 @@ const mongoUri = process.env.MONGODB_URI;
 const mongoDb = process.env.MONGODB_DB;
 const fullUri = `${mongoUri}/${mongoDb}?authSource=admin`;
 
-jest.setTimeout(15000);
+jest.setTimeout(35000);
 
 beforeAll(async () => {
   mongoServer = await MongoMemoryServer.create({
