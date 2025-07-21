@@ -6,6 +6,7 @@ export const contrastTheme = {
     primaryHover: "#005A9C",
     background: "#FFFFFF",
     cardBackground: "#FFFFFF",
+    buttonBackground: "#E69F00", // mustard
     surface: "#F7F7F7",
     text: "#000000",
     success: "#009E73", // teal
