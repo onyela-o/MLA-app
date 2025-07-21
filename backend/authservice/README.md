@@ -5,9 +5,6 @@
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.0-blue.svg?logo=spring&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
 
-**Last Updated Commit:** `[automatically updated commit hash]`
-**Version:** `[automatically updated version]`
-
 ## Overview
 This Spring Boot application functions as a dedicated authentication and user management service. It integrates with **Firebase Authentication** to handle secure user sign-up and sign-in processes, while maintaining an internal record of users in a **MongoDB** database.
 
