@@ -5,44 +5,83 @@ import {
   ContrastContainer,
   ZoomButton,
   ZoomText,
-  ToggleButton,
+  ModeContainer,
+  HighContrastToggleButton,
 } from "./Layout.styles";
 import { useHighContrastMode } from "../../hooks/useHighContrastMode";
+import useDarkMode from "../../hooks/useDarkMode";
 
 import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
 import { ThemeProvider as StyledThemeProvider } from "styled-components";
+import { ToggleButtonGroup, ToggleButton } from "@mui/material";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import DarkModeIcon from "@mui/icons-material/DarkMode";
 
-import { defaultTheme, contrastTheme } from "../../styles/theme";
+import { defaultTheme, contrastTheme, darkTheme } from "../../styles/theme";
 import { makeMuiTheme } from "../../styles/muiTheme";
 
 import { GlobalStyle } from "../../styles/GlobalStyle";
 
-export default function Layout({ children }) {
+export default function Layout() {
   // Zoom controls
   const [zoom, setZoom] = useState(1);
   useEffect(() => {
     document.documentElement.style.fontSize = `${zoom * 16}px`;
   }, [zoom]);
 
-  // High-contrast toggle
+  // High contrast
   const { isHighContrast, toggleHighContrast } = useHighContrastMode();
-  const activeTheme = isHighContrast ? contrastTheme : defaultTheme;
+
+  // Dark mode
+  const { isDarkMode, setDarkMode } = useDarkMode();
+  const [mode, setMode] = useState(isDarkMode ? "dark" : "light");
+
+  // Sync isDarkMode with mode
+  useEffect(() => {
+    setDarkMode(mode === "dark");
+  }, [mode, setDarkMode]);
+
+  const activeTheme = isHighContrast ? contrastTheme : isDarkMode ? darkTheme : defaultTheme;
   const muiBuiltTheme = makeMuiTheme(activeTheme);
+
   return (
     <MuiThemeProvider theme={muiBuiltTheme}>
       <StyledThemeProvider theme={activeTheme}>
         <GlobalStyle />
 
+        {/* Dark/Light Mode Toggle */}
+        <ModeContainer>
+          <ToggleButtonGroup
+            value={mode}
+            exclusive
+            onChange={(event, newMode) => {
+              if (newMode) {
+                setMode(newMode);
+              }
+            }}
+            size="small"
+          >
+            <ToggleButton value="light">
+              <LightModeIcon />
+            </ToggleButton>
+            <ToggleButton value="dark">
+              <DarkModeIcon />
+            </ToggleButton>
+          </ToggleButtonGroup>
+        </ModeContainer>
+
+        {/* Zoom Controls */}
         <FloatingContainer>
           <ZoomButton onClick={() => setZoom((z) => z + 0.1)}>a+</ZoomButton>
           <ZoomButton onClick={() => setZoom((z) => Math.max(0.5, z - 0.1))}>a–</ZoomButton>
           <ZoomText>{Math.round(zoom * 100)}%</ZoomText>
         </FloatingContainer>
 
+        {/* High Contrast Toggle */}
         <ContrastContainer>
-          <ToggleButton onClick={toggleHighContrast}>
+          <HighContrastToggleButton onClick={toggleHighContrast}>
             {isHighContrast ? "High Contrast: On" : "High Contrast: Off"}
-          </ToggleButton>
+          </HighContrastToggleButton>
         </ContrastContainer>
 
         <Outlet />
