@@ -111,7 +111,7 @@ docker-compose up
 ### Spinning up a single service
 Please refer to the individual service documentation for how to start it.
 - [Activity Finder Service](backend/activityfinder/README.md)
-- [Activity Tracking Service](backend/activity-tracker/README.md)
+- [Activity Tracking Service](backend/activity-tracking/README.md)
 - [Analytics Service](backend/analytics/README.md)
 - [Authentication Service](backend/authservice/README.md)
 
