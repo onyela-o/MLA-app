@@ -114,14 +114,9 @@ docker-compose up
 ### Spinning up a single service
 Please refer to the individual service documentation for how to start it.
 - [Activity Finder Service](backend/activityfinder/README.md)
-- [Activity Tracking Service](./backend/activity-tracker/README.md)
+- [Activity Tracking Service](backend/activity-tracker/README.md)
 - [Analytics Service](backend/analytics/README.md)
 - [Authentication Service](backend/authservice/README.md)
-- [Image Service](backend/imageservice/README.md)
-- [Frontend Service](backend/frontend/README.md)
-- [Nginx Service](backend/nginx/README.md)
-- [Profile Service](backend/profileservice/README.md)
 
 ## Deployment
 The application is containerised using Docker and some of the backend services are deployed in Google CLoud PLatform (GCP) and the frontend is deployed in Firebase. Currently are in work in progress, more details in the [notion page](https://www.notion.so/Fitness-Tracker-App-1d7cb210c05880aba968f5f8c0e817f7?source=copy_link#1d7cb210c05880eda6c5e5e57249a584).
-
