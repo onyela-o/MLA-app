@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { useFetchExercises } from "./useFetchExercises";
 import { useUpdateExercise } from "./useUpdateExercise";
+import { useDeleteExercise } from "./useDeleteExercise";
 
 export const useExerciseEntries = (username, startDate, endDate) => {
   const [exercises, setExercises] = useState([]);
   const { fetchExercises, loading: fetchLoading, error: fetchError } = useFetchExercises();
   const { updateExercise, loading: updateLoading, error: updateError } = useUpdateExercise();
+  const { deleteExercise, loading: deleteLoading, error: deleteError } = useDeleteExercise();
 
   useEffect(() => {
     const getData = async () => {
@@ -38,6 +40,14 @@ export const useExerciseEntries = (username, startDate, endDate) => {
     if (success) toggleEdit(index);
   };
 
+  const deleteAnExercise = async (index) => {
+    const success = await deleteExercise(exercises[index]);
+    if (success) {
+      const updatedExercises = await fetchExercises(username, startDate, endDate);
+      setExercises(updatedExercises);
+    }
+  };
+
   return {
     exercises,
     setExercises,
@@ -48,5 +58,8 @@ export const useExerciseEntries = (username, startDate, endDate) => {
     fetchError,
     updateLoading,
     updateError,
+    deleteAnExercise,
+    deleteLoading,
+    deleteError,
   };
 };

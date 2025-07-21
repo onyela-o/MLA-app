@@ -40,10 +40,17 @@ const Journal = ({ currentUser }) => {
     fetchError,
     updateLoading,
     updateError,
+    deleteAnExercise,
+    deleteLoading,
+    deleteError,
   } = useExerciseEntries(currentUser, startDate, endDate);
   const { handleVoiceInput } = useVoiceExerciseInput({ updateField });
 
   const [voiceEnabled, setVoiceEnabled] = useState(false);
+
+  const handleDelete = (index) => {
+    deleteAnExercise(index);
+  };
 
   return (
     <JournalContainer>
@@ -126,7 +133,11 @@ const Journal = ({ currentUser }) => {
                       />
                     </VoiceInputGroup>
 
-                    <Button size="small" onClick={() => save(index)} disabled={updateLoading}>
+                    <Button
+                      size="small"
+                      onClick={() => handleDelete(index)}
+                      disabled={updateLoading}
+                    >
                       {updateLoading ? "Saving..." : "Save"}
                     </Button>
                   </>
@@ -144,6 +155,14 @@ const Journal = ({ currentUser }) => {
                     )}
                     <Button size="small" onClick={() => toggleEdit(index)}>
                       Edit
+                    </Button>
+                    <Button
+                      size="small"
+                      onClick={() => deleteAnExercise(index)}
+                      disabled={deleteLoading}
+                      style={{ backgroundColor: "red", color: "white" }}
+                    >
+                      Delete
                     </Button>
                   </>
                 )}
