@@ -34,11 +34,12 @@ export default function Layout() {
 
   // Dark mode
   const { isDarkMode, setDarkMode } = useDarkMode();
-  const [mode, setMode] = useState(isDarkMode ? "dark" : "light");
 
   // When high contrast is on, mode is null (no selection),
   // otherwise reflect the dark/light mode
+  const mode = isHighContrast ? null : isDarkMode ? "dark" : "light";
 
+  // Determine active theme based on high contrast and dark mode
   const activeTheme = isHighContrast ? contrastTheme : isDarkMode ? darkTheme : defaultTheme;
   const muiBuiltTheme = makeMuiTheme(activeTheme);
 
