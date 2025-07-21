@@ -63,6 +63,9 @@ const TrackExercise = ({ currentUser }) => {
 
     if (!dataToSubmit.exerciseType) {
       alert("Missing exercise type!");
+      reportError("Missing exercise type in form submission", "track-exercise", {
+        data: dataToSubmit,
+      });
       return;
     }
 

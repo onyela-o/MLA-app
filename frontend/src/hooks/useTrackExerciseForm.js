@@ -44,6 +44,10 @@ export const useTrackExerciseFormHandler = () => {
         return;
       } else {
         alert(`Unrecognized exercise type: "${text}".`);
+        reportError("Unrecognized exercise type in voice input", "voice-input", {
+          field,
+          input: text,
+        });
         return;
       }
     }
