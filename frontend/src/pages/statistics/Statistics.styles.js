@@ -136,3 +136,38 @@ export const MascotImage = styled.img`
     width: 150px;
   }
 `;
+
+export const BadgeNumber = styled(Box)`
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: ${({ $numberColor }) => $numberColor};
+  font-weight: bold;
+  font-size: 32px;
+  user-select: none;
+  pointer-events: none;
+`;
+
+export const BadgeCircle = styled(Box)`
+  position: relative;
+  display: inline-block;
+  background-color: ${({ $backgroundColor }) => $backgroundColor};
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+export const BadgeBox = styled(Box)`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.spacing.lg};
+  justify-content: center;
+  margin-top: ${({ theme }) => theme.spacing.md};
+  max-width: ${4 * (100 + 40)}px;
+  margin-left: auto;
+  margin-right: auto;
+`;
