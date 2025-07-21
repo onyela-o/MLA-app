@@ -1,46 +1,42 @@
 plugins {
-    java
-    id("org.springframework.boot") version "3.2.0"
-    id("io.spring.dependency-management") version "1.1.4"
-    id("jacoco")
+	java
+	id("org.springframework.boot") version "2.7.16"
+	id("io.spring.dependency-management") version "1.0.15.RELEASE"
 }
 
 group = "com.example"
 version = "0.0.1-SNAPSHOT"
 
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
 repositories {
 	mavenCentral()
-    gradlePluginPortal()
 }
 
 dependencies {
+    implementation("javax.validation:validation-api:2.0.1.Final")
     implementation("org.springframework.boot:spring-boot-starter-data-mongodb")
     implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.boot:spring-boot-starter-web")
-    implementation("javax.validation:validation-api:2.0.1.Final")
 
     compileOnly("org.projectlombok:lombok:1.18.30")
     annotationProcessor("org.projectlombok:lombok:1.18.30")
+    testCompileOnly("org.projectlombok:lombok:1.18.30")
+    testAnnotationProcessor("org.projectlombok:lombok:1.18.30")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.security:spring-security-test")
-
-    testImplementation("org.testcontainers:junit-jupiter:1.19.3")
-    testImplementation("org.testcontainers:mongodb:1.19.3")
-}
-
-springBoot {
-    mainClass.set("com.profileservice.ProfileApplication")
-}
-
-tasks.test {
-    testLogging {
-        events("passed", "failed", "skipped")
-    }
 }
 
 tasks.withType<Test> {
     useJUnitPlatform()
+}
+
+tasks.named<org.springframework.boot.gradle.tasks.bundling.BootJar>("bootJar") {
+    enabled = false
 }
 
 tasks.named<Jar>("jar") {

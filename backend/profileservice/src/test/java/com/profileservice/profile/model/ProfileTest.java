@@ -3,11 +3,10 @@ package com.profileservice.profile.model;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 class ProfileTest {
 
@@ -18,7 +17,7 @@ class ProfileTest {
                 .firstName("John")
                 .lastName("Doe")
                 .dateOfBirth(LocalDate.of(1990, 1, 1))
-                .exercisePreferences(List.of("Running"))
+                .exercisePreferences("Running")
                 .profilePictureUrl("http://example.com/pic.jpg")
                 .build();
 
@@ -26,7 +25,7 @@ class ProfileTest {
         assertEquals("John", profile.getFirstName());
         assertEquals("Doe", profile.getLastName());
         assertEquals(LocalDate.of(1990, 1, 1), profile.getDateOfBirth());
-        assertEquals(List.of("Running"), profile.getExercisePreferences());
+        assertEquals("Running", profile.getExercisePreferences());
         assertEquals("http://example.com/pic.jpg", profile.getProfilePictureUrl());
     }
 
@@ -113,7 +112,7 @@ class ProfileTest {
                 .firstName("Old")
                 .lastName("Name")
                 .dateOfBirth(LocalDate.of(1990, 1, 1))
-                .exercisePreferences(List.of("Running"))
+                .exercisePreferences("Running")
                 .profilePictureUrl("http://old-url.com")
                 .build();
 
@@ -122,7 +121,7 @@ class ProfileTest {
                 .firstName("New")
                 .lastName("Person")
                 .dateOfBirth(LocalDate.of(1995, 5, 5))
-                .exercisePreferences(List.of("Yoga"))
+                .exercisePreferences("Yoga")
                 .profilePictureUrl("http://new-url.com")
                 .build();
 
@@ -131,7 +130,7 @@ class ProfileTest {
         assertEquals("New", original.getFirstName());
         assertEquals("Person", original.getLastName());
         assertEquals(LocalDate.of(1995, 5, 5), original.getDateOfBirth());
-        assertEquals(List.of("Yoga"), original.getExercisePreferences());
+        assertEquals("Yoga", original.getExercisePreferences());
         assertEquals("http://new-url.com", original.getProfilePictureUrl());
         assertEquals("user123", original.getUserId());
     }
@@ -143,7 +142,7 @@ class ProfileTest {
                 .firstName("Old")
                 .lastName("Name")
                 .dateOfBirth(LocalDate.of(1990, 1, 1))
-                .exercisePreferences(List.of("Running"))
+                .exercisePreferences("Running")
                 .profilePictureUrl("http://old-url.com")
                 .build();
 
@@ -152,7 +151,7 @@ class ProfileTest {
                 .firstName("New")
                 .lastName("Person")
                 .dateOfBirth(LocalDate.of(1995, 5, 5))
-                .exercisePreferences(List.of("Yoga"))
+                .exercisePreferences("Yoga")
                 .profilePictureUrl("http://new-url.com")
                 .build();
 
