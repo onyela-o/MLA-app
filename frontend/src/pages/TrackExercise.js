@@ -189,9 +189,7 @@ const TrackExercise = ({ currentUser }) => {
           </VoiceInputGroup>
         </Form.Group>
 
-        <Button outlined type="submit">
-          Save activity
-        </Button>
+        <Button type="submit">Save activity</Button>
 
         {message && (
           <p data-testid="feedback-message" className="mt-3 text-success">

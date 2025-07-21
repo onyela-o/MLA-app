@@ -9,6 +9,7 @@ const ActionChip = ({ label, icon, onClick, disabled = false, hoverColor, ...pro
     size="small"
     disabled={disabled}
     sx={{
+      backgroundColor: "#8C79C1",
       height: 24,
       fontSize: "0.75rem",
       "&:hover": {

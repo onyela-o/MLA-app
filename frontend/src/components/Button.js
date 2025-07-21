@@ -18,15 +18,27 @@ const Button = styled(({ outlined, type, size = "medium", ...rest }) => (
     border-radius: 6px;
     box-shadow: none;
 
-    color: ${({ outlined, theme }) => (outlined ? theme.colors.text : theme.colors.background)};
-    background-color: ${({ outlined, theme }) => (outlined ? "transparent" : theme.colors.text)};
-    border: 1px solid ${({ theme }) => theme.colors.text};
+    // Base color styles
+    color: ${({ outlined, theme }) =>
+      outlined
+        ? theme.colors.buttonText
+        : theme.colors.buttonText}; // text for contained and outlined base
+    background-color: ${({ outlined, theme }) =>
+      outlined ? "transparent" : theme.colors.buttonBackground}; // transparent for outlined
 
+    border: 1px solid
+      ${({ theme, outlined }) => (outlined ? theme.colors.buttonText : "transparent")};
+
+    // Hover styles
     &:hover {
       background-color: ${({ outlined, theme }) =>
-        outlined ? theme.colors.text : theme.colors.primaryHover};
-      color: #fff;
-      border-color: ${({ theme }) => theme.colors.text};
+        outlined ? theme.colors.buttonBackgroundHover : theme.colors.buttonBackgroundHover};
+
+      color: ${({ outlined, theme }) =>
+        outlined ? theme.colors.buttonTextHover : theme.colors.buttonTextHover};
+
+      border-color: ${({ outlined, theme }) =>
+        outlined ? theme.colors.buttonTextHover : "transparent"};
     }
   }
 `;

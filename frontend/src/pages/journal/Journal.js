@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import moment from "moment";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import SentimentDissatisfiedIcon from "@mui/icons-material/SentimentDissatisfied";
-import { useTheme, useMediaQuery, TextField, InputAdornment, Box, Chip } from "@mui/material";
+import { useTheme, useMediaQuery, TextField, InputAdornment, Box } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import SaveIcon from "@mui/icons-material/Save";
@@ -84,14 +84,14 @@ const Journal = ({ currentUser }) => {
       {updateError && <p style={{ color: "red" }}>Update error: {updateError.message}</p>}
 
       {exercises.length > 0 ? (
-        exercises.map((exercise, index) => {
+        exercises.map((exercise, $index) => {
           const matched = exercisesConst.find(
             (ex) => ex.name.toLowerCase() === exercise.exerciseType?.toLowerCase()
           );
           const Icon = matched?.icon;
 
           return (
-            <JournalCard key={`${exercise._id}-${exercise.date}-${index}`} index={index}>
+            <JournalCard key={`${exercise._id}-${exercise.date}-${$index}`} index={$index}>
               <IconWrapper>{Icon && <Icon fontSize="large" />}</IconWrapper>
               <Info>
                 {exercise.isEditing ? (
@@ -101,7 +101,7 @@ const Journal = ({ currentUser }) => {
                     <VoiceInputGroup
                       fieldName="duration"
                       voiceEnabled={voiceEnabled}
-                      onVoiceInput={(field, text) => handleVoiceInput(index, field, text)}
+                      onVoiceInput={(field, text) => handleVoiceInput($index, field, text)}
                     >
                       <TextField
                         label="Duration"
@@ -115,7 +115,7 @@ const Journal = ({ currentUser }) => {
                         }
                         onChange={(e) =>
                           updateField(
-                            index,
+                            $index,
                             "duration",
                             e.target.value === "" ? "" : parseInt(e.target.value, 10)
                           )
@@ -129,7 +129,7 @@ const Journal = ({ currentUser }) => {
                     <VoiceInputGroup
                       fieldName="description"
                       voiceEnabled={voiceEnabled}
-                      onVoiceInput={(field, text) => handleVoiceInput(index, field, text)}
+                      onVoiceInput={(field, text) => handleVoiceInput($index, field, text)}
                     >
                       <TextField
                         label="Description"
@@ -137,14 +137,14 @@ const Journal = ({ currentUser }) => {
                         size="small"
                         variant="outlined"
                         value={exercise.description || ""}
-                        onChange={(e) => updateField(index, "description", e.target.value)}
+                        onChange={(e) => updateField($index, "description", e.target.value)}
                       />
                     </VoiceInputGroup>
                     <Box sx={ActionIconBoxStyles}>
                       <ActionChip
                         label={updateLoading ? "Saving..." : "Save"}
                         icon={<SaveIcon />}
-                        onClick={() => save(index)}
+                        onClick={() => save($index)}
                         hoverColor="#88E788" // light green
                         disabled={updateLoading}
                       />
@@ -166,7 +166,7 @@ const Journal = ({ currentUser }) => {
                       <ActionChip
                         label="Edit"
                         icon={<EditIcon />}
-                        onClick={() => toggleEdit(index)}
+                        onClick={() => toggleEdit($index)}
                         hoverColor="#87CEEB" // light blue
                         disabled={updateLoading}
                       />
@@ -174,7 +174,7 @@ const Journal = ({ currentUser }) => {
                       <ActionChip
                         label="Delete"
                         icon={<DeleteIcon />}
-                        onClick={() => handleDelete(index)}
+                        onClick={() => handleDelete($index)}
                         hoverColor="#cc0000" // red
                         disabled={deleteLoading}
                       />
