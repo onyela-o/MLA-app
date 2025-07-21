@@ -47,7 +47,6 @@ const Journal = ({ currentUser }) => {
     updateError,
     deleteAnExercise,
     deleteLoading,
-    deleteError,
   } = useExerciseEntries(currentUser, startDate, endDate);
   const { handleVoiceInput } = useVoiceExerciseInput({ updateField });
 
