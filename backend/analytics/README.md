@@ -1,6 +1,6 @@
 # Analytics Service (`analytics`)
 
-[![Build Status](https://github.com/hibs28/MLA-app/actions/workflows/update-analytics-readme.yml/badge.svg)](https://github.com/hibs28/MLA-app/actions/workflows/update-analytics-readme.yml)
+![(https://github.com/hibs28/MLA-app/actions/workflows/update-analytics-readme.yml)]
 ![Python](https://img.shields.io/badge/python-3.12-blue.svg?logo=python&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.110.0-green?logo=fastapi)
