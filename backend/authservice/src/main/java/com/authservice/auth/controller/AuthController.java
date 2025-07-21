@@ -36,9 +36,6 @@ public class AuthController {
     @Autowired
     private UserService userService;
 
-    @Autowired
-    private RestTemplate restTemplate;
-
     @GetMapping("/me")
     public ResponseEntity<UserResponseDTO> getCurrentUser(@AuthenticationPrincipal Jwt jwt,
                                                         @RequestHeader(value = "X-User-Signup", required = false) String signupHeader) {

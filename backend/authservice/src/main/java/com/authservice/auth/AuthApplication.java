@@ -29,9 +29,4 @@ public class AuthApplication {
 			}
 		};
 	}
-
-	@Bean
-	public RestTemplate restTemplate() {
-    	return new RestTemplate();
-}
 }

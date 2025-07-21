@@ -107,6 +107,10 @@ export const StreaksData = styled.div`
   overflow-x: auto;
   padding: 1rem;
   gap: 1rem;
+
+  @media (max-width: 600px) {
+    flex-direction: column; /* Stack cards vertically on small screens */
+  }
 `;
 
 export const StreakCard = styled.div`
@@ -119,4 +123,51 @@ export const StreakCard = styled.div`
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   padding: 1rem;
   text-align: center;
+`;
+
+export const MascotImage = styled.img`
+  width: 200px;
+  height: auto;
+  max-width: 100%;
+  display: block;
+  margin: 1rem auto;
+
+  @media (max-width: 600px) {
+    width: 150px;
+  }
+`;
+
+export const BadgeNumber = styled(Box)`
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: ${({ $numberColor }) => $numberColor};
+  font-weight: bold;
+  font-size: 32px;
+  user-select: none;
+  pointer-events: none;
+`;
+
+export const BadgeCircle = styled(Box)`
+  position: relative;
+  display: inline-block;
+  background-color: ${({ $backgroundColor }) => $backgroundColor};
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+export const BadgeBox = styled(Box)`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.spacing.lg};
+  justify-content: center;
+  margin-top: ${({ theme }) => theme.spacing.md};
+  max-width: ${4 * (100 + 40)}px;
+  margin-left: auto;
+  margin-right: auto;
 `;

@@ -28,7 +28,7 @@ public class ProfileController {
         return ResponseEntity.ok(profile);
     }
 
-    @PostMapping({"", "/"})
+    @PostMapping
     public ResponseEntity<Profile> createProfile(@RequestBody Profile profile) {
         logger.info("Received request to CREATE profile for user: {}", profile.getUserId());
         try {
@@ -41,15 +41,18 @@ public class ProfileController {
         }
     }
 
-    @PutMapping({"", "/"})
-    public ResponseEntity<Profile> updateProfile(@RequestBody Profile profile) {
-        logger.info("Received request to UPDATE profile for user: {}", profile.getUserId());
+    @PutMapping("/{userId}")
+    public ResponseEntity<Profile> updateProfile(
+            @PathVariable String userId,
+            @RequestBody Profile profile) {
+
+        profile.setUserId(userId);
+        logger.info("Received request to UPDATE profile for user: {}", userId);
+
         try {
             Profile updatedProfile = profileService.updateProfile(profile);
-            logger.info("Profile successfully updated for user: {}", profile.getUserId());
             return ResponseEntity.ok(updatedProfile);
         } catch (IllegalStateException e) {
-            logger.warn("Profile update failed: {}", e.getMessage());
             return ResponseEntity.notFound().build();
         }
     }

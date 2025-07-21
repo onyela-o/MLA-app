@@ -1,82 +1,43 @@
-import {
-  TextField,
-  Select,
-  MenuItem,
-  InputLabel,
-  FormControl,
-  OutlinedInput,
-  Chip,
-} from "@mui/material";
-import VoiceInputGroup from "../VoiceInputGroup/VoiceInputGroup"; // import your wrapper
-import { exercises } from "../../consts/exercises";
+import { useState } from "react";
+import NameFieldGroup from "./form/NameFieldGroup";
+import DateOfBirthField from "./form/DateOfBirthField";
+import ExercisePreferencesField from "./form/ExercisePreferencesField";
 
 const ProfileForm = ({
   profile,
   setProfile,
   voiceEnabled = false,
   handleVoiceInput = () => {},
-  handleChange,
 }) => {
-  const handleExerciseChange = (e) => {
-    const value = e.target.value;
-    setProfile((prev) => ({
-      ...prev,
-      exercisePreferences: typeof value === "string" ? value.split(",") : value,
-    }));
-  };
+  const [errors, setErrors] = useState({
+    firstName: "",
+    lastName: "",
+    dateOfBirth: "",
+  });
 
   return (
     <>
-      {["firstName", "lastName", "dateOfBirth"].map((field) => (
-        <VoiceInputGroup
-          key={field}
-          fieldName={field}
-          voiceEnabled={voiceEnabled}
-          onVoiceInput={handleVoiceInput}
-        >
-          <TextField
-            fullWidth
-            margin="normal"
-            label={field === "dateOfBirth" ? "Date of Birth" : field.replace(/^\w/, (c) => c.toUpperCase())}
-            name={field}
-            type={field === "dateOfBirth" ? "date" : "text"}
-            InputLabelProps={field === "dateOfBirth" ? { shrink: true } : {}}
-            value={profile[field]}
-            onChange={handleChange}
-          />
-        </VoiceInputGroup>
-      ))}
+      <NameFieldGroup
+        profile={profile}
+        setProfile={setProfile}
+        errors={errors}
+        setErrors={setErrors}
+        handleVoiceInput={handleVoiceInput}
+      />
 
-      <VoiceInputGroup
-        fieldName="exercisePreferences"
-        voiceEnabled={voiceEnabled}
-        onVoiceInput={handleVoiceInput}
-      >
-        <FormControl fullWidth margin="normal">
-          <InputLabel>Preferred Exercises</InputLabel>
-          <Select
-            multiple
-            name="exercisePreferences"
-            value={profile.exercisePreferences}
-            onChange={handleExerciseChange}
-            input={<OutlinedInput label="Preferred Exercises" />}
-            renderValue={(selected) => (
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                {selected.map((id) => {
-                  const ex = exercises.find((e) => e.id === id);
-                  return ex ? <Chip key={id} label={ex.name} /> : null;
-                })}
-              </div>
-            )}
-          >
-            {exercises.map((exercise) => (
-              <MenuItem key={exercise.id} value={exercise.id}>
-                {exercise.name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-      </VoiceInputGroup>
+      <DateOfBirthField
+        profile={profile}
+        setProfile={setProfile}
+        error={errors.dateOfBirth}
+        setError={(err) => setErrors((prev) => ({ ...prev, dateOfBirth: err }))}
+        handleVoiceInput={handleVoiceInput}
+      />
+
+      <ExercisePreferencesField
+        profile={profile}
+        setProfile={setProfile}
+        handleVoiceInput={handleVoiceInput}
+      />
     </>
   );
 };

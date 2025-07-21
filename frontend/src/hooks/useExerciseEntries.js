@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { useFetchExercises } from "./useFetchExercises";
 import { useUpdateExercise } from "./useUpdateExercise";
+import { useDeleteExercise } from "./useDeleteExercise";
 
 export const useExerciseEntries = (username, startDate, endDate) => {
   const [exercises, setExercises] = useState([]);
   const { fetchExercises, loading: fetchLoading, error: fetchError } = useFetchExercises();
   const { updateExercise, loading: updateLoading, error: updateError } = useUpdateExercise();
+  const { deleteExercise, loading: deleteLoading, error: deleteError } = useDeleteExercise();
 
   useEffect(() => {
     const getData = async () => {
@@ -34,8 +36,26 @@ export const useExerciseEntries = (username, startDate, endDate) => {
   };
 
   const save = async (index) => {
+    if (!exercises[index]) {
+      return;
+    }
     const success = await updateExercise(exercises[index]);
-    if (success) toggleEdit(index);
+    if (success) {
+      toggleEdit(index);
+      const updatedExercises = await fetchExercises(username, startDate, endDate);
+      setExercises(updatedExercises);
+    }
+  };
+
+  const deleteAnExercise = async (index) => {
+    if (!exercises[index]) {
+      return;
+    }
+    const success = await deleteExercise(exercises[index]);
+    if (success) {
+      const updatedExercises = await fetchExercises(username, startDate, endDate);
+      setExercises(updatedExercises);
+    }
   };
 
   return {
@@ -48,5 +68,8 @@ export const useExerciseEntries = (username, startDate, endDate) => {
     fetchError,
     updateLoading,
     updateError,
+    deleteAnExercise,
+    deleteLoading,
+    deleteError,
   };
 };

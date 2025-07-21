@@ -44,11 +44,15 @@ public class UserService {
                     newUser.setUid(uid);
                     newUser.setEmail(email);
                     User savedUser = userRepository.save(newUser);
-                    try {
-                        profileClient.createProfile(savedUser);
-                    } catch (Exception e) {
-                        logger.error("[UserService] Failed to create profile for uid={}", uid, e);
-                    }                    
+                    if (profileClient != null) {
+                        try {
+                            profileClient.createProfile(savedUser);
+                        } catch (Exception e) {
+                            logger.error("[UserService] Failed to create profile for uid={}", uid, e);
+                        }
+                    } else {
+                        logger.warn("[UserService] ProfileClient was not injected — skipping profile creation for uid={}", uid);
+                    }                
                     return savedUser;
                 });
     }

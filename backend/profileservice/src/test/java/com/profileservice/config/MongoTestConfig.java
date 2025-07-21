@@ -8,8 +8,7 @@ import org.testcontainers.utility.DockerImageName;
 
 public class MongoTestConfig implements ApplicationContextInitializer<ConfigurableApplicationContext> {
 
-    private static final MongoDBContainer mongoDBContainer =
-            new MongoDBContainer(DockerImageName.parse("mongo:6.0"));
+    private static final MongoDBContainer mongoDBContainer = new MongoDBContainer(DockerImageName.parse("mongo:6.0"));
 
     static {
         mongoDBContainer.start();
@@ -18,7 +17,6 @@ public class MongoTestConfig implements ApplicationContextInitializer<Configurab
     @Override
     public void initialize(ConfigurableApplicationContext context) {
         TestPropertyValues.of(
-                "spring.data.mongodb.uri=" + mongoDBContainer.getReplicaSetUrl()
-        ).applyTo(context.getEnvironment());
+                "spring.data.mongodb.uri=" + mongoDBContainer.getReplicaSetUrl()).applyTo(context.getEnvironment());
     }
 }

@@ -13,6 +13,10 @@ export function useFirebaseLogin() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
 
+      if (!auth.currentUser) {
+        throw new Error("[Login] User not found after authentication");
+      }
+
       const idToken = await auth.currentUser?.getIdToken(true);
       return {
         token: idToken,

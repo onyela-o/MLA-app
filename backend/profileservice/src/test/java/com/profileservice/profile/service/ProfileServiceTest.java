@@ -52,8 +52,7 @@ class ProfileServiceTest {
 
         IllegalStateException exception = assertThrows(
                 IllegalStateException.class,
-                () -> profileService.createProfile(profile)
-        );
+                () -> profileService.createProfile(profile));
 
         assertEquals("Profile already exists for user: user123", exception.getMessage());
         verify(profileRepository, never()).save(any());
@@ -84,8 +83,7 @@ class ProfileServiceTest {
 
         IllegalStateException exception = assertThrows(
                 IllegalStateException.class,
-                () -> profileService.updateProfile(profile)
-        );
+                () -> profileService.updateProfile(profile));
 
         assertEquals("Cannot update non-existent profile for user: user123", exception.getMessage());
     }

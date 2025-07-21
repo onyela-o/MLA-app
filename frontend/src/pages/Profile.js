@@ -21,12 +21,7 @@ import { useVoiceForm } from "../hooks/useVoiceForm";
 const Profile = () => {
   const [editing, setEditing] = useState(false);
   const [successSnackbarOpen, setSuccessSnackbarOpen] = useState(false);
-  const {
-    getProfile,
-    saveProfile,
-    loading,
-    error: profileError,
-  } = useProfile();
+  const { getProfile, saveProfile, loading, error: profileError } = useProfile();
 
   const {
     formData: profile,
@@ -92,7 +87,7 @@ const Profile = () => {
   if (!profile) return null;
 
   return (
-    <Card sx={{ maxWidth: 600, margin: "auto", mt: 5, p: 2 }}>
+    <Card sx={{ maxWidth: 600, margin: "auto", p: 2 }}>
       <CardHeader title="Profile" sx={{ textAlign: "center" }} />
       <CardContent>
         {profileError && (
@@ -103,15 +98,11 @@ const Profile = () => {
 
         <ProfileAvatar
           profilePictureUrl={profile.profilePictureUrl}
-          onImageUpload={(url) =>
-            setProfile((prev) => ({ ...prev, profilePictureUrl: url }))
-          }
+          onImageUpload={(url) => setProfile((prev) => ({ ...prev, profilePictureUrl: url }))}
           editable={editing}
         />
 
-        {editing && (
-          <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />
-        )}
+        {editing && <VoiceToggle voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} />}
 
         {editing ? (
           <ProfileForm
@@ -144,11 +135,7 @@ const Profile = () => {
         onClose={handleSnackbarClose}
         anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
-        <Alert
-          severity="success"
-          onClose={handleSnackbarClose}
-          sx={{ width: "100%" }}
-        >
+        <Alert severity="success" onClose={handleSnackbarClose} sx={{ width: "100%" }}>
           Profile saved successfully!
         </Alert>
       </Snackbar>
