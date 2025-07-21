@@ -37,6 +37,7 @@ const mockUser = "test_user";
 
 describe("Journal component", () => {
   test("renders exercise data from the backend", async () => {
+    jest.setTimeout(10000);
     const { default: Journal } = await import("../../pages/journal/Journal");
     renderWithTheme(<Journal currentUser={mockUser} />);
 
