@@ -36,10 +36,8 @@ export default function Layout() {
   const { isDarkMode, setDarkMode } = useDarkMode();
   const [mode, setMode] = useState(isDarkMode ? "dark" : "light");
 
-  // Sync isDarkMode with mode
-  useEffect(() => {
-    setDarkMode(mode === "dark");
-  }, [mode, setDarkMode]);
+  // When high contrast is on, mode is null (no selection),
+  // otherwise reflect the dark/light mode
 
   const activeTheme = isHighContrast ? contrastTheme : isDarkMode ? darkTheme : defaultTheme;
   const muiBuiltTheme = makeMuiTheme(activeTheme);
@@ -56,10 +54,11 @@ export default function Layout() {
             exclusive
             onChange={(event, newMode) => {
               if (newMode) {
-                setMode(newMode);
+                setDarkMode(newMode === "dark");
               }
             }}
             size="small"
+            disabled={isHighContrast}
           >
             <ToggleButton value="light">
               <LightModeIcon />
