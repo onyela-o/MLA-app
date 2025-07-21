@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { exercises } from "../consts/exercises";
 import { handleFieldsWithVoice } from "../utils/handleFieldsWithVoice";
+import { reportError } from "../utils/reportError";
 
 export const useTrackExerciseFormHandler = () => {
   const [state, setState] = useState({
@@ -44,6 +45,10 @@ export const useTrackExerciseFormHandler = () => {
         return;
       } else {
         alert(`Unrecognized exercise type: "${text}".`);
+        reportError("Unrecognized exercise type in voice input", "voice-input", {
+          field,
+          input: text,
+        });
         return;
       }
     }
