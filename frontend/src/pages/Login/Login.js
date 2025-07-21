@@ -56,6 +56,7 @@ const Login = ({ onLogin }) => {
         <Form.Group controlId="formPassword" className="mb-3">
           <Form.Label>Password</Form.Label>
           <Form.Control
+            autoComplete="current-password"
             type="password"
             placeholder="Password"
             value={password}
@@ -73,6 +74,9 @@ const Login = ({ onLogin }) => {
 
       <p className="mt-3 text-center">
         Don't have an account? <Link to="/signup">Sign up</Link>
+      </p>
+      <p className="text-center">
+        <Link to="/resetPassword">Forgot your password?</Link>
       </p>
     </AuthFormLayout>
   );
