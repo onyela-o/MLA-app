@@ -24,6 +24,28 @@ export const contrastTheme = {
       "#CC79A7",
       "#000000",
     ],
+    badgeStar: [
+      "#FFF8E7", // Very light cream
+      "#D6D9FF", // Pale blue
+      "#C0FCFF", // Light cyan
+      "#FFF9B1", // Pale butter
+      "#D4F7D9", // Pale green
+      "#FFDDDD", // Pale rose
+      "#E6EBFF", // Very light blue
+      "#FFD9F1", // Light pink
+    ],
+    badgeCircle: [
+      "#A66E00", // Darker Peach (high contrast)
+      "#27418F", // Dark Blue
+      "#207B8C", // Dark Teal
+      "#BFA83A", // Mustard Yellow
+      "#2B703E", // Dark Green
+      "#A33939", // Deep Rose
+      "#3449A9", // Strong Blue
+      "#A6407D", // Magenta
+    ],
+    badgeLockedCircle: "#FFF", // White background for locked
+    badgeLockedStar: "#ABABAB", // Grey star for locked
     selectedExercise: "#F4EEFB",
   },
 };
