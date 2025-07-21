@@ -49,27 +49,28 @@ export default function Layout() {
         <GlobalStyle />
 
         {/* Dark/Light Mode Toggle */}
-        <ModeContainer>
-          <ToggleButtonGroup
-            value={mode}
-            exclusive
-            onChange={(event, newMode) => {
-              if (newMode) {
-                setDarkMode(newMode === "dark");
-              }
-            }}
-            size="small"
-            disabled={isHighContrast}
-          >
-            <ToggleButton value="light">
-              <LightModeIcon />
-            </ToggleButton>
-            <ToggleButton value="dark">
-              <DarkModeIcon />
-            </ToggleButton>
-          </ToggleButtonGroup>
-        </ModeContainer>
-
+        {mode && (
+          <ModeContainer>
+            <ToggleButtonGroup
+              value={mode}
+              exclusive
+              onChange={(event, newMode) => {
+                if (newMode) {
+                  setDarkMode(newMode === "dark");
+                }
+              }}
+              size="small"
+              disabled={isHighContrast}
+            >
+              <ToggleButton value="light">
+                <LightModeIcon />
+              </ToggleButton>
+              <ToggleButton value="dark">
+                <DarkModeIcon />
+              </ToggleButton>
+            </ToggleButtonGroup>
+          </ModeContainer>
+        )}
         {/* Zoom Controls */}
         <FloatingContainer>
           <ZoomButton onClick={() => setZoom((z) => z + 0.1)}>a+</ZoomButton>
