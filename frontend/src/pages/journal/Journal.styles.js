@@ -80,3 +80,13 @@ export const NoData = styled.div`
   align-items: center;
   justify-content: center;
 `;
+
+export const ActionIconBoxStyles = {
+  display: "flex",
+  justifyContent: "flex-end",
+  gap: 1,
+  mt: 1,
+  flexWrap: "wrap",
+  padding: 0,
+  margin: 0,
+};

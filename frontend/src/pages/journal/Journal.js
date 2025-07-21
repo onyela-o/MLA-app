@@ -23,6 +23,7 @@ import {
   ExerciseTitle,
   Duration,
   NoData,
+  ActionIconBoxStyles,
 } from "./Journal.styles";
 
 import { useJournalDateRange } from "../../hooks/useJournalDateRange";
@@ -138,15 +139,7 @@ const Journal = ({ currentUser }) => {
                         onChange={(e) => updateField(index, "description", e.target.value)}
                       />
                     </VoiceInputGroup>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        justifyContent: "flex-end", // push to right side
-                        gap: 1,
-                        mt: 1, // optional margin-top
-                        flexWrap: "wrap", // prevents overflow on small screens
-                      }}
-                    >
+                    <Box sx={ActionIconBoxStyles}>
                       <Chip
                         label={updateLoading ? "Saving..." : "Save"}
                         icon={<SaveIcon />}
@@ -175,17 +168,7 @@ const Journal = ({ currentUser }) => {
                         <strong>Description:</strong> {exercise.description}
                       </div>
                     )}
-                    <Box
-                      sx={{
-                        display: "flex",
-                        justifyContent: "flex-end", // push to right side
-                        gap: 1,
-                        mt: 1, // optional margin-top
-                        flexWrap: "wrap", // prevents overflow on small screens
-                        padding: 0, // remove padding if any
-                        margin: 0, // remove margin if any
-                      }}
-                    >
+                    <Box sx={ActionIconBoxStyles}>
                       <Chip
                         label="Edit"
                         icon={<EditIcon />}
