@@ -97,7 +97,6 @@ Gradle 4.4.1
 Done checking installations.
 ```
 
-
 ### Building entire project with Docker (+ starting containers up)
 ```bash
 docker-compose up --build
@@ -118,7 +117,6 @@ Please refer to the individual service documentation for how to start it.
 - [Nginx Service](./backend/nginx/README.md)
 - [Profile Service](./backend/profileservice/README.md)
 
-
-
 ## Deployment
-The application is containerized using Docker and can be deployed on any platform that supports Docker containers. For AWS deployment, a GitHub Actions pipeline is configured for CI/CD.
+The application is containerised using Docker and some of the backend services are deployed in Google CLoud PLatform (GCP) and the frontend is deployed in Firebase. Currently are in work in progress, more details in the [notion page](https://www.notion.so/Fitness-Tracker-App-1d7cb210c05880aba968f5f8c0e817f7?source=copy_link#1d7cb210c05880eda6c5e5e57249a584).
+
