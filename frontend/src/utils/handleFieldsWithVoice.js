@@ -1,6 +1,9 @@
+import { reportError } from "./reportError";
+
 export const handleFieldsWithVoice = ({ field, text, update }) => {
   if (!text || !text.trim()) {
     alert("No speech detected.");
+    reportError("No speech detected in voice input", "voice-input", { field });
     return;
   }
 
@@ -12,6 +15,10 @@ export const handleFieldsWithVoice = ({ field, text, update }) => {
       return `Date set to ${parsedDate.toDateString()}`;
     } else {
       alert(`Could not parse date from "${text}".`);
+      reportError("Failed to parse date from voice input", "voice-input", {
+        field,
+        input: text,
+      });
     }
   } else if (field === "duration") {
     const match = text.match(/\d+/);
@@ -20,6 +27,10 @@ export const handleFieldsWithVoice = ({ field, text, update }) => {
       return `Duration set to ${match[0]} minutes.`;
     } else {
       alert(`Could not extract number from "${text}".`);
+      reportError("Failed to extract duration from voice input", "voice-input", {
+        field,
+        input: text,
+      });
     }
   } else if (field === "description") {
     update("description", text.trim());

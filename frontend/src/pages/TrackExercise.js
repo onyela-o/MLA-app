@@ -12,7 +12,7 @@ import { useTrackExerciseFormHandler } from "../hooks/useTrackExerciseForm";
 import VoiceToggle from "../components/VoiceToggle/VoiceToggle";
 import VoiceRecognition from "../components/VoiceRecognition/VoiceRecognition";
 import VoiceInputGroup from "../components/VoiceInputGroup/VoiceInputGroup";
-
+import { reportError } from "../utils/reportError";
 import { exercises } from "../consts/exercises";
 
 import { useTheme } from "styled-components";
@@ -63,6 +63,9 @@ const TrackExercise = ({ currentUser }) => {
 
     if (!dataToSubmit.exerciseType) {
       alert("Missing exercise type!");
+      reportError("Missing exercise type in form submission", "track-exercise", {
+        data: dataToSubmit,
+      });
       return;
     }
 

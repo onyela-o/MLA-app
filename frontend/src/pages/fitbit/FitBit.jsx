@@ -8,6 +8,7 @@ import ActivitySummarySection from "./ActivitySummarySection";
 import { Box } from "@mui/material";
 import { gridContainerStyles } from "./FitBit.styles";
 import { getReadableDate } from "../../consts/dateFormats";
+import { reportError } from "../../utils/reportError";
 
 const FitBit = () => {
   // TODO: At present this component does not use any custom hooks, and if I had longer, I would refactor it to use them for better separation of concerns.
@@ -62,12 +63,17 @@ const FitBit = () => {
             setLastFetched(getReadableDate());
             setStatus("connected");
           } catch (err) {
-            console.error("Error fetching Fitbit data:", err.response?.data || err.message);
+            reportError(err, "fitbit-fetch", {
+              step: "data-fetch",
+              details: err.response?.data || err.message,
+            });
             setStatus("error");
           }
         })
         .catch((err) => {
-          console.error("Fitbit token exchange failed:", err);
+          reportError(err, "fitbit-fetch", {
+            step: "token-exchange",
+          });
           setStatus("error");
         });
     }

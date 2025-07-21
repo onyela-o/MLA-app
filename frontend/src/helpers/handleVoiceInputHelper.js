@@ -1,8 +1,10 @@
 import { exercises } from "../consts/exercises";
+import { reportError } from "../utils/reportError";
 
 export const handleVoiceInput = ({ field, text, setProfile, setMessage }) => {
   if (!text || !text.trim()) {
     alert("No speech detected.");
+    reportError("No speech detected in voice input", "voice-input", { field });
     return;
   }
 
@@ -18,6 +20,10 @@ export const handleVoiceInput = ({ field, text, setProfile, setMessage }) => {
       setTimeout(() => setMessage(""), 3000);
     } else {
       alert(`Could not parse date from "${text}".`);
+      reportError("Failed to parse date from voice input", "voice-input", {
+        field,
+        input: text,
+      });
     }
   } else if (field === "exercisePreferences") {
     const normalized = text
@@ -41,6 +47,10 @@ export const handleVoiceInput = ({ field, text, setProfile, setMessage }) => {
       setTimeout(() => setMessage(""), 3000);
     } else {
       alert(`No matching exercises found for "${text}".`);
+      reportError("No matching exercises found in voice input", "voice-input", {
+        field,
+        input: text,
+      });
     }
   } else if (["firstName", "lastName"].includes(field)) {
     setProfile((prev) => ({
@@ -51,5 +61,6 @@ export const handleVoiceInput = ({ field, text, setProfile, setMessage }) => {
     setTimeout(() => setMessage(""), 3000);
   } else {
     alert(`Voice input for field "${field}" is not supported.`);
+    reportError("Unsupported voice input field", "voice-input", { field });
   }
 };

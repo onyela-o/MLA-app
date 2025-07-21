@@ -6,10 +6,7 @@ export const useVoiceExerciseInput = ({ updateField }) => {
       updateField(index, key, value);
     };
 
-    const message = handleFieldsWithVoice({ field, text, update });
-    if (message) {
-      console.log(`[VoiceInput] ${message}`);
-    }
+    handleFieldsWithVoice({ field, text, update });
   };
 
   return { handleVoiceInput };
