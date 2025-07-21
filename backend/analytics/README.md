@@ -124,15 +124,17 @@ query {
   }
 }
 
+```
+
 **userStats(username: String):** aggregated duration by exercise type for a user.
 
-*usersStats:* aggregated stats for all users, grouped by exercise type.
+**usersStats:** aggregated stats for all users, grouped by exercise type.
 
-*weeklyUserStats(username: String, startDate: String, endDate: String):* weekly summaries within a date range.
+**weeklyUserStats(username: String, startDate: String, endDate: String):** weekly summaries within a date range.
 
-*userActivities(username: String):* all activity entries for a specific user.
+**userActivities(username: String):** all activity entries for a specific user.
 
-*userStreakSummary(username: String):* returns:
+**userStreakSummary(username: String):** returns:
 
 totalDays, longestStreak, currentStreak, lastDateInStreak
 ```
