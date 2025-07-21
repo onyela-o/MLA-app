@@ -31,7 +31,7 @@ app.use((req, res, next) => {
   if (currentSpan) {
     const traceId = currentSpan.spanContext().traceId;
     const spanId = currentSpan.spanContext().spanId;
-    console.log(`➡️ Incoming request [${req.method} ${req.url}] - traceId: ${traceId}, spanId: ${spanId}`);
+    console.log(`Incoming request [${req.method} ${req.url}] - traceId: ${traceId}, spanId: ${spanId}`);
   }
   next();
 });
@@ -94,12 +94,6 @@ app.get('/activity', async (req, res) => {
     }
   });
 });
-
-
-//app.post('/collect-metrics', express.json(), (req, res) => {
-  //console.log('Web Vitals received:', req.body);
-  //res.sendStatus(204);
-//});
 
 // Routes
 const exercisesRouter = require('./routes/exercises');
