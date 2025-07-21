@@ -22,10 +22,25 @@ The core of the system is comprised of several **Backend Services**. An **Auth S
 
 These backend services interact with various **Databases**: NoSQL databases are used for the Auth, Profile, Image, and Analytics services, while a SQL (Postgres) database is used for the Activity Finder. The system also leverages **External APIs** such as **Google Maps** (for the Activity Finder) and the **Fitbit API** (likely for the Activity Tracker).
 
-> **Note:** For detailed information on each service, please refer to their individual README files linked in the "Running Locally in Github Codespaces" section.
+> **Note:** For detailed information on each service, please refer to their individual README files linked in the ["Running Locally in Github Codespaces"](#spinning-up-a-single-service) section.
 
 ---
 ## Current Features
+- Registration and Login either through email or Google SSO (Single sign on)
+- Add/Update/Delete an activity
+- See current and past activities (visual graphs / list)
+- Find activities
+- User Profile Management
+- Profile Image Upload
+- Streaks & badges
+- Wearable Integration (Fitbit API)
+- Customisable Themes
+    - Light/Dark Mode
+    - High Contrast Mode
+- Accessibility
+    - Screen reader
+    - High Contrast Mode
+    - Keyboard Navigation
 
 ## Prerequisites
 
@@ -93,7 +108,7 @@ docker-compose up --build
 docker-compose up
 ```
 
-#### Spinning up a single service
+### Spinning up a single service
 Please refer to the individual service documentation for how to start it.
 - [Activity Finder Service](./backend/activityfinder/README.md)
 - [Activity Tracking Service](./backend/activity-tracker/README.md)
