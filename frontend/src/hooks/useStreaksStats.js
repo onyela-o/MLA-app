@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { request } from "graphql-request";
 import config from "../config/config";
 import { GET_USER_EXERCISE_STREAK } from "../graphql/queries/queries";
+import { reportError } from "../utils/errorReporting";
 
 export const useStreaksStats = (username) => {
   const [streakData, setStreakData] = useState(null);
@@ -21,7 +22,7 @@ export const useStreaksStats = (username) => {
         });
         setStreakData(data.userStreakSummary);
       } catch (err) {
-        console.error("Fetch error:", err.message);
+        reportError(err, "streaks-fetch", { username });
         setError("Failed to load streak data");
       } finally {
         setLoading(false);

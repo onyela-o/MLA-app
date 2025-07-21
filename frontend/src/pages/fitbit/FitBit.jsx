@@ -62,12 +62,17 @@ const FitBit = () => {
             setLastFetched(getReadableDate());
             setStatus("connected");
           } catch (err) {
-            console.error("Error fetching Fitbit data:", err.response?.data || err.message);
+            reportError(err, "fitbit-fetch", {
+              step: "data-fetch",
+              details: err.response?.data || err.message,
+            });
             setStatus("error");
           }
         })
         .catch((err) => {
-          console.error("Fitbit token exchange failed:", err);
+          reportError(err, "fitbit-fetch", {
+            step: "token-exchange",
+          });
           setStatus("error");
         });
     }

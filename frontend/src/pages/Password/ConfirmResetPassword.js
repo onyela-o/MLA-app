@@ -80,7 +80,10 @@ const ConfirmResetPassword = () => {
       await confirmPasswordReset(auth, oobCode, newPassword);
       setSuccessMessage("Password has been reset successfully!");
     } catch (error) {
-      console.error("Reset error:", error);
+      reportError(error, "password-reset", {
+        step: "confirm-reset",
+        email,
+      });
       setErrorMessage(error.message || "Could not reset password.");
     }
   };
