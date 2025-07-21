@@ -111,7 +111,7 @@ MONGO_DB=mla
 ```
 uvicorn analytics.app:app --reload --port 6000
 ```
-Visit GraphQL UI: http://localhost:6000/graphql
+
 
 ## Available GraphQL Queries
 exercises
@@ -125,20 +125,16 @@ query {
     exerciseType
   }
 }
-userStats(username: String)
-Aggregated duration by exercise type for a user.
 
-usersStats
-Aggregated stats for all users, grouped by exercise type.
+userStats(username: String): aggregated duration by exercise type for a user.
 
-weeklyUserStats(username: String, startDate: String, endDate: String)
-Weekly summaries within a date range.
+usersStats: aggregated stats for all users, grouped by exercise type.
 
-userActivities(username: String)
-All activity entries for a specific user.
+weeklyUserStats(username: String, startDate: String, endDate: String): weekly summaries within a date range.
 
-userStreakSummary(username: String)
-Returns:
+userActivities(username: String): all activity entries for a specific user.
+
+userStreakSummary(username: String): returns:
 
 totalDays
 
@@ -170,12 +166,6 @@ Example: Streak Output
 }
 ```
 
-## Development Tips
-All date formats use YYYY-MM-DD
-
-Customize streak logic in utils/streaks.py
-
-Mongo connection is handled in db_connection.py
 
 
 
