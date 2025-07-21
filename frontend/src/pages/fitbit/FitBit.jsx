@@ -8,6 +8,7 @@ import ActivitySummarySection from "./ActivitySummarySection";
 import { Box } from "@mui/material";
 import { gridContainerStyles } from "./FitBit.styles";
 import { getReadableDate } from "../../consts/dateFormats";
+import { reportError } from "../../utils/reportError";
 
 const FitBit = () => {
   // TODO: At present this component does not use any custom hooks, and if I had longer, I would refactor it to use them for better separation of concerns.

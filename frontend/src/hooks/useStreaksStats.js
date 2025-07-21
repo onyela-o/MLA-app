@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { request } from "graphql-request";
 import config from "../config/config";
 import { GET_USER_EXERCISE_STREAK } from "../graphql/queries/queries";
-import { reportError } from "../utils/errorReporting";
+import { reportError } from "../utils/reportError";
 
 export const useStreaksStats = (username) => {
   const [streakData, setStreakData] = useState(null);

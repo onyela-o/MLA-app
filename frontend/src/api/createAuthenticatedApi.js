@@ -1,5 +1,6 @@
 import axios from "axios";
 import { auth } from "../firebase";
+import { reportError } from "../utils/reportError";
 
 /**
  * Creates an Axios instance with Firebase Auth token attached to all requests.

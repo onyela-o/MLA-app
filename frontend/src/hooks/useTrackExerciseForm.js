@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { exercises } from "../consts/exercises";
 import { handleFieldsWithVoice } from "../utils/handleFieldsWithVoice";
+import { reportError } from "../utils/reportError";
 
 export const useTrackExerciseFormHandler = () => {
   const [state, setState] = useState({

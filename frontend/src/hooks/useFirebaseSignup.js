@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
 import { createAuthenticatedApi } from "../api/createAuthenticatedApi";
+import { reportError } from "../utils/reportError";
 
 export function useFirebaseSignup() {
   const [loading, setLoading] = useState(false);

@@ -1,4 +1,5 @@
 import { exercises } from "../consts/exercises";
+import { reportError } from "../utils/reportError";
 
 export const handleVoiceInput = ({ field, text, setProfile, setMessage }) => {
   if (!text || !text.trim()) {

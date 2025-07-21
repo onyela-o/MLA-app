@@ -1,3 +1,5 @@
+import { reportError } from "./reportError";
+
 export const handleFieldsWithVoice = ({ field, text, update }) => {
   if (!text || !text.trim()) {
     alert("No speech detected.");

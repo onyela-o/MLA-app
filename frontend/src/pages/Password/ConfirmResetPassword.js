@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { Alert } from "@mui/material";
 import AuthFormLayout from "../../components/AuthFormLayout";
 import Button from "../../components/Button";
+import { reportError } from "../../utils/reportError";
 
 import { auth } from "../../firebase";
 import { verifyPasswordResetCode, confirmPasswordReset } from "firebase/auth";
