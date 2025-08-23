@@ -12,7 +12,7 @@
     "web-vitals": "^2.1.0"
   },
   "devDependencies": {
-    "@cucumber/cucumber": "^11.2.0",
+    "@cucumber/cucumber": "^12.2.0",
     "cypress": "^13.3.0",
     "jest": "^29.7.0",
     "mongodb-memory-server": "^10.1.4",
