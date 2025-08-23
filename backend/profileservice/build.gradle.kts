@@ -1,7 +1,7 @@
 plugins {
 	java
 	id("org.springframework.boot") version "2.7.16"
-	id("io.spring.dependency-management") version "1.0.15.RELEASE"
+	id("io.spring.dependency-management") version "1.1.7"
 }
 
 group = "com.example"
