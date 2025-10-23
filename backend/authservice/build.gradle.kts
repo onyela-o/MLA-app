@@ -6,7 +6,7 @@ import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
 
 plugins {
     java
-    id("org.springframework.boot") version "3.2.0"
+    id("org.springframework.boot") version "3.5.7"
     id("io.spring.dependency-management") version "1.1.4"
     id("jacoco")
 }
